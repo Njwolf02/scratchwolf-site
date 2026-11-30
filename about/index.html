@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"/>
-<title>About ScratchWolf — where the scratch-off data comes from</title>
-<meta name="description" content="How ScratchWolf works: prize counts and odds for 3,056 scratch-off games across 44 states, recounted every morning from official state lottery sources."/>
+<title>About ScratchWolf — where the data comes from and how it is worked out</title>
+<meta name="description" content="How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 3,056 scratch-offs in 44 states."/>
 <link rel="canonical" href="https://scratchwolf.com/about/"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="About ScratchWolf — where the scratch-off data comes from"/>
-<meta property="og:description" content="How ScratchWolf works: prize counts and odds for 3,056 scratch-off games across 44 states, recounted every morning from official state lottery sources."/>
+<meta property="og:title" content="About ScratchWolf — where the data comes from and how it is worked out"/>
+<meta property="og:description" content="How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 3,056 scratch-offs in 44 states."/>
 <meta property="og:url" content="https://scratchwolf.com/about/"/>
 <meta property="og:site_name" content="ScratchWolf"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -196,7 +196,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About ScratchWolf — where the scratch-off data comes from","description":"How ScratchWolf works: prize counts and odds for 3,056 scratch-off games across 44 states, recounted every morning from official state lottery sources.","url":"https://scratchwolf.com/about/","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About ScratchWolf — where the data comes from and how it is worked out","description":"How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 3,056 scratch-offs in 44 states.","url":"https://scratchwolf.com/about/","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -215,13 +215,115 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h1>Where these numbers come from</h1>
 <p class="sub">ScratchWolf recounts the unclaimed prizes on every active scratch-off game in
 44 states, every morning, straight from each state lottery's own published data. This page
-explains how that works and what we deliberately do not do.</p>
+explains who runs it, where each number comes from and how it is worked out.</p>
+
+<h2>Who runs ScratchWolf</h2>
+<p>ScratchWolf is an independent site, built and operated by Wolf Digitable. It is not run by,
+affiliated with or endorsed by any state lottery, and it does not sell tickets, take wagers or pay
+prizes. <b>Each state lottery's own website is the official source</b> for its games: if a number here
+ever differs from the lottery's, the lottery's is right — and we would like to hear about it at
+<a href="mailto:support@scratchwolf.com">support@scratchwolf.com</a>.</p>
+
+<h2>Where each state's numbers come from</h2>
+<p>Where each state's games were read from in this morning's count, how many active games it lists,
+and the share of them for which the state publishes how many top prizes are left. Most states publish
+on their lottery's own website; a few publish through a data feed or their lottery vendor's system,
+which is what is named here. Most game pages also link to the exact source their numbers were read from.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>State</th><th>Read from</th><th>Games</th><th>Top-prize counts published</th></tr></thead>
+<tbody>
+<tr><td><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></td><td>arizonalottery.com</td><td>59</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></td><td>myarkansaslottery.com</td><td>69</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/california-scratch-offs/">California</a></td><td>calottery.com</td><td>60</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/colorado-scratch-offs/">Colorado</a></td><td>coloradolottery.com</td><td>89</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></td><td>ctlottery.com</td><td>56</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a></td><td>delottery.com</td><td>38</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/florida-scratch-offs/">Florida</a></td><td>floridalottery.com</td><td>76</td><td>99%</td></tr>
+<tr><td><a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a></td><td>galottery.com</td><td>209</td><td>99%</td></tr>
+<tr><td><a href="https://scratchwolf.com/idaho-scratch-offs/">Idaho</a></td><td>idaholottery.com</td><td>34</td><td>79% The state’s figures have stopped updating; its pages say so.</td></tr>
+<tr><td><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></td><td>illinoislottery.com</td><td>58</td><td>98%</td></tr>
+<tr><td><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></td><td>hoosierlottery.com</td><td>82</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></td><td>ialottery.com</td><td>50</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></td><td>playonkansas.com</td><td>45</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/kentucky-scratch-offs/">Kentucky</a></td><td>kylottery.com</td><td>84</td><td>99%</td></tr>
+<tr><td><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></td><td>louisianalottery.com</td><td>45</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></td><td>maine.gov</td><td>31</td><td>87%</td></tr>
+<tr><td><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></td><td>mdlottery.com</td><td>94</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></td><td>masslottery.com</td><td>134</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/michigan-scratch-offs/">Michigan</a></td><td>michiganlottery.com</td><td>108</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a></td><td>mnlottery.com</td><td>40</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a></td><td>mslottery.com</td><td>75</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/missouri-scratch-offs/">Missouri</a></td><td>molottery.com</td><td>72</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/montana-scratch-offs/">Montana</a></td><td>montanalottery.com</td><td>62</td><td>0%</td></tr>
+<tr><td><a href="https://scratchwolf.com/nebraska-scratch-offs/">Nebraska</a></td><td>nelottery.com</td><td>28</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-hampshire-scratch-offs/">New Hampshire</a></td><td>nhlottery.com</td><td>61</td><td>13%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></td><td>njlottery.com</td><td>65</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></td><td>nmlottery.com</td><td>49</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></td><td>nylottery.ny.gov</td><td>107</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></td><td>nclottery.com</td><td>89</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></td><td>ohiolottery.com</td><td>85</td><td>99%</td></tr>
+<tr><td><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></td><td>oklottery.com</td><td>55</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></td><td>api2.oregonlottery.org</td><td>90</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/">Pennsylvania</a></td><td>palottery.pa.gov</td><td>68</td><td>99%</td></tr>
+<tr><td><a href="https://scratchwolf.com/rhode-island-scratch-offs/">Rhode Island</a></td><td>ris.p1.awc.lotteryservices.net</td><td>73</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></td><td>sceducationlottery.com</td><td>37</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></td><td>lottery-admin.sd.gov</td><td>42</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></td><td>tnlottery.com</td><td>104</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></td><td>texaslottery.com</td><td>77</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></td><td>vtlottery.com</td><td>92</td><td>55%</td></tr>
+<tr><td><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></td><td>valottery.com</td><td>85</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></td><td>walottery.com</td><td>60</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></td><td>dclottery.com</td><td>20</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></td><td>wvlottery.com</td><td>41</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/wisconsin-scratch-offs/">Wisconsin</a></td><td>wilottery.com</td><td>58</td><td>98%</td></tr>
+</tbody></table></div>
+
+<h2>When it updates</h2>
+<ul>
+  <li><b>4:00 a.m. Eastern:</b> every state's pages and data feeds are read, and each game's numbers
+      are rebuilt from them.</li>
+  <li><b>8:30 a.m. Eastern:</b> any state whose read came back incomplete is read again.</li>
+  <li><b>About 11:15 a.m. Eastern:</b> this site is rebuilt from the result. The date at the top and
+      bottom of every page is the day of that rebuild, so if it ever stops, the date stops too.</li>
+  <li><b>9:00 a.m. in your state:</b> the daily email goes out, from the same morning's count.</li>
+</ul>
+<p>A state updates its own figures on its own schedule — some daily, some weekly — so a number can
+be unchanged for days because the state has not changed it.</p>
+
+<h2>How a ticket's value is worked out</h2>
+<p>The app's value figure is the average amount of prize money a ticket returns per dollar spent. It
+is worked out from the state's own published numbers, in one of three ways:</p>
+<ol>
+  <li><b>From the prizes left.</b> Where a state publishes how many prizes are left at each level, the
+      value of every unclaimed prize is divided by the tickets estimated to be left. That estimate is
+      the prizes left times the game's overall odds: at 1 in 4, about four tickets remain for every
+      unclaimed prize. It is used only when at least two prize levels are counted and the prize table
+      agrees with the state's own overall odds.</li>
+  <li><b>From the odds of each prize.</b> Where the prizes left cannot be used, each prize is weighted
+      by its published odds — the game's payout as printed, which does not move as prizes are claimed.</li>
+  <li><b>From the state's unclaimed total.</b> Maine and Vermont publish one unclaimed prize total per
+      game instead of counts per level; that total is divided by the tickets estimated to be unsold.</li>
+</ol>
+<p>The first two use the state's counts or odds directly. Maine and Vermont's values, and any worked
+out another way, are marked <b>estimated</b> in the app. Some values are left out
+on purpose: Tennessee publishes no odds per prize, so no value is shown there; a prize that is not
+cash is valued at the amount the state states for it, or not at all; and a value above $1 per $1,
+which can appear near the end of a game, is not shown because it rests on too few tickets.</p>
+
+<h2>The pages built from it</h2>
+<p>Every scratch-off page on this site is generated from the same morning's count, none edited by hand:
+3,056 game pages, 44 state pages each with a best-odds and a
+prizes-remaining page, 293 price pages, and 5 “this
+week” pages. A game page shows the state's published figures — price, top prize, top prizes
+left and the prize table — and the overall odds of winning any prize, worked from the state's own
+prize table where its printed odds leave some prizes out. The app's value figures and scores are not
+on these pages.</p>
 
 <h2>The data</h2>
 <ul>
   <li><b>Official sources only.</b> Every figure is read from the state lottery's own published
-      pages or data feeds. Each game page on this site links to the exact source it came from, so
-      you can check any number yourself.</li>
+      pages or data feeds. Most game pages link to the exact source they came from, and each state's
+      lottery shows its figures on its own website, so you can check any number yourself.</li>
   <li><b>Recounted every morning.</b> A full pass runs daily and the footer of every page carries the
       date it last completed — so if it ever stops, the date visibly stops advancing instead of the
       site quietly claiming to be current.</li>
@@ -275,11 +377,6 @@ worse. Keeping it would have been easy and dishonest.</p>
 unclaimed behind them. That is public information, but it is scattered across a different website
 for every state and changes daily. ScratchWolf collects it, keeps it current, and puts the games
 side by side so the comparison takes seconds instead of an afternoon.</p>
-
-<h2>Who runs it</h2>
-<p>ScratchWolf is built and operated by Wolf Digitable. Questions, corrections, or a number that
-looks wrong: <a href="mailto:support@scratchwolf.com">support@scratchwolf.com</a> — corrections to
-the data are genuinely welcome, since every figure here is checkable against a source we link.</p>
 
 <a class="cta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="about_bottom">
   <b>See your state’s scratch-offs</b>
