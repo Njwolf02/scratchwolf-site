@@ -184,6 +184,21 @@ td a{color:var(--navy);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
+/* Feedback form (lib/pages/feedback.mjs): every control at least 44px; the spam trap off-screen, not display:none,
+   which some bots skip. */
+.feedback{margin:24px 0;display:grid;gap:8px}
+.feedback fieldset{border:1px solid var(--rule);padding:10px 14px;margin:0 0 8px}
+.feedback legend,.feedback label{font-weight:700}
+.feedback .opt,.feedback .hint{font-weight:400;color:var(--muted);font-size:14px;margin:0}
+.feedback .choice{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.feedback .choice input{width:20px;height:20px;margin:0}
+.feedback textarea,.feedback input[type=email]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.feedback [aria-invalid=true]{border:2px solid var(--navy)}
+.feedback button{justify-self:start;min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.feedback button:disabled{opacity:.6;cursor:wait}
+.feedback-msg{margin:0;font-weight:700}
+.feedback-msg:empty{display:none}
+.feedback .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:24px 0}
 .facts div{background:var(--surface);padding:16px}
 .facts dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -303,6 +318,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   are to be claimed soon, and how it ranks against every other Iowa game — free.</span>
 </a>
 <p class="sub">Prize counts come from the Iowa Lottery (<a href="https://ialottery.com/Pages/Games-Scratch/ScratchGamesDetail.aspx?g=693" rel="nofollow noopener">official source</a>) and are recounted every morning.</p>
+<p class="sub feedback-line">Something wrong or missing on this page?
+<a href="https://scratchwolf.com/feedback/?from=%2Fiowa-scratch-offs%2Fscrabble-crossword-game-693%2F">Tell us →</a></p>
 <p><a href="https://scratchwolf.com/iowa-scratch-offs/">← All Iowa scratch-offs</a></p>
 <div class="track-dock" hidden>
   <span>SCRABBLE™ CROSSWORD GAME: an email the morning it loses a top prize</span>
@@ -318,7 +335,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>
