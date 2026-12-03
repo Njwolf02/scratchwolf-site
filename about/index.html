@@ -345,15 +345,15 @@ on these pages.</p>
 data it was not trained on. It exists because a prize count tells you where a game stands
 <em>today</em> and says nothing about where it is heading.</p>
 <p><b>AI Watch</b> estimates how likely each game is to lose a top prize in the next two weeks, and
-flags the ones closest to it. Last scored at <b>0.92 AUC</b> on roughly 187,000 held-out
-observations, covering <b>all 44 states</b> — including the ones that publish too little for us to
-compute a ticket's value at all, where it is the only forward-looking signal there is.</p>
+flags the ones closest to it. Every night it is retrained and checked on data it was not trained on, and
+it covers <b>all 44 states</b> — including the ones that publish too little for us to compute a ticket's
+value at all, where it is the only forward-looking signal there is.</p>
 <p><b>It is a watchlist, not a buy list</b>, and that distinction is measured rather than stylistic.
 Ordering games by this score was tested against three separate measures of whether it produced
 better picks and never beat plain value ranking; on one it was worse. The model is good at spotting
 which games are about to lose a jackpot and poor at deciding what to buy, so that is exactly what we
 use it for.</p>
-<p><b>How it has done, measured live.</b> Of the games AI Watch flagged between September 4 and November 18, <b>28%</b> lost a top prize within 14 days, against <b>7%</b> of comparable games it did not flag — about 4.0× as often. These are the predictions as they were published each morning, scored only after the outcome was known, across 31,273 flagged game-days. It is not perfect: its most confident calls run high — games it put above 30% averaged a 46% prediction and lost a top prize 39% of the time.</p>
+<p><b>How it has done, measured live.</b> Of the games AI Watch flagged between September 4 and November 19, 27.7% lost a top prize within 14 days, against 6.3% of comparable games it did not flag — 4.4× as often. These are the predictions as they were published each morning, scored only after the outcome was known. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 46% prediction and lost a top prize 39% of the time. <a href="https://scratchwolf.com/ai-watch/">See the full AI Watch scorecard →</a></p>
 <p>We also retired a second model rather than keep it running. It ranked games by value minus the
 risk that value collapsed, and it worked when it was built — until the thing it predicted became
 rare enough that the adjustment stopped helping, and on its last run it was making the pick slightly
@@ -391,7 +391,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>
