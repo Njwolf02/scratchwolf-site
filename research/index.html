@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-page-type="research">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"/>
+<title>Do Scratch-Off Picking Rules Work? A Test on State Prize Counts | ScratchWolf</title>
+<meta name="description" content="9 common ways to pick a scratch-off, each tested on 1,047 real picks in 42 states and judged two weeks later. Results, method, limits and data to download."/>
+<link rel="canonical" href="https://scratchwolf.com/research/"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Do Scratch-Off Picking Rules Work? A Test on State Prize Counts | ScratchWolf"/>
+<meta property="og:description" content="9 common ways to pick a scratch-off, each tested on 1,047 real picks in 42 states and judged two weeks later. Results, method, limits and data to download."/>
+<meta property="og:url" content="https://scratchwolf.com/research/"/>
+<meta property="og:site_name" content="ScratchWolf"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta property="og:image" content="https://scratchwolf.com/assets/og-image.png"/>
+<meta name="twitter:image" content="https://scratchwolf.com/assets/og-image.png"/>
+<!-- Google showed a generic GLOBE for scratchwolf.com because /favicon.ico was a 404 and the site
+     served only an SVG. Google's favicon crawler looks for that path by default and wants a raster
+     square sized in multiples of 48px — the one thing an SVG cannot satisfy. Order matters: .ico
+     first for crawlers and old browsers, SVG second so modern browsers prefer the sharp one. -->
+<link rel="icon" href="https://scratchwolf.com/favicon.ico" sizes="32x32"/>
+<link rel="icon" href="https://scratchwolf.com/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="https://scratchwolf.com/apple-touch-icon.png"/>
+<link rel="preload" href="https://scratchwolf.com/assets/fonts/Fraunces-latin.460720442a.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2" as="font" type="font/woff2" crossorigin/>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 800;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/Fraunces-latin.460720442a.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 800;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/Fraunces-latin-ext.bf67426d58.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin-ext.3a00a32f02.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}</style>
+<style>
+/* Light is the base and its values are UNCHANGED — the dark block below only redefines tokens, so
+   the light rendering of all 3,400+ pages is byte-identical to before this was added.
+
+   🚨 --navy AND --brand ARE THE SAME COLOUR IN LIGHT AND MUST NOT BE MERGED. --navy is a TEXT role
+   (headings, links, table links) and INVERTS in dark; --brand is a FILL role (CTA, nav button,
+   appbar button) and stays dark so white text keeps working on it. Collapsing them gives either
+   navy-on-navy fills or invisible headings — exactly the fill-vs-text trap the app hit in four
+   separate places, where primary (text) and brand (background) had to be split for this reason. */
+:root{
+  color-scheme:light;
+  --navy:#0F172A;        /* TEXT: headings, links */
+  --brand:#0F172A;       /* FILL: buttons, CTA panel */
+  --brand-hover:#1e293b;
+  --on-brand:#fff;       /* text ON --brand — never a page-background colour */
+  --on-brand-dim:#cbd5e1;
+  --green:#0e9f6e;
+  --paper:#faf9f6;       /* page background */
+  --surface:#fff;        /* cards, table cells, grid tiles */
+  --surface-2:#f1f5f9;   /* the appbar */
+  --ink:#1c2434;
+  --muted:#5b6472;
+  --appbar-fg:#334155;
+  --rule:#e4e1d8;
+  --bar:#0F172A;         /* the appbar's left accent rule */
+  --fresh-fg:#0b7a54;
+  --fresh-bg:#e7f5ef;
+}
+/* The site had NO dark support at all — no prefers-color-scheme, no color-scheme, no theme-color —
+   while the app ships three theme modes. A visitor whose OS is dark got a full-white page from the
+   marketing site and a dark one from the product. Contrast ratios for every pair below were computed,
+   not eyeballed; all clear AA for text and 3:1 for the graphical marks. */
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --navy:#eef1f6;      /* the text role inverts */
+    --brand:#1b2740;     /* the fill role stays dark, lifted so it reads against --paper */
+    --brand-hover:#243252;
+    --on-brand:#fff;
+    --on-brand-dim:#c3cad6;
+    --green:#34d399;
+    --paper:#0f1115;
+    --surface:#171a20;
+    --surface-2:#181d26;
+    --ink:#e6e8ec;
+    --muted:#a0a8b4;
+    --appbar-fg:#c3cad6;
+    --rule:#2a2f3a;
+    --bar:#34d399;       /* a dark navy rule on a dark ground is invisible; the accent carries it */
+    --fresh-fg:#34d399;
+    --fresh-bg:#0f2a22;
+  }
+}
+*{box-sizing:border-box}body{margin:0;font-family:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+color:var(--ink);background:var(--paper);line-height:1.65}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.15}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--rule);padding:8px 0}
+header a{text-decoration:none;color:var(--navy);font-family:Fraunces,serif;font-weight:800;font-size:19px;
+  display:inline-flex;align-items:center;gap:9px;min-height:44px}
+header a svg{width:26px;height:26px;flex:0 0 26px}
+/* Site-wide nav. The category leaders all carry one and we had only a logo: a persistent bar puts
+   the hub links on all 3,465 pages instead of the homepage alone, which is the cheapest way to get
+   authority into pages that are otherwise reachable only from the sitemap. */
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header nav{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header nav a{font-family:'Public Sans',system-ui,sans-serif;font-size:14px;font-weight:600;
+  color:var(--muted);letter-spacing:.01em;min-height:44px}
+/* 44px targets everywhere (AGENTS.md); on a phone the nav is ONE row under the logo instead of
+   wrapping to two, which pushed every page's h1 ~290px down. */
+@media (max-width:640px){header nav{margin-left:0;width:100%;gap:0 14px;justify-content:space-between}}
+header nav a:hover{color:var(--navy)}
+header nav a.navcta{color:var(--on-brand);background:var(--brand);padding:7px 14px;border-radius:3px}
+header nav a.navcta:hover{color:var(--on-brand)}
+/* Freshness, above the fold. It already existed in the FOOTER, which is below everything on a
+   3,400-row table — the one claim a visitor most wants before trusting a prize count was the last
+   thing they could see. datetime= carries the machine-readable form. */
+.pricetiers{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
+.pricetiers a{display:inline-flex;align-items:baseline;gap:6px;padding:9px 15px;border:1px solid var(--rule);
+  border-radius:3px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:var(--surface)}
+.pricetiers a:hover{border-color:var(--navy)}
+.pricetiers a span{font-weight:400;font-size:13px;color:var(--muted)}
+.fresh{display:inline-block;margin:14px 0 4px;font-family:'Public Sans',system-ui,sans-serif;
+  font-size:13px;font-weight:600;color:var(--fresh-fg);background:var(--fresh-bg);border-radius:99px;padding:5px 12px}
+.fresh::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--green);margin-right:7px;vertical-align:middle}
+/* Shape-based assets outperform every other kind of distinctive asset, and this mark appeared on
+   the hand-authored landing page ONLY — the 3,343 generated pages, which are the ones search
+   traffic actually lands on, carried a text wordmark and no shape at all. */
+.markline{display:flex;align-items:center;gap:10px;margin:34px 0 0}
+.markline svg{width:20px;height:20px;flex:0 0 20px;opacity:.9}
+.markline h2{margin:0}
+.gnum{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+footer .fmark{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+footer .fmark svg{width:20px;height:20px}
+footer .fmark b{font-family:Fraunces,serif;font-size:15px;color:var(--navy)}
+h1{font-size:38px;margin:32px 0 8px;letter-spacing:-.4px}
+.sub{color:var(--muted);margin:0 0 28px;font-size:17px}
+.lead{font-size:18px;line-height:1.6;margin:0 0 20px}
+.related{list-style:none;padding:0;margin:16px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.related li{border:1px solid var(--rule);padding:10px 12px}
+.related .sub{margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:15px}
+/* A 5-column table is ~575px wide; on a 430px phone it was pushing the PAGE BODY to scroll
+   horizontally (measured 599px of content in a 430px viewport). Wide content has to scroll inside
+   its own container — a body that scrolls sideways breaks every other element on the page too, and
+   these state pages are the ones search traffic lands on, overwhelmingly from phones. */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 28px}
+.later{content-visibility:auto}
+.table-wrap>table{margin:0}
+.table-wrap>table th:first-child,.table-wrap>table td:first-child{position:sticky;left:0;background:var(--paper)}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td a{color:var(--navy);font-weight:600}
+/* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
+   whole header is the 44px target; the arrow is text so it reads in both themes. */
+th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button::after{content:'↕';opacity:.45}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+th[aria-sort=descending] button::after{content:'↓';opacity:1}
+th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
+.cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
+.cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
+.cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
+.cta-email span{color:var(--ink)}
+.signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-code{flex:1 1 160px;display:flex}
+.signup-code[hidden]{display:none}
+.signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.signup-row button:disabled{opacity:.6;cursor:wait}
+.signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
+.signup-msg:empty{display:none}
+.signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.track-dock{display:none}
+@media (max-width:640px){
+  .track-dock:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom)) 16px;background:var(--surface);border-top:1px solid var(--rule);
+    box-shadow:0 -2px 10px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
+  .track-dock span{flex:1;line-height:1.3}
+  .track-dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;color:var(--on-brand);background:var(--brand);border-radius:2px;text-decoration:none}
+  .track-dock button{min-width:44px;min-height:44px;font-size:22px;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer}
+  body.has-dock{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+/* Above-the-fold bar. Compact on purpose: these pages must RANK, so the thing a visitor searched
+   for has to stay visible. It orients someone who landed here from Google and gives them the one
+   next step, without becoming an interstitial that buries the content. min-height 44px is the
+   documented minimum tap target. */
+.appbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  margin:18px 0 26px;padding:14px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.appbar p{font-size:14.5px;color:var(--appbar-fg);margin:0;flex:1 1 260px;line-height:1.45}
+.appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
+  color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
+.appbar a:hover{background:var(--brand-hover)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
+.grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
+.grid a:hover{border-color:var(--navy)}
+/* Feedback form (lib/pages/feedback.mjs): every control at least 44px; the spam trap off-screen, not display:none,
+   which some bots skip. */
+.feedback{margin:24px 0;display:grid;gap:8px}
+.feedback fieldset{border:1px solid var(--rule);padding:10px 14px;margin:0 0 8px}
+.feedback legend,.feedback label{font-weight:700}
+.feedback .opt,.feedback .hint{font-weight:400;color:var(--muted);font-size:14px;margin:0}
+.feedback .choice{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.feedback .choice input{width:20px;height:20px;margin:0}
+.feedback textarea,.feedback input[type=email]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.feedback [aria-invalid=true]{border:2px solid var(--navy)}
+.feedback button{justify-self:start;min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.feedback button:disabled{opacity:.6;cursor:wait}
+.feedback-msg{margin:0;font-weight:700}
+.feedback-msg:empty{display:none}
+.feedback .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:24px 0}
+.facts div{background:var(--surface);padding:16px}
+.facts dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.facts dd{margin:6px 0 0;font-size:22px;font-family:Fraunces,serif;color:var(--navy)}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:26px 0 60px;color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+footer p{margin:0 0 10px}
+footer .legal{font-size:12px;line-height:1.6}
+footer .help{font-weight:700;color:var(--ink)}
+.crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
+.source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Scratch-off ranking rules, tested on state lottery prize counts","description":"9 common ways to pick a scratch-off, each tested on 1,047 real picks in 42 states and judged two weeks later. Results, method, limits and data to download.","url":"https://scratchwolf.com/research/","dateModified":"2026-12-17","temporalCoverage":"2026-11-09/2026-12-17","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/research/ranking-rules-test.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/research/ai-watch-record.csv"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Research"}]}]</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
+<script>
+if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
+(function(){try{var q=new URLSearchParams(location.search).get('sw_internal');if(q==='1'){localStorage.setItem('sw-no-analytics','1');alert('This device is now excluded from ScratchWolf analytics.');}else if(q==='0'){localStorage.removeItem('sw-no-analytics');alert('Analytics are back on for this device.');}if(localStorage.getItem('sw-no-analytics')==='1')window['ga-disable-G-755E8P2420']=true;}catch(e){}})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['GB','CH','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO']});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('js',new Date());gtag('config','G-755E8P2420',{content_group:document.documentElement.getAttribute('data-page-type')||'other'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ga-event]');if(!a)return;var p={link_url:a.href,page_type:document.body.getAttribute('data-page-type')||'other'};for(var k in a.dataset)if(k.indexOf('ga')===0&&k!=='gaEvent')p[k.slice(2).replace(/^./,function(c){return c.toLowerCase();})]=a.dataset[k];gtag('event',a.getAttribute('data-ga-event'),p);});
+</script>
+</head>
+<body data-page-type="research">
+<header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
+<nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+
+<p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Research</p>
+<h1>Do the usual ways of picking a scratch-off work?</h1>
+<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> We tested 9 ways people choose a game on 1,047 real picks in 42 states, and checked each pick two weeks later against the state lotteries’ own prize counts.</p>
+
+<h2>What we found</h2>
+<ul>
+  <li><b>Highest expected value</b> picked the games worth the most two weeks later: 85¢ per $1 on average.</li>
+  <li>In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.</li>
+  <li>Collapses were rare: 6 of the 9 rules picked no game whose value collapsed in these weeks, and the most was 4.4% of picks, for “Highest Wolf Factor (buy old, not new)”.</li>
+  <li>No rule picks a winning ticket. Every result is printed before the ticket reaches the store; these numbers are about how much prize money is left in a game, not about any one ticket.</li>
+</ul>
+
+<h2>The results</h2>
+<p class="note">Mean and median value are of the picked games 14 days after the pick. Value is the prize money a game would return per $1 spent, worked out from the prizes the state says are still unclaimed. A collapse is a drop of 15¢ per $1 or more within 14 days. Picks are each rule’s choice in one state on one day.</p>
+<div class="table-wrap">
+<table data-sortable>
+<thead><tr><th data-sort="text">Rule</th><th class="num" data-sort="num" data-first="desc">Mean value</th>
+<th class="num" data-sort="num" data-first="desc">Median</th><th class="num" data-sort="num">Collapses</th><th class="num" data-sort="num" data-first="desc">Picks</th></tr></thead>
+<tbody>
+<tr><td>Highest expected value</td><td class="num" data-v="0.8503">85¢</td><td class="num" data-v="0.839">84¢</td><td class="num" data-v="0.0306">3.1%</td><td class="num" data-v="1047">1,047</td></tr>
+<tr><td>Expected value minus AI Watch claim risk</td><td class="num" data-v="0.837">84¢</td><td class="num" data-v="0.8337">83¢</td><td class="num" data-v="0.0287">2.9%</td><td class="num" data-v="1047">1,047</td></tr>
+<tr><td>Highest ticket price</td><td class="num" data-v="0.7807">78¢</td><td class="num" data-v="0.7903">79¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
+<tr><td>Shortest overall odds</td><td class="num" data-v="0.7713">77¢</td><td class="num" data-v="0.7755">78¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
+<tr><td>Highest Wolf Factor (buy old, not new)</td><td class="num" data-v="0.7534">75¢</td><td class="num" data-v="0.7502">75¢</td><td class="num" data-v="0.0444">4.4%</td><td class="num" data-v="924">924</td></tr>
+<tr><td>Most tickets left (estimated)</td><td class="num" data-v="0.7064">71¢</td><td class="num" data-v="0.7137">71¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="952">952</td></tr>
+<tr><td>Largest share of top prizes left</td><td class="num" data-v="0.6968">70¢</td><td class="num" data-v="0.7042">70¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="973">973</td></tr>
+<tr><td>Short odds, top prizes intact</td><td class="num" data-v="0.6444">64¢</td><td class="num" data-v="0.6543">65¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
+<tr><td>Lowest AI Watch claim risk</td><td class="num" data-v="0.6405">64¢</td><td class="num" data-v="0.6305">63¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
+</tbody>
+</table>
+</div>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
+<p><a href="https://scratchwolf.com/research/ranking-rules-test.csv" download>Download these results (CSV)</a></p>
+<h3>What each rule picks</h3>
+<ul><li><b>Highest expected value:</b> The game returning the most prize money per $1, from the state’s own remaining prize counts.</li><li><b>Highest Wolf Factor (buy old, not new):</b> The game whose top prizes are lasting longest compared with its tickets.</li><li><b>Largest share of top prizes left:</b> The game with the biggest share of its top prizes still unclaimed.</li><li><b>Shortest overall odds:</b> The game with the shortest overall odds printed on the ticket.</li><li><b>Short odds, top prizes intact:</b> Shortest overall odds, weighted by the share of top prizes left.</li><li><b>Highest ticket price:</b> The most expensive game.</li><li><b>Most tickets left (estimated):</b> The game with the largest estimated share of its tickets unsold.</li><li><b>Lowest AI Watch claim risk:</b> The game least likely to lose a top prize in the next two weeks.</li><li><b>Expected value minus AI Watch claim risk:</b> Value per $1, less the chance of losing a top prize in the next two weeks.</li></ul>
+
+<h2>How the test works</h2>
+<ul>
+  <li><b>The picks.</b> On each day from November 9 to December 3, 2026, in each state with at least 3 games we could value, every rule chose one game using only what was known that morning. That gave 1,047 state-days; a rule that needs a figure a state does not publish made fewer picks.</li>
+  <li><b>The judgement.</b> Each pick was scored by the game’s value 14 days later, from the same daily prize counts, through December 17, 2026.</li>
+  <li><b>The two AI Watch rules</b> use a claim-risk model trained the same way as <a href="https://scratchwolf.com/ai-watch/">AI Watch</a>, but only on earlier days than any pick, so it never saw the outcomes it is judged on.</li>
+  <li><b>Why only these weeks.</b> Our value figures before November included errors we have since corrected and listed in the <a href="https://scratchwolf.com/about/#changelog">changelog</a>. Testing on them would test the errors.</li>
+</ul>
+
+<h2>What this does not show</h2>
+<ul>
+  <li><b>It is one period.</b> An earlier run, on picks before September, found ranking by shortest odds had the highest collapse rate of the rules then tested; in these weeks it had none. The gap in value two weeks later held in both. Read the collapse column as true of these weeks only.</li>
+  <li><b>“Highest expected value” is not the app’s Buy Score.</b> The <a href="https://scratchwolf.com/methodology/">Buy Score</a> weighs value with four other parts and has not been tested this way yet.</li>
+  <li><b>Value is an average across a whole game</b>, not your chance of winning. A game worth 85¢ per $1 still loses money for most tickets bought.</li>
+</ul>
+
+<h2>AI Watch’s record</h2>
+<p>Of the games AI Watch flagged between September 18 and December 3, 28.4% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time. Every prediction is stored the morning it is made and scored once the outcome is known; the method and the state-by-state record are on the <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a>.</p>
+<p><a href="https://scratchwolf.com/research/ai-watch-record.csv" download>Download AI Watch’s record, nationally and by state (CSV)</a></p>
+
+<h2>Cite this</h2>
+<p class="note">ScratchWolf (2026). Picking scratch-off games: 9 ranking rules tested on state lottery prize counts. Data through December 17, 2026. https://scratchwolf.com/research/</p>
+<p>The test is <code>scripts/compare-pick-strategies.py</code>, run on December 17, 2026. The shortest-odds rule’s 77¢ and the other figures on this site that quote this test are read from the same results file, so they change together when it is re-run.</p></main>
+<footer><div class="wrap">
+<div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
+<p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
+educational tool — we do not sell tickets or accept wagers.</p>
+<p class="legal">ScratchWolf is not affiliated with or endorsed by any state lottery. Data is
+collected from official public sources and may be delayed; all lottery games have a negative
+expected return over time and results are never guaranteed. Nothing here is a prediction or a
+promise of winning. For adults 18+ (19/21 where required).</p>
+<p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+</div></footer>
+</body>
+</html>

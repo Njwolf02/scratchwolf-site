@@ -1,0 +1,10 @@
+rule,mean_value_per_dollar_14d_later,median_value_per_dollar_14d_later,collapse_rate,picks,picks_from,picks_to,judged_through,horizon_days,collapse_means_drop_of_at_least,run_date
+Highest expected value,0.8503,0.839,0.0306,1047,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+"Highest Wolf Factor (buy old, not new)",0.7534,0.7502,0.0444,924,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+Largest share of top prizes left,0.6968,0.7042,0,973,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+Shortest overall odds,0.7713,0.7755,0,1047,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+"Short odds, top prizes intact",0.6444,0.6543,0,1047,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+Highest ticket price,0.7807,0.7903,0,1047,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+Most tickets left (estimated),0.7064,0.7137,0,952,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+Lowest AI Watch claim risk,0.6405,0.6305,0,1047,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
+Expected value minus AI Watch claim risk,0.837,0.8337,0.0287,1047,2026-11-09,2026-12-03,2026-12-17,14,0.15,2026-12-17
