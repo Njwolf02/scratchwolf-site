@@ -145,6 +145,13 @@ table{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:15px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
 th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 td a{color:var(--navy);font-weight:600}
+/* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
+   whole header is the 44px target; the arrow is text so it reads in both themes. */
+th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button::after{content:'↕';opacity:.45}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+th[aria-sort=descending] button::after{content:'↓';opacity:1}
+th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
@@ -211,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About ScratchWolf — where the data comes from and how it is worked out","description":"How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,996 scratch-offs in 43 states and D.C.","url":"https://scratchwolf.com/about/","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About ScratchWolf — where the data comes from and how it is worked out","description":"How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,996 scratch-offs in 43 states and D.C.","url":"https://scratchwolf.com/about/","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/","logo":"https://scratchwolf.com/favicon-192.png","parentOrganization":{"@type":"Organization","name":"Wolf Digitable","url":"https://wolfdigitable.com/"}}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -226,7 +233,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="about">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Prize counts checked <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap">
 <h1>Where these numbers come from</h1>
 <p class="sub">ScratchWolf recounts the unclaimed prizes on every active scratch-off game in
 43 states and D.C., every morning, straight from each state lottery's own published data. This page
@@ -298,8 +305,9 @@ which is what is named here. Most game pages also link to the exact source their
   <li><b>4:00 a.m. Eastern:</b> every state's pages and data feeds are read, and each game's numbers
       are rebuilt from them.</li>
   <li><b>8:30 a.m. Eastern:</b> any state whose read came back incomplete is read again.</li>
-  <li><b>About 11:15 a.m. Eastern:</b> this site is rebuilt from the result. The date at the top and
-      bottom of every page is the day of that rebuild, so if it ever stops, the date stops too.</li>
+  <li><b>About 11:15 a.m. Eastern:</b> this site is rebuilt from the result. The date at the top of
+      each page is the day its numbers last changed, so a page whose state has not published anything new
+      keeps its earlier date rather than claiming an update that did not happen.</li>
   <li><b>9:00 a.m. in your state:</b> the daily email goes out, from the same morning's count.</li>
 </ul>
 <p>A state updates its own figures on its own schedule — some daily, some weekly — so a number can
@@ -327,21 +335,21 @@ which can appear near the end of a game, is not shown because it rests on too fe
 
 <h2>The pages built from it</h2>
 <p>Every scratch-off page on this site is generated from the same morning's count, none edited by hand:
-2,996 game pages, 44 state pages each with an odds page and a
-prizes-remaining page, 293 price pages, and 5 “this
+2,996 game pages, 44 state pages each with a prizes-remaining
+page, 293 price pages, and 5 “this
 week” pages. A game page shows the state's published figures — price, top prize, top prizes
 left and the prize table — and the overall odds of winning any prize, worked from the state's own
 prize table where its printed odds leave some prizes out. The app's value figures and scores are not
-on these pages.</p>
+on these pages; <a href="https://scratchwolf.com/methodology/">how the Buy Score is worked out</a> is, in full.</p>
 
 <h2>The data</h2>
 <ul>
   <li><b>Official sources only.</b> Every figure is read from the state lottery's own published
       pages or data feeds. Most game pages link to the exact source they came from, and each state's
       lottery shows its figures on its own website, so you can check any number yourself.</li>
-  <li><b>Recounted every morning.</b> A full pass runs daily and the footer of every page carries the
-      date it last completed — so if it ever stops, the date visibly stops advancing instead of the
-      site quietly claiming to be current.</li>
+  <li><b>Recounted every morning.</b> A full pass runs daily, and each page shows the day its numbers
+      last changed. Most states change something every day, so if the count ever stopped, the dates would
+      visibly stop advancing instead of the site quietly claiming to be current.</li>
   <li><b>Measured accuracy.</b> Stored odds are checked against the exact pages the states served,
       game by game. Last re-measured on 30 October 2026: <b>2,734 of 2,737 matched (99.9%)</b>. The
       three that did not were a typo on a state's own page and two games whose page the state
@@ -375,6 +383,42 @@ rare enough that the adjustment stopped helping, and on its last run it was maki
 worse. Keeping it would have been easy and dishonest.</p>
 <p>What it is not: no model here predicts a winning ticket, and none can. See below.</p>
 
+<h2 id="corrections">Corrections</h2>
+<p>Corrections and the changelog below are handled by ScratchWolf's owner: <b>Nick, Kentucky</b>.</p>
+<p>If a number here looks wrong, tell us through the <a href="https://scratchwolf.com/feedback/">feedback form</a> or at
+<a href="mailto:support@scratchwolf.com">support@scratchwolf.com</a>. What happens next:</p>
+<ul>
+  <li><b>We check it against the state's own page,</b> usually the next morning. The state lottery's figure is
+      the official one: where ours differs, theirs wins.</li>
+  <li><b>We fix the cause, not just the number,</b> so the same mistake cannot come back on another game, and the
+      corrected figure appears at the next morning's update.</li>
+  <li><b>We say so here.</b> Any mistake in a figure, a claim or a game's status that readers could have seen is
+      listed in the changelog below as a correction, with its date and what was wrong. Corrections are never
+      removed.</li>
+  <li><b>A blank beats a guess.</b> When we cannot stand behind a number, we show nothing rather than an estimate
+      presented as fact.</li>
+</ul>
+
+<h2 id="changelog">Changelog</h2>
+<p>What changed in what you see on ScratchWolf, newest first.</p>
+<ul class="changelog">
+  <li><time datetime="2026-12-17">December 17, 2026</time> <b>Correction.</b> Georgia free-ticket prizes were listed as cash: a free ticket read “$5” beside the real $5 cash prize, and cash-plus-ticket prizes read as plain cash. They now say “$5 (Free Ticket)” and “$4 (Free $2 Ticket + $2)”. The values used for payouts were already right and did not change.</li>
+  <li><time datetime="2026-12-17">December 17, 2026</time> Published how the Buy Score is worked out, with every weight and two worked examples. State tables now sort by price, top prize, overall odds and top prizes left. Each state’s odds page became a section of its state page. Pages now carry the date their numbers last changed instead of the date the site was rebuilt. Added this corrections policy and changelog.</li>
+  <li><time datetime="2026-12-14">December 14, 2026</time> <b>Correction.</b> The site counted Washington, D.C. as a state. It covers 43 states and Washington, D.C. A claim about how many states other sites cover was out of date and was removed.</li>
+  <li><time datetime="2026-12-14">December 14, 2026</time> Pennsylvania redesigned its lottery site; its games are now read from the state’s new games feed.</li>
+  <li><time datetime="2026-12-11">December 11, 2026</time> <b>Correction.</b> The app showed a prize count the state does not publish as “0” or “none left”. An unpublished count now shows as unknown.</li>
+  <li><time datetime="2026-12-06">December 6, 2026</time> <b>Correction.</b> A payout worked out from a game’s launch figures is no longer shown where it contradicts the payout the state itself states.</li>
+  <li><time datetime="2026-12-03">December 3, 2026</time> Published the AI Watch scorecard: every prediction scored after the outcome was known.</li>
+  <li><time datetime="2026-11-29">November 29, 2026</time> Added the responsible gambling page, linked from every page and email, and expanded this page to say who runs the site, where each state’s numbers come from and how value is worked out.</li>
+  <li><time datetime="2026-11-25">November 25, 2026</time> <b>Correction.</b> For 74 games the site showed a printed top-prize total the state does not publish. Those totals are no longer shown.</li>
+  <li><time datetime="2026-11-25">November 25, 2026</time> <b>Correction.</b> A payout above $1 per $1 can appear near the end of a game when too few tickets are left to count on. Those are no longer shown at any stage of a game.</li>
+  <li><time datetime="2026-11-24">November 24, 2026</time> A game whose state has stopped publishing its prize counts now says so, instead of showing its last counts as current.</li>
+  <li><time datetime="2026-11-14">November 14, 2026</time> Pages now say when a state’s lottery has stopped updating its figures (Idaho, since October 13).</li>
+  <li><time datetime="2026-11-07">November 7, 2026</time> <b>Correction.</b> Free-ticket prizes in Kansas, Louisiana and New Mexico were valued at $0, which read payouts about 10¢ per $1 low on 91 games.</li>
+  <li><time datetime="2026-11-07">November 7, 2026</time> <b>Correction.</b> Maine’s per-game payouts were withdrawn and Vermont’s limited, because the state totals they were worked out from overstated them as games sold.</li>
+  <li><time datetime="2026-11-01">November 1, 2026</time> <b>Correction.</b> Fifteen Indiana, Idaho, Iowa and Pennsylvania games showed payouts between 93¢ and $1.50 per $1, because a prize level the state does not count was read as sold out.</li>
+</ul>
+
 <h2>What ScratchWolf is not</h2>
 <ul>
   <li><b>Not a way to buy tickets.</b> We do not sell tickets, take wagers, or pay prizes. We are an
@@ -399,14 +443,14 @@ side by side so the comparison takes seconds instead of an afternoon.</p>
 </a></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
-<p>Prize counts last recounted <time datetime="2026-12-17">December 17, 2026</time> from official state
-lottery sources. ScratchWolf is an educational tool — we do not sell tickets or accept wagers.</p>
+<p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
+educational tool — we do not sell tickets or accept wagers.</p>
 <p class="legal">ScratchWolf is not affiliated with or endorsed by any state lottery. Data is
 collected from official public sources and may be delayed; all lottery games have a negative
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

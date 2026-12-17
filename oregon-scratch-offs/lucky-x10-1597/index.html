@@ -145,6 +145,13 @@ table{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:15px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
 th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 td a{color:var(--navy);font-weight:600}
+/* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
+   whole header is the 44px target; the arrow is text so it reads in both themes. */
+th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button::after{content:'↕';opacity:.45}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+th[aria-sort=descending] button::after{content:'↓';opacity:1}
+th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
@@ -211,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Lucky X10 — Oregon scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Lucky X10, a $5 Oregon Lottery scratch-off (game #1597).","url":"https://scratchwolf.com/oregon-scratch-offs/lucky-x10-1597/","identifier":"1597","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on Lucky X10?","acceptedAnswer":{"@type":"Answer","text":"0 of the 2 top prizes are still unclaimed, according to the Oregon Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning Lucky X10?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Lucky X10 are 1 in 3.80. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Lucky X10 cost?","acceptedAnswer":{"@type":"Answer","text":"A Lucky X10 ticket costs $5 at Oregon Lottery retailers."}},{"@type":"Question","name":"What is the biggest prize still available on Lucky X10?","acceptedAnswer":{"@type":"Answer","text":"$500 — the Oregon Lottery still shows 1 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Oregon","item":"https://scratchwolf.com/oregon-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Lucky X10"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Lucky X10 — Oregon scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Lucky X10, a $5 Oregon Lottery scratch-off (game #1597).","url":"https://scratchwolf.com/oregon-scratch-offs/lucky-x10-1597/","identifier":"1597","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on Lucky X10?","acceptedAnswer":{"@type":"Answer","text":"0 of the 2 top prizes are still unclaimed, according to the Oregon Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning Lucky X10?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Lucky X10 are 1 in 3.80. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Lucky X10 cost?","acceptedAnswer":{"@type":"Answer","text":"A Lucky X10 ticket costs $5 at Oregon Lottery retailers."}},{"@type":"Question","name":"What is the biggest prize still available on Lucky X10?","acceptedAnswer":{"@type":"Answer","text":"$500 — the Oregon Lottery still shows 1 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Oregon","item":"https://scratchwolf.com/oregon-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Lucky X10"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -226,12 +233,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="game">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Prize counts checked <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a> › Lucky X10</p>
 <h1>Lucky X10</h1>
 <p class="sub">Oregon Lottery scratch-off · Game #1597</p>
-<p class="lead">All 2 of Lucky X10's top prizes have been claimed, by the Oregon Lottery's latest published count. Lucky X10 is a $5 instant game from the Oregon Lottery, listed as game #1597. Its overall odds of winning any prize are 1 in 3.80.</p>
+<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> All 2 of Lucky X10's top prizes have been claimed, by the Oregon Lottery's latest published count. Lucky X10 is a $5 instant game from the Oregon Lottery, listed as game #1597. Its overall odds of winning any prize are 1 in 3.80.</p>
 <dl class="facts">
   <div><dt>Ticket price</dt><dd>$5</dd></div>
   <div><dt>Top prize</dt><dd>$50,000</dd></div>
@@ -259,6 +266,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <p>These are the Oregon Lottery's own published numbers. The app scores this ticket against every other Oregon game and tracks how fast its prizes are going.</p>
   <a href="https://scratchwolf.com/app/game/or/1597" data-ga-event="app_cta" data-ga-placement="game_top" data-ga-state="OR">See this game’s Buy Score →</a>
 </div>
+<p class="note"><a href="https://scratchwolf.com/methodology/">How the Buy Score is worked out</a>: what goes into it, how much each part counts, and a worked example.</p>
 <h2>Prizes remaining by tier</h2>
 <div class="table-wrap"><table><thead><tr><th>Prize</th><th class="num">Remaining</th><th class="num">Originally printed</th></tr></thead>
 <tbody><tr>
@@ -338,14 +346,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
-<p>Prize counts last recounted <time datetime="2026-12-17">December 17, 2026</time> from official state
-lottery sources. ScratchWolf is an educational tool — we do not sell tickets or accept wagers.</p>
+<p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
+educational tool — we do not sell tickets or accept wagers.</p>
 <p class="legal">ScratchWolf is not affiliated with or endorsed by any state lottery. Data is
 collected from official public sources and may be delayed; all lottery games have a negative
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

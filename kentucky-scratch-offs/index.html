@@ -145,6 +145,13 @@ table{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:15px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
 th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 td a{color:var(--navy);font-weight:600}
+/* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
+   whole header is the 44px target; the arrow is text so it reads in both themes. */
+th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button::after{content:'↕';opacity:.45}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+th[aria-sort=descending] button::after{content:'↓';opacity:1}
+th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
@@ -211,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Kentucky scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 88 active Kentucky Lottery scratch-off games.","url":"https://scratchwolf.com/kentucky-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Kentucky scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"88 Kentucky Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Kentucky Lottery's own published data."}},{"@type":"Question","name":"Which Kentucky scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Fastest Road to $3 Million™ has the shortest published overall odds in Kentucky, at 1 in 2.60. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. We backtested eight common strategies and picking on overall odds came out the weakest of them, so treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Kentucky scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"16 Kentucky games are still on sale with every advertised top prize already claimed: $5,000,000 Fortune, Wild Cash 200X, $500,000 Snowfall, 24K Gold, Cash Bonus, and 11 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Kentucky prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Kentucky Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Kentucky"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Kentucky scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 88 active Kentucky Lottery scratch-off games.","url":"https://scratchwolf.com/kentucky-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Kentucky scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"88 Kentucky Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Kentucky Lottery's own published data."}},{"@type":"Question","name":"Which Kentucky scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Fastest Road to $3 Million™ has the shortest published overall odds in Kentucky, at 1 in 2.60. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. We backtested eight common strategies and picking on overall odds came out the weakest of them, so treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Kentucky scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"16 Kentucky games are still on sale with every advertised top prize already claimed: $5,000,000 Fortune, Wild Cash 200X, $500,000 Snowfall, 24K Gold, Cash Bonus, and 11 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Kentucky prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Kentucky Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Kentucky"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -226,13 +233,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Prize counts checked <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Kentucky</p>
 <h1>Kentucky Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 88 active Kentucky Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead">88 Kentucky Lottery scratch-offs are on sale, from $1 to $50. The Kentucky Lottery publishes how many top prizes are left for 87 of them, and 16 are still sold with every top prize gone. The biggest top prize still unclaimed is $3,300,000, on $5 Million Money Maker.</p>
+<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> 88 Kentucky Lottery scratch-offs are on sale, from $1 to $50. The Kentucky Lottery publishes how many top prizes are left for 87 of them, and 16 are still sold with every top prize gone. The biggest top prize still unclaimed is $3,300,000, on $5 Million Money Maker.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 6 Kentucky games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="KY">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=KY" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="KY">See the AI Watch list →</a>
@@ -241,7 +248,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="KY" data-name="Kentucky" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>16 Kentucky scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
-  <span>One short email each morning: the Kentucky games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Every Sunday: this week's best Kentucky tickets. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
+  <span>One short email each morning: the Kentucky games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
   <input type="hidden" name="state" value="ky"/>
   <div class="signup-row">
     <label class="vh" for="signup-email">Email address</label>
@@ -255,630 +262,640 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <p class="signup-msg" role="status" aria-live="polite"></p>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
+<p class="note">Sort by price, top prize, overall odds or top prizes left with the column headings. A dash is a figure the Kentucky Lottery does not publish; it always sorts last.</p>
 <div class="table-wrap">
-<table>
-<thead><tr><th>Game</th><th class="num">Price</th><th class="num">Top prize</th>
-<th class="num">Overall odds</th><th class="num">Top prizes left</th></tr></thead>
+<table data-sortable>
+<thead><tr><th data-sort="text">Game</th><th class="num" data-sort="num">Price</th><th class="num" data-sort="num" data-first="desc">Top prize</th>
+<th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th></tr></thead>
 <tbody>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/5-000-000-fortune-953/">$5,000,000 Fortune</a></td>
-  <td class="num">$50</td>
-  <td class="num">$3,400,000</td>
-  <td class="num">1 in 2.77</td>
-  <td class="num">0</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="3400000">$3,400,000</td>
+  <td class="num" data-v="2.77">1 in 2.77</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/5-million-money-maker-169/">$5 Million Money Maker</a></td>
-  <td class="num">$50</td>
-  <td class="num">$3,300,000</td>
-  <td class="num">1 in 3.47</td>
-  <td class="num">2</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="3300000">$3,300,000</td>
+  <td class="num" data-v="3.47">1 in 3.47</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/fastest-road-to-3-million-757/">Fastest Road to $3 Million™</a></td>
-  <td class="num">$30</td>
-  <td class="num">$2,514,835</td>
-  <td class="num">1 in 2.60</td>
-  <td class="num">2</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="2514835">$2,514,835</td>
+  <td class="num" data-v="2.6">1 in 2.60</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/mega-multiplier-879/">Mega Multiplier!</a></td>
-  <td class="num">$30</td>
-  <td class="num">$2,281,000</td>
-  <td class="num">1 in 2.61</td>
-  <td class="num">1</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="2281000">$2,281,000</td>
+  <td class="num" data-v="2.61">1 in 2.61</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/30-set-for-life-150/">$30 Set For Life</a></td>
-  <td class="num">$30</td>
-  <td class="num">$2,059,000</td>
-  <td class="num">1 in 3.51</td>
-  <td class="num">2</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="2059000">$2,059,000</td>
+  <td class="num" data-v="3.51">1 in 3.51</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/instant-millionaire-110/">Instant Millionaire</a></td>
-  <td class="num">$50</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.47</td>
-  <td class="num">2</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.47">1 in 3.47</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/2-000-000-diamond-dazzler-810/">$2,000,000 Diamond Dazzler</a></td>
-  <td class="num">$30</td>
-  <td class="num">$1,742,000</td>
-  <td class="num">1 in 3.12</td>
-  <td class="num">1</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="1742000">$1,742,000</td>
+  <td class="num" data-v="3.12">1 in 3.12</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/20-set-for-life-151/">$20 Set For Life</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,372,000</td>
-  <td class="num">1 in 3.40</td>
-  <td class="num">2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1372000">$1,372,000</td>
+  <td class="num" data-v="3.4">1 in 3.40</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-cash-200x-989/">Wild Cash 200X</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,025,000</td>
-  <td class="num">1 in 3.49</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1025000">$1,025,000</td>
+  <td class="num" data-v="3.49">1 in 3.49</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/millionaire-club-904/">Millionaire Club</a></td>
-  <td class="num">$50</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 2.98</td>
-  <td class="num">1</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="2.98">1 in 2.98</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/deluxe-gold-128/">Deluxe Gold</a></td>
-  <td class="num">$30</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.91</td>
-  <td class="num">1</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.91">1 in 3.91</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/1-000-000-luck-848/">$1,000,000 Luck</a></td>
-  <td class="num">$20</td>
-  <td class="num">$862,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">1</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="862000">$862,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/max-a-million-747/">Max-A-Million</a></td>
-  <td class="num">$20</td>
-  <td class="num">$838,278</td>
-  <td class="num">1 in 3.61</td>
-  <td class="num">2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="838278">$838,278</td>
+  <td class="num" data-v="3.61">1 in 3.61</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/scarlet-7s-172/">Scarlet 7s</a></td>
-  <td class="num">$20</td>
-  <td class="num">$777,000</td>
-  <td class="num">1 in 3.80</td>
-  <td class="num">2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="777000">$777,000</td>
+  <td class="num" data-v="3.8">1 in 3.80</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/750-000-extravaganza-139/">$750,000 Extravaganza</a></td>
-  <td class="num">$20</td>
-  <td class="num">$750,000</td>
-  <td class="num">1 in 4.02</td>
-  <td class="num">1</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="750000">$750,000</td>
+  <td class="num" data-v="4.02">1 in 4.02</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/lucky-streak-116/">Lucky Streak</a></td>
-  <td class="num">$20</td>
-  <td class="num">$750,000</td>
-  <td class="num">1 in 2.63</td>
-  <td class="num">1</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="750000">$750,000</td>
+  <td class="num" data-v="2.63">1 in 2.63</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/10-set-for-life-152/">$10 Set For Life</a></td>
-  <td class="num">$10</td>
-  <td class="num">$686,000</td>
-  <td class="num">1 in 3.92</td>
-  <td class="num">2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="686000">$686,000</td>
+  <td class="num" data-v="3.92">1 in 3.92</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/mega-cash-997/">Mega Cash</a></td>
-  <td class="num">$20</td>
-  <td class="num">$670,000</td>
-  <td class="num">1 in 3.14</td>
-  <td class="num">2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="670000">$670,000</td>
+  <td class="num" data-v="3.14">1 in 3.14</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/double-up-103/">Double Up</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.58</td>
-  <td class="num">1</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.58">1 in 3.58</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/500-000-snowfall-168/">$500,000 Snowfall</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.91</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.91">1 in 3.91</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/24k-gold-142/">24K Gold</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.95</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.95">1 in 3.95</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/cash-bonus-987/">Cash Bonus</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 2.61</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="2.61">1 in 2.61</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/hot-money-multiplier-119/">Hot Money Multiplier</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.59</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.59">1 in 3.59</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/jackson-127/">Jackson</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 2.68</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="2.68">1 in 2.68</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/money-maker-133/">Money Maker</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.73</td>
-  <td class="num">0</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.73">1 in 3.73</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/5-set-for-life-153/">$5 Set For Life</a></td>
-  <td class="num">$5</td>
-  <td class="num">$343,000</td>
-  <td class="num">1 in 4.14</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="343000">$343,000</td>
+  <td class="num" data-v="4.14">1 in 4.14</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/black-diamond-dazzler-122/">Black Diamond Dazzler</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.49</td>
-  <td class="num">1</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.49">1 in 3.49</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-cash-100x-990/">Wild Cash 100X</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.42</td>
-  <td class="num">0</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.42">1 in 3.42</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/power-10s-806/">Power 10's</a></td>
-  <td class="num">$10</td>
-  <td class="num">$210,000</td>
-  <td class="num">1 in 3.48</td>
-  <td class="num">1</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="210000">$210,000</td>
+  <td class="num" data-v="3.48">1 in 3.48</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/200-000-lions-share-115/">$200,000 Lion's Share</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.38</td>
-  <td class="num">4</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.38">1 in 3.38</td>
+  <td class="num" data-v="4">4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/hamilton-126/">Hamilton</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.46</td>
-  <td class="num">1</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.46">1 in 3.46</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/1000-loaded-841/">$1000 Loaded!</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.27</td>
-  <td class="num">2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.27">1 in 3.27</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/200-000-crossword-147/">$200,000 Crossword</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.38</td>
-  <td class="num">2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.38">1 in 3.38</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/200-000-wild-cherries-158/">$200,000 Wild Cherries</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.72</td>
-  <td class="num">2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.72">1 in 3.72</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/triple-jackpot-746/">Triple Jackpot</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.45</td>
-  <td class="num">3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.45">1 in 3.45</td>
+  <td class="num" data-v="3">3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/200-000-nest-egg-793/">$200,000 Nest Egg ®</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.37</td>
-  <td class="num">1</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.37">1 in 3.37</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/bluegrass-blowout-994/">Bluegrass Blowout</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.12</td>
-  <td class="num">8</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.12">1 in 3.12</td>
+  <td class="num" data-v="8">8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/win-big-118/">Win Big</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.38</td>
-  <td class="num">1</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.38">1 in 3.38</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/200-000-max-141/">$200,000 Max</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.87</td>
-  <td class="num">1</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.87">1 in 3.87</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/holiday-riches-167/">Holiday Riches</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.84</td>
-  <td class="num">0</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.84">1 in 3.84</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-cash-50x-991/">Wild Cash 50X</a></td>
-  <td class="num">$5</td>
-  <td class="num">$175,000</td>
-  <td class="num">1 in 3.68</td>
-  <td class="num">0</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="175000">$175,000</td>
+  <td class="num" data-v="3.68">1 in 3.68</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/instant-jackpot-171/">Instant Jackpot</a></td>
-  <td class="num">$10</td>
-  <td class="num">$150,000</td>
-  <td class="num">1 in 3.66</td>
-  <td class="num">2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="150000">$150,000</td>
+  <td class="num" data-v="3.66">1 in 3.66</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/emerald-10s-138/">Emerald 10's</a></td>
-  <td class="num">$10</td>
-  <td class="num">$150,000</td>
-  <td class="num">1 in 3.95</td>
-  <td class="num">0</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="150000">$150,000</td>
+  <td class="num" data-v="3.95">1 in 3.95</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/2-set-for-life-154/">$2 Set For Life</a></td>
-  <td class="num">$2</td>
-  <td class="num">$137,000</td>
-  <td class="num">1 in 4.77</td>
-  <td class="num">1</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="137000">$137,000</td>
+  <td class="num" data-v="4.77">1 in 4.77</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/kentucky-jackpot-966/">Kentucky Jackpot</a></td>
-  <td class="num">$5</td>
-  <td class="num">$125,000</td>
-  <td class="num">1 in 3.52</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="125000">$125,000</td>
+  <td class="num" data-v="3.52">1 in 3.52</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/queen-of-hearts-137/">Queen of Hearts</a></td>
-  <td class="num">$5</td>
-  <td class="num">$125,000</td>
-  <td class="num">1 in 3.89</td>
-  <td class="num">2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="125000">$125,000</td>
+  <td class="num" data-v="3.89">1 in 3.89</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/lincoln-125/">Lincoln</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.81</td>
-  <td class="num">2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.81">1 in 3.81</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/100-000-winter-spectacular-170/">$100,000 Winter Spectacular</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.83</td>
-  <td class="num">3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="3">3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/100-000-jackpot-113/">$100,000 Jackpot</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.67</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.67">1 in 3.67</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/diamonds-131/">Diamonds</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 4.95</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="4.95">1 in 4.95</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/monopoly-50x-112/">Monopoly® 50X</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 4.26</td>
-  <td class="num">0</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="4.26">1 in 4.26</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/national-lampoons-christmas-vacation-161/">National Lampoon's Christmas Vacation</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">0</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-cash-multiplier-883/">Wild Cash Multiplier - 883</a></td>
-  <td class="num">$5</td>
-  <td class="num">$90,000</td>
-  <td class="num">1 in 3.65</td>
-  <td class="num">—</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="90000">$90,000</td>
+  <td class="num" data-v="3.65">1 in 3.65</td>
+  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/mega-super-hot-7s-975/">Mega Super Hot 7s</a></td>
-  <td class="num">$5</td>
-  <td class="num">$77,777</td>
-  <td class="num">1 in 3.29</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="77777">$77,777</td>
+  <td class="num" data-v="3.29">1 in 3.29</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/money-train-121/">Money Train</a></td>
-  <td class="num">$5</td>
-  <td class="num">$75,000</td>
-  <td class="num">1 in 3.89</td>
-  <td class="num">2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="75000">$75,000</td>
+  <td class="num" data-v="3.89">1 in 3.89</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/fun-5s-157/">Fun 5's</a></td>
-  <td class="num">$5</td>
-  <td class="num">$75,000</td>
-  <td class="num">1 in 3.80</td>
-  <td class="num">4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="75000">$75,000</td>
+  <td class="num" data-v="3.8">1 in 3.80</td>
+  <td class="num" data-v="4">4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/strike-it-rich-117/">Strike It Rich</a></td>
-  <td class="num">$5</td>
-  <td class="num">$75,000</td>
-  <td class="num">1 in 3.67</td>
-  <td class="num">2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="75000">$75,000</td>
+  <td class="num" data-v="3.67">1 in 3.67</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-7s-105/">Wild 7's</a></td>
-  <td class="num">$5</td>
-  <td class="num">$75,000</td>
-  <td class="num">1 in 3.54</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="75000">$75,000</td>
+  <td class="num" data-v="3.54">1 in 3.54</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/1-set-for-life-155/">$1 Set For Life</a></td>
-  <td class="num">$1</td>
-  <td class="num">$68,000</td>
-  <td class="num">1 in 4.83</td>
-  <td class="num">2</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="68000">$68,000</td>
+  <td class="num" data-v="4.83">1 in 4.83</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/mood-money-936/">Mood Money</a></td>
-  <td class="num">$5</td>
-  <td class="num">$60,000</td>
-  <td class="num">1 in 3.63</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="60000">$60,000</td>
+  <td class="num" data-v="3.63">1 in 3.63</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/did-i-win-130/">Did I Win?</a></td>
-  <td class="num">$5</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.09</td>
-  <td class="num">4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.09">1 in 4.09</td>
+  <td class="num" data-v="4">4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/electric-diamonds-120/">Electric Diamonds</a></td>
-  <td class="num">$3</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 3.98</td>
-  <td class="num">2</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="3.98">1 in 3.98</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/chills-bills-159/">Chills &amp; Bills</a></td>
-  <td class="num">$5</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 3.71</td>
-  <td class="num">1</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="3.71">1 in 3.71</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/cash-overload-146/">Cash Overload</a></td>
-  <td class="num">$5</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.11</td>
-  <td class="num">2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.11">1 in 4.11</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/super-7s-140/">Super 7's</a></td>
-  <td class="num">$3</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.05</td>
-  <td class="num">0</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.05">1 in 4.05</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/peppermint-payout-x3-166/">Peppermint Payout X3</a></td>
-  <td class="num">$3</td>
-  <td class="num">$40,000</td>
-  <td class="num">1 in 4.06</td>
-  <td class="num">2</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="40000">$40,000</td>
+  <td class="num" data-v="4.06">1 in 4.06</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/bingo-crossword-134/">Bingo Crossword</a></td>
-  <td class="num">$3</td>
-  <td class="num">$40,000</td>
-  <td class="num">1 in 3.89</td>
-  <td class="num">0</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="40000">$40,000</td>
+  <td class="num" data-v="3.89">1 in 3.89</td>
+  <td class="num" data-v="0">0</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-cash-30x-992/">Wild Cash 30X</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.49</td>
-  <td class="num">1</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.49">1 in 3.49</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/payday-multiplier-845/">PAYDAY Multiplier</a></td>
-  <td class="num">$2</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 4.65</td>
-  <td class="num">3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="4.65">1 in 4.65</td>
+  <td class="num" data-v="3">3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/witches-brew-bucks-156/">Witches Brew Bucks</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.80</td>
-  <td class="num">2</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.8">1 in 3.80</td>
+  <td class="num" data-v="2">2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/kentucky-humane-society-135/">Kentucky Humane Society™</a></td>
-  <td class="num">$2</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 4.64</td>
-  <td class="num">1</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="4.64">1 in 4.64</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/bingo-759/">Bingo</a></td>
-  <td class="num">$3</td>
-  <td class="num">$25,000</td>
-  <td class="num">1 in 3.59</td>
-  <td class="num">31</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="25000">$25,000</td>
+  <td class="num" data-v="3.59">1 in 3.59</td>
+  <td class="num" data-v="31">31</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/crossword-758/">Crossword</a></td>
-  <td class="num">$3</td>
-  <td class="num">$25,000</td>
-  <td class="num">1 in 3.86</td>
-  <td class="num">13</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="25000">$25,000</td>
+  <td class="num" data-v="3.86">1 in 3.86</td>
+  <td class="num" data-v="13">13</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/monopoly-20x-111/">Monopoly® 20X</a></td>
-  <td class="num">$2</td>
-  <td class="num">$25,000</td>
-  <td class="num">1 in 4.69</td>
-  <td class="num">1</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="25000">$25,000</td>
+  <td class="num" data-v="4.69">1 in 4.69</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/holiday-gold-winter-green-festive-red-165/">Holiday Gold - Winter Green - Festive Red</a></td>
-  <td class="num">$2</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 4.73</td>
-  <td class="num">1</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.73">1 in 4.73</td>
+  <td class="num" data-v="1">1</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/wild-8s-696/">Wild 8's</a></td>
-  <td class="num">$1</td>
-  <td class="num">$8,000</td>
-  <td class="num">1 in 4.65</td>
-  <td class="num">34</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="8000">$8,000</td>
+  <td class="num" data-v="4.65">1 in 4.65</td>
+  <td class="num" data-v="34">34</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/1-break-fort-knox-710/">$1 Break Fort Knox</a></td>
-  <td class="num">$1</td>
-  <td class="num">$5,000</td>
-  <td class="num">1 in 4.85</td>
-  <td class="num">8</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="4.85">1 in 4.85</td>
+  <td class="num" data-v="8">8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/snow-bank-164/">Snow Bank</a></td>
-  <td class="num">$1</td>
-  <td class="num">$2,000</td>
-  <td class="num">1 in 4.81</td>
-  <td class="num">3</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="2000">$2,000</td>
+  <td class="num" data-v="4.81">1 in 4.81</td>
+  <td class="num" data-v="3">3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/maximum-money-blowout-160/">Maximum Money Blowout</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000</td>
-  <td class="num">1 in 8.52</td>
-  <td class="num">1,121</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000">$2,000</td>
+  <td class="num" data-v="8.52">1 in 8.52</td>
+  <td class="num" data-v="1121">1,121</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/mega-bonus-blowout-123/">Mega Bonus Blowout</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000</td>
-  <td class="num">1 in 9.93</td>
-  <td class="num">460</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000">$2,000</td>
+  <td class="num" data-v="9.93">1 in 9.93</td>
+  <td class="num" data-v="460">460</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/600-lions-share-114/">$600 Lion's Share</a></td>
-  <td class="num">$10</td>
-  <td class="num">$600</td>
-  <td class="num">1 in 3.14</td>
-  <td class="num">964</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="600">$600</td>
+  <td class="num" data-v="3.14">1 in 3.14</td>
+  <td class="num" data-v="964">964</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/big-bonus-blowout-132/">Big Bonus Blowout</a></td>
-  <td class="num">$10</td>
-  <td class="num">$550</td>
-  <td class="num">1 in 9.76</td>
-  <td class="num">705</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="550">$550</td>
+  <td class="num" data-v="9.76">1 in 9.76</td>
+  <td class="num" data-v="705">705</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/bonus-blowout-930/">Bonus Blowout</a></td>
-  <td class="num">$10</td>
-  <td class="num">$550</td>
-  <td class="num">1 in 9.76</td>
-  <td class="num">73</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="550">$550</td>
+  <td class="num" data-v="9.76">1 in 9.76</td>
+  <td class="num" data-v="73">73</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/super-cash-bonus-wheel-162/">Super Cash Bonus Wheel</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 3.77</td>
-  <td class="num">662</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="3.77">1 in 3.77</td>
+  <td class="num" data-v="662">662</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/king-of-spades-136/">King of Spades</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 4.11</td>
-  <td class="num">3,780</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.11">1 in 4.11</td>
+  <td class="num" data-v="3780">3,780</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/50-100-500-blowout-973/">$50, $100, &amp; $500 Blowout</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 9.75</td>
-  <td class="num">5,192</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="9.75">1 in 9.75</td>
+  <td class="num" data-v="5192">5,192</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/500-cash-980/">$500 Cash!</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 3.98</td>
-  <td class="num">1,750</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="3.98">1 in 3.98</td>
+  <td class="num" data-v="1750">1,750</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/hit-250-944/">HIT $250</a></td>
-  <td class="num">$5</td>
-  <td class="num">$250</td>
-  <td class="num">1 in 3.52</td>
-  <td class="num">444</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="250">$250</td>
+  <td class="num" data-v="3.52">1 in 3.52</td>
+  <td class="num" data-v="444">444</td>
 </tr>
 </tbody>
 </table>
 </div>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
+
+<h2 id="odds">The shortest overall odds in Kentucky &mdash; and why they are not the best buy</h2>
+<p>The shortest overall odds of any Kentucky scratch-off on sale belong to Fastest Road to $3 Million™, at 1 in 2.60. Sort the table above by overall odds to rank every game the same way.</p>
+<p>Nearly every scratch-off site ranks games on this one number. We tested it: over 90 days of daily prize counts we
+compared eight ranking rules, and ranking by shortest overall odds came out <strong>worst</strong>, with the highest
+collapse rate of any rule at <strong>1.86%</strong>, against <strong>1.47%</strong> for ranking on expected value.
+Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize, very often one equal to the ticket price,
+and they are fixed the day a game is printed, while the prizes still unclaimed change every day.</p>
 
 <div class="markline"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><h2>Every top prize is gone on 16 Kentucky games</h2></div>
 <p class="sub">These are still on sale, but their jackpots have all been claimed. Straight from the
@@ -1011,8 +1028,7 @@ Kentucky Lottery's own prize counts — worth checking before you hand over the 
 <p>16 Kentucky games are still on sale with every advertised top prize already claimed: $5,000,000 Fortune, Wild Cash 200X, $500,000 Snowfall, 24K Gold, Cash Bonus, and 11 more. They are listed in full above.</p>
 <h3>How often are these Kentucky prize counts updated?</h3>
 <p>Every morning. ScratchWolf re-reads the Kentucky Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released.</p>
-<p class="more"><a href="https://scratchwolf.com/kentucky-scratch-offs/best-odds/">See every Kentucky scratch-off ranked by overall odds &rarr;</a><br>
-<a href="https://scratchwolf.com/kentucky-scratch-offs/prizes-remaining/">See which Kentucky games still have their top prizes &rarr;</a></p>
+<p class="more"><a href="https://scratchwolf.com/kentucky-scratch-offs/prizes-remaining/">See which Kentucky games still have their top prizes &rarr;</a></p>
 <h2>By ticket price</h2>
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
 effect, though not the strongest signal. Pick a tier to see every Kentucky game at that
@@ -1025,14 +1041,14 @@ price, ranked.</p>
 <ul class="grid"><li><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></li><li><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></li><li><a href="https://scratchwolf.com/california-scratch-offs/">California</a></li><li><a href="https://scratchwolf.com/colorado-scratch-offs/">Colorado</a></li><li><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></li><li><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></li><li><a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a></li><li><a href="https://scratchwolf.com/florida-scratch-offs/">Florida</a></li><li><a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a></li><li><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></li><li><a href="https://scratchwolf.com/idaho-scratch-offs/">Idaho</a></li><li><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></li><li><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></li><li><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></li><li><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></li><li><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></li><li><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></li><li><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></li><li><a href="https://scratchwolf.com/michigan-scratch-offs/">Michigan</a></li><li><a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a></li><li><a href="https://scratchwolf.com/missouri-scratch-offs/">Missouri</a></li><li><a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a></li><li><a href="https://scratchwolf.com/montana-scratch-offs/">Montana</a></li><li><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></li><li><a href="https://scratchwolf.com/nebraska-scratch-offs/">Nebraska</a></li><li><a href="https://scratchwolf.com/new-hampshire-scratch-offs/">New Hampshire</a></li><li><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></li><li><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></li><li><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></li><li><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></li><li><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></li><li><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></li><li><a href="https://scratchwolf.com/pennsylvania-scratch-offs/">Pennsylvania</a></li><li><a href="https://scratchwolf.com/rhode-island-scratch-offs/">Rhode Island</a></li><li><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></li><li><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></li><li><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></li><li><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></li><li><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></li><li><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></li><li><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></li><li><a href="https://scratchwolf.com/wisconsin-scratch-offs/">Wisconsin</a></li><li><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></li></ul></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
-<p>Prize counts last recounted <time datetime="2026-12-17">December 17, 2026</time> from official state
-lottery sources. ScratchWolf is an educational tool — we do not sell tickets or accept wagers.</p>
+<p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
+educational tool — we do not sell tickets or accept wagers.</p>
 <p class="legal">ScratchWolf is not affiliated with or endorsed by any state lottery. Data is
 collected from official public sources and may be delayed; all lottery games have a negative
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

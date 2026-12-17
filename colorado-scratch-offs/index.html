@@ -145,6 +145,13 @@ table{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:15px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
 th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 td a{color:var(--navy);font-weight:600}
+/* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
+   whole header is the 44px target; the arrow is text so it reads in both themes. */
+th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button::after{content:'↕';opacity:.45}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+th[aria-sort=descending] button::after{content:'↓';opacity:1}
+th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
@@ -211,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Colorado scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 86 active Colorado Lottery scratch-off games.","url":"https://scratchwolf.com/colorado-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Colorado scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"86 Colorado Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Colorado Lottery's own published data."}},{"@type":"Question","name":"Which Colorado scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$3,000,000 EXTREME FORTUNE has the shortest published overall odds in Colorado, at 1 in 2.56. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. We backtested eight common strategies and picking on overall odds came out the weakest of them, so treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Colorado scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"11 Colorado games are still on sale with every advertised top prize already claimed: $3,000,000 Millionaire Maker, Decade of Dollars, 100X, MONOPOLY™, Wild Cherry Crossword, and 6 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Colorado prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Colorado Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Colorado"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Colorado scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 86 active Colorado Lottery scratch-off games.","url":"https://scratchwolf.com/colorado-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Colorado scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"86 Colorado Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Colorado Lottery's own published data."}},{"@type":"Question","name":"Which Colorado scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$3,000,000 EXTREME FORTUNE has the shortest published overall odds in Colorado, at 1 in 2.56. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. We backtested eight common strategies and picking on overall odds came out the weakest of them, so treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Colorado scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"11 Colorado games are still on sale with every advertised top prize already claimed: $3,000,000 Millionaire Maker, Decade of Dollars, 100X, MONOPOLY™, Wild Cherry Crossword, and 6 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Colorado prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Colorado Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Colorado"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -226,13 +233,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Prize counts checked <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Colorado</p>
 <h1>Colorado Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 86 active Colorado Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead">86 Colorado Lottery scratch-offs are on sale, from $1 to $50. The Colorado Lottery publishes how many top prizes are left for every one of them, and 11 are still sold with every top prize gone. The biggest top prize still unclaimed is $6,000,000, on SET FOR LIFE.</p>
+<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> 86 Colorado Lottery scratch-offs are on sale, from $1 to $50. The Colorado Lottery publishes how many top prizes are left for every one of them, and 11 are still sold with every top prize gone. The biggest top prize still unclaimed is $6,000,000, on SET FOR LIFE.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 7 Colorado games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="CO">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=CO" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="CO">See the AI Watch list →</a>
@@ -241,7 +248,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="CO" data-name="Colorado" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>11 Colorado scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
-  <span>One short email each morning: the Colorado games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Every Sunday: this week's best Colorado tickets. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
+  <span>One short email each morning: the Colorado games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
   <input type="hidden" name="state" value="co"/>
   <div class="signup-row">
     <label class="vh" for="signup-email">Email address</label>
@@ -255,616 +262,626 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <p class="signup-msg" role="status" aria-live="polite"></p>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
+<p class="note">Sort by price, top prize, overall odds or top prizes left with the column headings. A dash is a figure the Colorado Lottery does not publish; it always sorts last.</p>
 <div class="table-wrap">
-<table>
-<thead><tr><th>Game</th><th class="num">Price</th><th class="num">Top prize</th>
-<th class="num">Overall odds</th><th class="num">Top prizes left</th></tr></thead>
+<table data-sortable>
+<thead><tr><th data-sort="text">Game</th><th class="num" data-sort="num">Price</th><th class="num" data-sort="num" data-first="desc">Top prize</th>
+<th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th></tr></thead>
 <tbody>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/set-for-life-2891/">SET FOR LIFE</a></td>
-  <td class="num">$50</td>
-  <td class="num">$6,000,000</td>
-  <td class="num">1 in 3.42</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="6000000">$6,000,000</td>
+  <td class="num" data-v="3.42">1 in 3.42</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/3-000-000-extreme-fortune-2912/">$3,000,000 EXTREME FORTUNE</a></td>
-  <td class="num">$50</td>
-  <td class="num">$3,000,000</td>
-  <td class="num">1 in 2.56</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="3000000">$3,000,000</td>
+  <td class="num" data-v="2.56">1 in 2.56</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/3-000-000-millionaire-maker-2886/">$3,000,000 Millionaire Maker</a></td>
-  <td class="num">$50</td>
-  <td class="num">$3,000,000</td>
-  <td class="num">1 in 2.56</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="3000000">$3,000,000</td>
+  <td class="num" data-v="2.56">1 in 2.56</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/decade-of-dollars-2864/">Decade of Dollars</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,200,000</td>
-  <td class="num">1 in 3.01</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1200000">$1,200,000</td>
+  <td class="num" data-v="3.01">1 in 3.01</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/extreme-cash-2927/">EXTREME CASH</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.38</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.38">1 in 3.38</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/magnificent-millions-2939/">MAGNIFICENT MILLIONS</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 4.85</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="4.85">1 in 4.85</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/casino-cash-chips-2775/">Casino Ca$h Chips</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.02</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.02">1 in 3.02</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/platinum-8s-2883/">PLATINUM 8s</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 4.85</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="4.85">1 in 4.85</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/triple-red-777-2913/">TRIPLE RED 777</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 2.83</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="2.83">1 in 2.83</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/200x-2879/">200X</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.27</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.27">1 in 3.27</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/200x-2924/">200X</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.27</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.27">1 in 3.27</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/diamond-10s-2909/">DIAMOND 10s</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.46</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.46">1 in 3.46</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/monopoly-2875/">MONOPOLY™</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.15</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.15">1 in 3.15</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/25-million-cash-explosion-2858/">$25 Million Cash Explosion®</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 2.98</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="2.98">1 in 2.98</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/best-chance-to-be-a-millionaire-2885/">Best Chance To Be A Millionaire</a></td>
-  <td class="num">$50</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.30</td>
-  <td class="num">1 of 8</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.3">1 in 3.30</td>
+  <td class="num" data-v="1">1 of 8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/decade-of-dollars-2863/">Decade of Dollars</a></td>
-  <td class="num">$10</td>
-  <td class="num">$600,000</td>
-  <td class="num">1 in 3.62</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="600000">$600,000</td>
+  <td class="num" data-v="3.62">1 in 3.62</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/500-000-holiday-bonus-2948/">$500,000 HOLIDAY BONUS</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 2.99</td>
-  <td class="num">4 of 4</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="2.99">1 in 2.99</td>
+  <td class="num" data-v="4">4 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/500-000-crossword-2917/">$500,000 Crossword</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.04</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.04">1 in 3.04</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/decade-of-dollars-2862/">Decade of Dollars</a></td>
-  <td class="num">$5</td>
-  <td class="num">$300,000</td>
-  <td class="num">1 in 3.96</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="300000">$300,000</td>
+  <td class="num" data-v="3.96">1 in 3.96</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/uno-2925/">UNO™</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.36</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.36">1 in 3.36</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/250-000-jumbo-bucks-crossword-2911/">$250,000 JUMBO BUCKS CROSSWORD</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.29</td>
-  <td class="num">7 of 9</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.29">1 in 3.29</td>
+  <td class="num" data-v="7">7 of 9</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/emerald-9s-2908/">EMERALD 9s</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.62</td>
-  <td class="num">3 of 4</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.62">1 in 3.62</td>
+  <td class="num" data-v="3">3 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/colorado-gold-rush-2931/">COLORADO GOLD RUSH</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.52</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.52">1 in 3.52</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/250-000-deuces-wild-poker-2890/">$250,000 DEUCE$ WILD POKER</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.74</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.74">1 in 3.74</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/250-000-golden-casino-2842/">$250,000 Golden Casino</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.64</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.64">1 in 3.64</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/double-up-2935/">DOUBLE UP!</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 4.90</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="4.9">1 in 4.90</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/monopoly-100x-2764/">MONOPOLY™ 100X</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.32</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.32">1 in 3.32</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/bonus-multiplier-bingo-2893/">BONUS Multiplier BINGO</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.37</td>
-  <td class="num">1 of 4</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.37">1 in 3.37</td>
+  <td class="num" data-v="1">1 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/ultimate-dash-shopping-spree-2914/">ULTIMATE DASH® Shopping Spree</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.39</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.39">1 in 3.39</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/100x-2923/">100X</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.52</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.52">1 in 3.52</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/monopoly-2874/">MONOPOLY™</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/wild-cherry-crossword-2846/">Wild Cherry Crossword</a></td>
-  <td class="num">$10</td>
-  <td class="num">$250,000</td>
-  <td class="num">1 in 3.29</td>
-  <td class="num">0 of 8</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="250000">$250,000</td>
+  <td class="num" data-v="3.29">1 in 3.29</td>
+  <td class="num" data-v="0">0 of 8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/national-lampoons-christmas-vacation-2947/">NATIONAL LAMPOON'S CHRISTMAS VACATION™</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.72</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.72">1 in 3.72</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/jurassic-world-2882/">JURASSIC WORLD</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.62</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.62">1 in 3.62</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/national-lampoons-christmas-vacation-2903/">NATIONAL LAMPOON'S CHRISTMAS VACATION</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.72</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.72">1 in 3.72</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/national-lampoons-vacation-2904/">NATIONAL LAMPOON'S VACATION</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200,000</td>
-  <td class="num">1 in 3.72</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.72">1 in 3.72</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/rocky-mountain-cube-bingo-2880/">Rocky Mountain Cube Bingo</a></td>
-  <td class="num">$5</td>
-  <td class="num">$140,000</td>
-  <td class="num">1 in 3.50</td>
-  <td class="num">3 of 8</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="140000">$140,000</td>
+  <td class="num" data-v="3.5">1 in 3.50</td>
+  <td class="num" data-v="3">3 of 8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/monopoly-2873/">MONOPOLY™</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.65</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.65">1 in 3.65</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/loteria-grande-2952/">LOTERIA™ GRANDE</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.43</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.43">1 in 3.43</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/crossword-cash-2928/">CROSSWORD CASH</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.92</td>
-  <td class="num">3 of 4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.92">1 in 3.92</td>
+  <td class="num" data-v="3">3 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/100-000-blast-2941/">$100,000 BLAST</a></td>
-  <td class="num">$10</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.61</td>
-  <td class="num">5 of 6</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.61">1 in 3.61</td>
+  <td class="num" data-v="5">5 of 6</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/double-your-money-2940/">DOUBLE YOUR MONEY</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 5.12</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="5.12">1 in 5.12</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/100-000-blackjack-tripler-2887/">$100,000 Blackjack Tripler</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.91</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.91">1 in 3.91</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/uno-2926/">UNO™</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.81</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.81">1 in 3.81</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/loteria-grande-2902/">LOTERIA™ Grande</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.43</td>
-  <td class="num">2 of 4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.43">1 in 3.43</td>
+  <td class="num" data-v="2">2 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/broncos-blitz-2934/">BRONCOS BLITZ</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.45</td>
-  <td class="num">2 of 4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.45">1 in 3.45</td>
+  <td class="num" data-v="2">2 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/orange-cash-2892/">ORANGE CASH</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.45</td>
-  <td class="num">2 of 6</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.45">1 in 3.45</td>
+  <td class="num" data-v="2">2 of 6</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/ruby-8s-2907/">RUBY 8s</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.85</td>
-  <td class="num">1 of 4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.85">1 in 3.85</td>
+  <td class="num" data-v="1">1 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/50x-2922/">50X</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.75</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.75">1 in 3.75</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/dynamite-crossword-2854/">Dynamite Crossword</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.93</td>
-  <td class="num">0 of 5</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.93">1 in 3.93</td>
+  <td class="num" data-v="0">0 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/lady-luck-2915/">LADY LUCK</a></td>
-  <td class="num">$5</td>
-  <td class="num">$100,000</td>
-  <td class="num">1 in 3.93</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.93">1 in 3.93</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/winter-winnings-2946/">WINTER WINNINGS</a></td>
-  <td class="num">$5</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 3.71</td>
-  <td class="num">3 of 4</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="3.71">1 in 3.71</td>
+  <td class="num" data-v="3">3 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/30x-2921/">30X</a></td>
-  <td class="num">$3</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 3.74</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="3.74">1 in 3.74</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/30x-2876/">30X</a></td>
-  <td class="num">$3</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 3.74</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="3.74">1 in 3.74</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/denver-nuggets-2859/">Denver Nuggets</a></td>
-  <td class="num">$5</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.03</td>
-  <td class="num">0 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.03">1 in 4.03</td>
+  <td class="num" data-v="0">0 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/ka-pow-bingo-2828/">KA-POW BINGO</a></td>
-  <td class="num">$3</td>
-  <td class="num">$40,000</td>
-  <td class="num">1 in 3.83</td>
-  <td class="num">5 of 8</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="40000">$40,000</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="5">5 of 8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/ka-pow-bingo-2829/">KA-POW BINGO</a></td>
-  <td class="num">$3</td>
-  <td class="num">$40,000</td>
-  <td class="num">1 in 3.83</td>
-  <td class="num">5 of 8</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="40000">$40,000</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="5">5 of 8</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/lucky-7s-crossword-2918/">LUCKY 7s CROSSWORD</a></td>
-  <td class="num">$3</td>
-  <td class="num">$40,000</td>
-  <td class="num">1 in 3.56</td>
-  <td class="num">3 of 5</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="40000">$40,000</td>
+  <td class="num" data-v="3.56">1 in 3.56</td>
+  <td class="num" data-v="3">3 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/loteria-2951/">LOTERIA™</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.82</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.82">1 in 3.82</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/5-hearts-2889/">5 HEARTS</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/winning-country-2929/">WINNING COUNTRY</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/loteria-2856/">Loteria™</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.81</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.81">1 in 3.81</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/loteria-2901/">LOTERIA™</a></td>
-  <td class="num">$3</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 3.82</td>
-  <td class="num">0 of 3</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.82">1 in 3.82</td>
+  <td class="num" data-v="0">0 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/20-000-frenzy-2900/">$20,000 FRENZY</a></td>
-  <td class="num">$20</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 3.01</td>
-  <td class="num">7 of 22</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="3.01">1 in 3.01</td>
+  <td class="num" data-v="7">7 of 22</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/20-000-frenzy-holiday-edition-2899/">$20,000 FRENZY Holiday Edition</a></td>
-  <td class="num">$20</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 3.01</td>
-  <td class="num">7 of 22</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="3.01">1 in 3.01</td>
+  <td class="num" data-v="7">7 of 22</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/monopoly-2871/">MONOPOLY™</a></td>
-  <td class="num">$2</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 4.39</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.39">1 in 4.39</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/20x-2920/">20X</a></td>
-  <td class="num">$2</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 4.17</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.17">1 in 4.17</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/sapphire-7s-2906/">SAPPHIRE 7s</a></td>
-  <td class="num">$2</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 4.43</td>
-  <td class="num">1 of 4</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.43">1 in 4.43</td>
+  <td class="num" data-v="1">1 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/triple-play-2884/">TRIPLE Play</a></td>
-  <td class="num">$2</td>
-  <td class="num">$20,000</td>
-  <td class="num">1 in 4.17</td>
-  <td class="num">0 of 2</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.17">1 in 4.17</td>
+  <td class="num" data-v="0">0 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/seasons-greetings-2945/">SEASON'S GREETINGS</a></td>
-  <td class="num">$3</td>
-  <td class="num">$15,000</td>
-  <td class="num">1 in 3.10</td>
-  <td class="num">1 of 4</td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="15000">$15,000</td>
+  <td class="num" data-v="3.1">1 in 3.10</td>
+  <td class="num" data-v="1">1 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/lucky-13-2942/">LUCKY 13</a></td>
-  <td class="num">$2</td>
-  <td class="num">$13,000</td>
-  <td class="num">1 in 4.21</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="13000">$13,000</td>
+  <td class="num" data-v="4.21">1 in 4.21</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/lucky-13-2933/">LUCKY 13</a></td>
-  <td class="num">$2</td>
-  <td class="num">$13,000</td>
-  <td class="num">1 in 4.21</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="13000">$13,000</td>
+  <td class="num" data-v="4.21">1 in 4.21</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/peppermint-payout-2944/">PEPPERMINT PAYOUT</a></td>
-  <td class="num">$2</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 3.90</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="3.9">1 in 3.90</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/amethyst-6s-2905/">AMETHYST 6s</a></td>
-  <td class="num">$1</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 4.73</td>
-  <td class="num">2 of 4</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="4.73">1 in 4.73</td>
+  <td class="num" data-v="2">2 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/monopoly-2870/">MONOPOLY™</a></td>
-  <td class="num">$1</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 4.53</td>
-  <td class="num">1 of 4</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="4.53">1 in 4.53</td>
+  <td class="num" data-v="1">1 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/10x-2919/">10X®</a></td>
-  <td class="num">$1</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 4.56</td>
-  <td class="num">1 of 5</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="4.56">1 in 4.56</td>
+  <td class="num" data-v="1">1 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/black-cherry-slots-2888/">Black Cherry Slots</a></td>
-  <td class="num">$1</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 4.53</td>
-  <td class="num">1 of 4</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="4.53">1 in 4.53</td>
+  <td class="num" data-v="1">1 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/ultimate-blowout-2955/">ULTIMATE BLOWOUT</a></td>
-  <td class="num">$50</td>
-  <td class="num">$5,000</td>
-  <td class="num">1 in 7.85</td>
-  <td class="num">1103 of 1130</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="7.85">1 in 7.85</td>
+  <td class="num" data-v="1103">1103 of 1130</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/reindeer-riches-2943/">REINDEER RICHES</a></td>
-  <td class="num">$1</td>
-  <td class="num">$5,000</td>
-  <td class="num">1 in 4.04</td>
-  <td class="num">3 of 4</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="4.04">1 in 4.04</td>
+  <td class="num" data-v="3">3 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/mad-money-2932/">MAD MONEY</a></td>
-  <td class="num">$1</td>
-  <td class="num">$1,000</td>
-  <td class="num">1 in 4.89</td>
-  <td class="num">71 of 145</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="1000">$1,000</td>
+  <td class="num" data-v="4.89">1 in 4.89</td>
+  <td class="num" data-v="71">71 of 145</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/cold-cash-blowout-2953/">COLD CASH BLOWOUT</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 9.74</td>
-  <td class="num">4366 of 4570</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="9.74">1 in 9.74</td>
+  <td class="num" data-v="4366">4366 of 4570</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/500-frenzy-2868/">$500 Frenzy</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 3.74</td>
-  <td class="num">427 of 4100</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="3.74">1 in 3.74</td>
+  <td class="num" data-v="427">427 of 4100</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/50-100-500-blowout-2910/">$50, $100 &amp; $500 BLOWOUT</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 9.74</td>
-  <td class="num">368 of 4550</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="9.74">1 in 9.74</td>
+  <td class="num" data-v="368">368 of 4550</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/50-100-500-blowout-2898/">$50, $100 &amp; $500 BLOWOUT</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 9.74</td>
-  <td class="num">368 of 4550</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="9.74">1 in 9.74</td>
+  <td class="num" data-v="368">368 of 4550</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/150th-birthday-2930/">150th BIRTHDAY!</a></td>
-  <td class="num">$5</td>
-  <td class="num">$150</td>
-  <td class="num">1 in 3.53</td>
-  <td class="num">47 of 480</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="150">$150</td>
+  <td class="num" data-v="3.53">1 in 3.53</td>
+  <td class="num" data-v="47">47 of 480</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/colorado-scratch-offs/colorado-cash-crop-2936/">COLORADO CA$H CROP™</a></td>
-  <td class="num">$2</td>
-  <td class="num">$100</td>
-  <td class="num">1 in 3.99</td>
-  <td class="num">487 of 1260</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="100">$100</td>
+  <td class="num" data-v="3.99">1 in 3.99</td>
+  <td class="num" data-v="487">487 of 1260</td>
 </tr>
 </tbody>
 </table>
 </div>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
+
+<h2 id="odds">The shortest overall odds in Colorado &mdash; and why they are not the best buy</h2>
+<p>The shortest overall odds of any Colorado scratch-off on sale belong to $3,000,000 EXTREME FORTUNE, at 1 in 2.56. Sort the table above by overall odds to rank every game the same way.</p>
+<p>Nearly every scratch-off site ranks games on this one number. We tested it: over 90 days of daily prize counts we
+compared eight ranking rules, and ranking by shortest overall odds came out <strong>worst</strong>, with the highest
+collapse rate of any rule at <strong>1.86%</strong>, against <strong>1.47%</strong> for ranking on expected value.
+Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize, very often one equal to the ticket price,
+and they are fixed the day a game is printed, while the prizes still unclaimed change every day.</p>
 
 <div class="markline"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><h2>Every top prize is gone on 11 Colorado games</h2></div>
 <p class="sub">These are still on sale, but their jackpots have all been claimed. Straight from the
@@ -967,8 +984,7 @@ Colorado Lottery's own prize counts — worth checking before you hand over the 
 <p>11 Colorado games are still on sale with every advertised top prize already claimed: $3,000,000 Millionaire Maker, Decade of Dollars, 100X, MONOPOLY™, Wild Cherry Crossword, and 6 more. They are listed in full above.</p>
 <h3>How often are these Colorado prize counts updated?</h3>
 <p>Every morning. ScratchWolf re-reads the Colorado Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released.</p>
-<p class="more"><a href="https://scratchwolf.com/colorado-scratch-offs/best-odds/">See every Colorado scratch-off ranked by overall odds &rarr;</a><br>
-<a href="https://scratchwolf.com/colorado-scratch-offs/prizes-remaining/">See which Colorado games still have their top prizes &rarr;</a></p>
+<p class="more"><a href="https://scratchwolf.com/colorado-scratch-offs/prizes-remaining/">See which Colorado games still have their top prizes &rarr;</a></p>
 <h2>By ticket price</h2>
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
 effect, though not the strongest signal. Pick a tier to see every Colorado game at that
@@ -981,14 +997,14 @@ price, ranked.</p>
 <ul class="grid"><li><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></li><li><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></li><li><a href="https://scratchwolf.com/california-scratch-offs/">California</a></li><li><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></li><li><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></li><li><a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a></li><li><a href="https://scratchwolf.com/florida-scratch-offs/">Florida</a></li><li><a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a></li><li><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></li><li><a href="https://scratchwolf.com/idaho-scratch-offs/">Idaho</a></li><li><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></li><li><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></li><li><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></li><li><a href="https://scratchwolf.com/kentucky-scratch-offs/">Kentucky</a></li><li><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></li><li><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></li><li><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></li><li><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></li><li><a href="https://scratchwolf.com/michigan-scratch-offs/">Michigan</a></li><li><a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a></li><li><a href="https://scratchwolf.com/missouri-scratch-offs/">Missouri</a></li><li><a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a></li><li><a href="https://scratchwolf.com/montana-scratch-offs/">Montana</a></li><li><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></li><li><a href="https://scratchwolf.com/nebraska-scratch-offs/">Nebraska</a></li><li><a href="https://scratchwolf.com/new-hampshire-scratch-offs/">New Hampshire</a></li><li><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></li><li><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></li><li><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></li><li><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></li><li><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></li><li><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></li><li><a href="https://scratchwolf.com/pennsylvania-scratch-offs/">Pennsylvania</a></li><li><a href="https://scratchwolf.com/rhode-island-scratch-offs/">Rhode Island</a></li><li><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></li><li><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></li><li><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></li><li><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></li><li><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></li><li><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></li><li><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></li><li><a href="https://scratchwolf.com/wisconsin-scratch-offs/">Wisconsin</a></li><li><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></li></ul></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
-<p>Prize counts last recounted <time datetime="2026-12-17">December 17, 2026</time> from official state
-lottery sources. ScratchWolf is an educational tool — we do not sell tickets or accept wagers.</p>
+<p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
+educational tool — we do not sell tickets or accept wagers.</p>
 <p class="legal">ScratchWolf is not affiliated with or endorsed by any state lottery. Data is
 collected from official public sources and may be delayed; all lottery games have a negative
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

@@ -145,6 +145,13 @@ table{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:15px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
 th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 td a{color:var(--navy);font-weight:600}
+/* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
+   whole header is the 44px target; the arrow is text so it reads in both themes. */
+th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button::after{content:'↕';opacity:.45}
+th[aria-sort=ascending] button::after{content:'↑';opacity:1}
+th[aria-sort=descending] button::after{content:'↓';opacity:1}
+th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
@@ -211,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Michigan scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 108 active Michigan Lottery scratch-off games.","url":"https://scratchwolf.com/michigan-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Michigan scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"108 Michigan Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Michigan Lottery's own published data."}},{"@type":"Question","name":"Which Michigan scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$300,000,000 Extraordinaire has the shortest published overall odds in Michigan, at 1 in 3.10. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. We backtested eight common strategies and picking on overall odds came out the weakest of them, so treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Michigan scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"3 Michigan games are still on sale with every advertised top prize already claimed: Lady Luck 777, King Cashword, Detroit Tigers. They are listed in full above."}},{"@type":"Question","name":"How often are these Michigan prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Michigan Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Michigan"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Michigan scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 108 active Michigan Lottery scratch-off games.","url":"https://scratchwolf.com/michigan-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Michigan scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"108 Michigan Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Michigan Lottery's own published data."}},{"@type":"Question","name":"Which Michigan scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$300,000,000 Extraordinaire has the shortest published overall odds in Michigan, at 1 in 3.10. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. We backtested eight common strategies and picking on overall odds came out the weakest of them, so treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Michigan scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"3 Michigan games are still on sale with every advertised top prize already claimed: Lady Luck 777, King Cashword, Detroit Tigers. They are listed in full above."}},{"@type":"Question","name":"How often are these Michigan prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Michigan Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Michigan"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -226,13 +233,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Prize counts checked <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Michigan</p>
 <h1>Michigan Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 108 active Michigan Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead">108 Michigan Lottery scratch-offs are on sale, from $0.5 to $50. The Michigan Lottery publishes how many top prizes are left for 105 of them, and 3 are still sold with every top prize gone. The biggest top prize still unclaimed is $8,000,000, on $8,000,000 Payout.</p>
+<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> 108 Michigan Lottery scratch-offs are on sale, from $0.5 to $50. The Michigan Lottery publishes how many top prizes are left for 105 of them, and 3 are still sold with every top prize gone. The biggest top prize still unclaimed is $8,000,000, on $8,000,000 Payout.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 8 Michigan games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MI">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=MI" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MI">See the AI Watch list →</a>
@@ -241,7 +248,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="MI" data-name="Michigan" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>3 Michigan scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
-  <span>One short email each morning: the Michigan games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Every Sunday: this week's best Michigan tickets. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
+  <span>One short email each morning: the Michigan games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
   <input type="hidden" name="state" value="mi"/>
   <div class="signup-row">
     <label class="vh" for="signup-email">Email address</label>
@@ -255,770 +262,780 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <p class="signup-msg" role="status" aria-live="polite"></p>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
+<p class="note">Sort by price, top prize, overall odds or top prizes left with the column headings. A dash is a figure the Michigan Lottery does not publish; it always sorts last.</p>
 <div class="table-wrap">
-<table>
-<thead><tr><th>Game</th><th class="num">Price</th><th class="num">Top prize</th>
-<th class="num">Overall odds</th><th class="num">Top prizes left</th></tr></thead>
+<table data-sortable>
+<thead><tr><th data-sort="text">Game</th><th class="num" data-sort="num">Price</th><th class="num" data-sort="num" data-first="desc">Top prize</th>
+<th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th></tr></thead>
 <tbody>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/8-000-000-payout-0740/">$8,000,000 Payout</a></td>
-  <td class="num">$50</td>
-  <td class="num">$8,000,000</td>
-  <td class="num">1 in 3.17</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="8000000">$8,000,000</td>
+  <td class="num" data-v="3.17">1 in 3.17</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/ultimate-6-000-000-blowout-0768/">Ultimate $6,000,000 Blowout!</a></td>
-  <td class="num">$50</td>
-  <td class="num">$6,000,000</td>
-  <td class="num">1 in 3.32</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="6000000">$6,000,000</td>
+  <td class="num" data-v="3.32">1 in 3.32</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/6-000-000-wealth-0695/">$6,000,000 WEALTH</a></td>
-  <td class="num">$50</td>
-  <td class="num">$6,000,000</td>
-  <td class="num">1 in 3.18</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="6000000">$6,000,000</td>
+  <td class="num" data-v="3.18">1 in 3.18</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/300-000-000-extraordinaire-0631/">$300,000,000 Extraordinaire</a></td>
-  <td class="num">$50</td>
-  <td class="num">$6,000,000</td>
-  <td class="num">1 in 3.10</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="6000000">$6,000,000</td>
+  <td class="num" data-v="3.1">1 in 3.10</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/millionaire-maker-0722/">Millionaire Maker</a></td>
-  <td class="num">$50</td>
-  <td class="num">$6,000,000</td>
-  <td class="num">1 in 3.19</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="6000000">$6,000,000</td>
+  <td class="num" data-v="3.19">1 in 3.19</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/electric-300s-0664/">Electric 300s</a></td>
-  <td class="num">$30</td>
-  <td class="num">$4,000,000</td>
-  <td class="num">1 in 3.55</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="4000000">$4,000,000</td>
+  <td class="num" data-v="3.55">1 in 3.55</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/max-0732/">Max $</a></td>
-  <td class="num">$30</td>
-  <td class="num">$4,000,000</td>
-  <td class="num">1 in 3.14</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="4000000">$4,000,000</td>
+  <td class="num" data-v="3.14">1 in 3.14</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/diamond-7s-0755/">Diamond 7s</a></td>
-  <td class="num">$30</td>
-  <td class="num">$4,000,000</td>
-  <td class="num">1 in 3.11</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="4000000">$4,000,000</td>
+  <td class="num" data-v="3.11">1 in 3.11</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/hot-millions-multiplier-0772/">Hot Millions Multiplier</a></td>
-  <td class="num">$30</td>
-  <td class="num">$4,000,000</td>
-  <td class="num">1 in 3.77</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="4000000">$4,000,000</td>
+  <td class="num" data-v="3.77">1 in 3.77</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/magnificent-millions-0665/">Magnificent Millions</a></td>
-  <td class="num">$30</td>
-  <td class="num">$4,000,000</td>
-  <td class="num">1 in 3.47</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="4000000">$4,000,000</td>
+  <td class="num" data-v="3.47">1 in 3.47</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/strike-it-rich-0670/">Strike It Rich</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.68</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.68">1 in 3.68</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/legendary-wild-time-0716/">Legendary Wild Time</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.26</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.26">1 in 3.26</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/2-million-royale-0764/">$2 Million Royale</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/triple-diamond-payout-0762/">Triple Diamond Payout</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.72</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.72">1 in 3.72</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/ace-of-spades-0600/">Ace of Spades</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.57</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.57">1 in 3.57</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/2-000-000-cash-multiplier-0608/">$2,000,000 Cash Multiplier</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.49</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.49">1 in 3.49</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/2-000-000-lucky-0696/">$2,000,000 Lucky</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.40</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.4">1 in 3.40</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/2-000-000-mega-multiplier-0601/">$2,000,000 Mega Multiplier</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.47</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.47">1 in 3.47</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/mega-cash-0704/">Mega Cash</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 4.28</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="4.28">1 in 4.28</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/2-000-000-bonus-scratch-multiplier-0737/">$2,000,000 Bonus Scratch Multiplier</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.73</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.73">1 in 3.73</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/big-money-pay-day-0759/">Big Money Pay Day</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.65</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.65">1 in 3.65</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/100x-0683/">100X</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.67</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.67">1 in 3.67</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/diamonds-gold-0480/">Diamonds &amp; Gold</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.64</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.64">1 in 3.64</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/two-million-dollar-cashword-0719/">Two Million Dollar Cashword</a></td>
-  <td class="num">$30</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.44</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.44">1 in 3.44</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/jackson-0648/">Jackson</a></td>
-  <td class="num">$20</td>
-  <td class="num">$2,000,000</td>
-  <td class="num">1 in 3.49</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="2000000">$2,000,000</td>
+  <td class="num" data-v="3.49">1 in 3.49</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/power-doubler-0746/">Power Doubler</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.84</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.84">1 in 3.84</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/cash-surge-0739/">Cash Surge</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.85</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.85">1 in 3.85</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/xtreme-cashword-0781/">Xtreme Cashword</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.28</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.28">1 in 3.28</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/epic-wild-time-0717/">Epic Wild Time</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.48</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.48">1 in 3.48</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/blazing-suits-0707/">Blazing Suits</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.74</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.74">1 in 3.74</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/cash-train-0748/">Cash Train</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.63</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.63">1 in 3.63</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/ruby-7s-0754/">Ruby 7s</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.84</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.84">1 in 3.84</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/smokin-hot-million-0703/">Smokin' Hot Million</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.77</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.77">1 in 3.77</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/golden-key-0720/">Golden Key</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.86</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.86">1 in 3.86</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/hamilton-0643/">Hamilton</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.67</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.67">1 in 3.67</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/1-000-000-cash-spectacular-0744/">$1,000,000 Cash Spectacular</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.68</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.68">1 in 3.68</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/lucky-numbers-0718/">Lucky Numbers</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.77</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.77">1 in 3.77</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/million-dollar-madness-0605/">Million Dollar Madness</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.84</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.84">1 in 3.84</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/1-000-000-cash-multiplier-0637/">$1,000,000 Cash Multiplier</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.82</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.82">1 in 3.82</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/46-000-000-payout-0701/">$46,000,000 Payout</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.83</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/1-000-000-bonus-scratch-multiplier-0736/">$1,000,000 Bonus Scratch Multiplier</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.93</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.93">1 in 3.93</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/1-000-000-instant-jackpot-0694/">$1,000,000 Instant Jackpot</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.85</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.85">1 in 3.85</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/50x-0691/">50X</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.87</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.87">1 in 3.87</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/electric-100s-0663/">Electric 100s</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.63</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.63">1 in 3.63</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/wild-10-0761/">Wild $10</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.68</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.68">1 in 3.68</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/bonus-multiplier-0757/">Bonus Multiplier</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.85</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.85">1 in 3.85</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/lucky-stars-0738/">Lucky Stars</a></td>
-  <td class="num">$5</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.99</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.99">1 in 3.99</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/lady-luck-777-0711/">Lady Luck 777</a></td>
-  <td class="num">$10</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.68</td>
-  <td class="num">0 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.68">1 in 3.68</td>
+  <td class="num" data-v="0">0 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/king-cashword-0715/">King Cashword</a></td>
-  <td class="num">$20</td>
-  <td class="num">$1,000,000</td>
-  <td class="num">1 in 3.28</td>
-  <td class="num">0 of 3</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.28">1 in 3.28</td>
+  <td class="num" data-v="0">0 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/in-the-money-0747/">In The Money</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.13</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.13">1 in 4.13</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/silver-gold-cashword-0763/">Silver &amp; Gold Cashword</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.47</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.47">1 in 3.47</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/500-000-loteria-0699/">$500,000 Loteria</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.78</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.78">1 in 3.78</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/back-to-the-future-0742/">Back To The Future</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.02</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.02">1 in 4.02</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/superstar-bonus-0702/">Superstar Bonus</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.02</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.02">1 in 4.02</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/gold-rush-tripler-0765/">Gold Rush Tripler</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.18</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.18">1 in 4.18</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/spectacular-wild-time-0714/">Spectacular Wild Time</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.63</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.63">1 in 3.63</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/stampede-payout-0758/">Stampede Payout</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.04</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.04">1 in 4.04</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/electric-50s-0662/">Electric 50s</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.08</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.08">1 in 4.08</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/500-000-cash-multiplier-0636/">$500,000 Cash Multiplier</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.11</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.11">1 in 4.11</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/25-days-of-winning-0730/">25 Days of Winning</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.60</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.6">1 in 3.60</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/20x-0690/">20X</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.04</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.04">1 in 4.04</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/lincoln-0640/">Lincoln</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.14</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.14">1 in 4.14</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/win-big-0649/">Win Big</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.08</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.08">1 in 4.08</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/money-rush-0706/">Money Rush</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.93</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.93">1 in 3.93</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/detroit-lions-0705/">Detroit Lions</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.95</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.95">1 in 3.95</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/lucky-10s-0660/">Lucky 10s</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.92</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.92">1 in 3.92</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/500-000-bonus-scratch-multiplier-0735/">$500,000 Bonus Scratch Multiplier</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.10</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.1">1 in 4.10</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/linked-wins-0731/">Linked Wins</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.05</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.05">1 in 4.05</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/cash-vault-0760/">Cash Vault</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.13</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.13">1 in 4.13</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/cash-countdown-0776/">Cash Countdown</a></td>
-  <td class="num">$10</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.60</td>
-  <td class="num">1 of 2</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.6">1 in 3.60</td>
+  <td class="num" data-v="1">1 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/triple-red-777s-0693/">Triple Red 777s</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.12</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.12">1 in 4.12</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/emerald-7s-0753/">Emerald 7s</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 4.12</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="4.12">1 in 4.12</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/detroit-tigers-0708/">Detroit Tigers</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500,000</td>
-  <td class="num">1 in 3.65</td>
-  <td class="num">0 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.65">1 in 3.65</td>
+  <td class="num" data-v="0">0 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/jungle-cashword-0659/">Jungle Cashword</a></td>
-  <td class="num">$5</td>
-  <td class="num">$300,000</td>
-  <td class="num">1 in 3.70</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="300000">$300,000</td>
+  <td class="num" data-v="3.7">1 in 3.70</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/national-lampoons-christmas-vacation-0729/">NATIONAL LAMPOON'S CHRISTMAS VACATION</a></td>
-  <td class="num">$5</td>
-  <td class="num">$300,000</td>
-  <td class="num">1 in 3.76</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="300000">$300,000</td>
+  <td class="num" data-v="3.76">1 in 3.76</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/mystery-box-multiplier-cashword-0766/">Mystery Box Multiplier Cashword</a></td>
-  <td class="num">$5</td>
-  <td class="num">$300,000</td>
-  <td class="num">1 in 3.67</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="300000">$300,000</td>
+  <td class="num" data-v="3.67">1 in 3.67</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/merry-bright-0775/">Merry &amp; Bright</a></td>
-  <td class="num">$5</td>
-  <td class="num">$300,000</td>
-  <td class="num">1 in 3.76</td>
-  <td class="num">2 of 2</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="300000">$300,000</td>
+  <td class="num" data-v="3.76">1 in 3.76</td>
+  <td class="num" data-v="2">2 of 2</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/fireball-bingo-0745/">Fireball Bingo</a></td>
-  <td class="num">$5</td>
-  <td class="num">$300,000</td>
-  <td class="num">1 in 3.93</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="300000">$300,000</td>
+  <td class="num" data-v="3.93">1 in 3.93</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/wild-time-series-0751/">Wild Time Series</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.74</td>
-  <td class="num">5 of 5</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.74">1 in 4.74</td>
+  <td class="num" data-v="5">5 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/topaz-7s-0752/">Topaz 7s</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.67</td>
-  <td class="num">3 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.67">1 in 4.67</td>
+  <td class="num" data-v="3">3 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/electric-10s-0661/">Electric 10s</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.78</td>
-  <td class="num">3 of 4</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.78">1 in 4.78</td>
+  <td class="num" data-v="3">3 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/jefferson-0639/">Jefferson</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.65</td>
-  <td class="num">4 of 5</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.65">1 in 4.65</td>
+  <td class="num" data-v="4">4 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/blackjack-0743/">BLACKJACK</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.55</td>
-  <td class="num">2 of 4</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.55">1 in 4.55</td>
+  <td class="num" data-v="2">2 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/10x-0689/">10X</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.61</td>
-  <td class="num">3 of 5</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.61">1 in 4.61</td>
+  <td class="num" data-v="3">3 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/50-000-bonus-scratch-multiplier-0734/">$50,000 Bonus Scratch Multiplier</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.66</td>
-  <td class="num">2 of 4</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.66">1 in 4.66</td>
+  <td class="num" data-v="2">2 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/50-000-cash-multiplier-0635/">$50,000 Cash Multiplier</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.69</td>
-  <td class="num">2 of 4</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.69">1 in 4.69</td>
+  <td class="num" data-v="2">2 of 4</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/win-it-all-0607/">Win It All</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.68</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.68">1 in 4.68</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/cherry-jackpot-0710/">Cherry Jackpot</a></td>
-  <td class="num">$2</td>
-  <td class="num">$50,000</td>
-  <td class="num">1 in 4.62</td>
-  <td class="num">1 of 5</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="4.62">1 in 4.62</td>
+  <td class="num" data-v="1">1 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/corner-cashword-0733/">Corner Cashword</a></td>
-  <td class="num">$2</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 4.50</td>
-  <td class="num">8 of 12</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="4.5">1 in 4.50</td>
+  <td class="num" data-v="8">8 of 12</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/10x-wild-time-0618/">10X Wild Time</a></td>
-  <td class="num">$2</td>
-  <td class="num">$30,000</td>
-  <td class="num">1 in 4.70</td>
-  <td class="num">3 of 6</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="4.7">1 in 4.70</td>
+  <td class="num" data-v="3">3 of 6</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/cosmic-wave-546/">Cosmic Wave</a></td>
-  <td class="num">$2</td>
-  <td class="num">$15,000</td>
-  <td class="num">1 in 4.33</td>
-  <td class="num">—</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="15000">$15,000</td>
+  <td class="num" data-v="4.33">1 in 4.33</td>
+  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/freezin-greetings-0774/">Freezin' Greetings</a></td>
-  <td class="num">$2</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 4.46</td>
-  <td class="num">2 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="4.46">1 in 4.46</td>
+  <td class="num" data-v="2">2 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/holiday-doubler-0724/">Holiday Doubler</a></td>
-  <td class="num">$2</td>
-  <td class="num">$10,000</td>
-  <td class="num">1 in 4.46</td>
-  <td class="num">1 of 3</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="4.46">1 in 4.46</td>
+  <td class="num" data-v="1">1 of 3</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/rock-out-539/">Rock Out</a></td>
-  <td class="num">$1</td>
-  <td class="num">$6,000</td>
-  <td class="num">1 in 4.74</td>
-  <td class="num">—</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="6000">$6,000</td>
+  <td class="num" data-v="4.74">1 in 4.74</td>
+  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/5-000-cash-multiplier-0634/">$5,000 Cash Multiplier</a></td>
-  <td class="num">$1</td>
-  <td class="num">$5,000</td>
-  <td class="num">1 in 4.80</td>
-  <td class="num">3 of 5</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="4.8">1 in 4.80</td>
+  <td class="num" data-v="3">3 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/5x-0688/">5X</a></td>
-  <td class="num">$1</td>
-  <td class="num">$5,000</td>
-  <td class="num">1 in 4.77</td>
-  <td class="num">2 of 5</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="4.77">1 in 4.77</td>
+  <td class="num" data-v="2">2 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/easy-as-1-2-3-0680/">Easy as...1-2-3</a></td>
-  <td class="num">$1</td>
-  <td class="num">$5,000</td>
-  <td class="num">1 in 4.57</td>
-  <td class="num">2 of 5</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="4.57">1 in 4.57</td>
+  <td class="num" data-v="2">2 of 5</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/fish-and-chips-545/">Fish and Chips</a></td>
-  <td class="num">$0.50</td>
-  <td class="num">$3,000</td>
-  <td class="num">1 in 5.04</td>
-  <td class="num">—</td>
+  <td class="num" data-v="0.5">$0.50</td>
+  <td class="num" data-v="3000">$3,000</td>
+  <td class="num" data-v="5.04">1 in 5.04</td>
+  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/full-of-999-0783/">Full of $999</a></td>
-  <td class="num">$10</td>
-  <td class="num">$999</td>
-  <td class="num">1 in 3.83</td>
-  <td class="num">2714 of 3048</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="999">$999</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="2714">2714 of 3048</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/holiday-cookie-cash-0773/">Holiday Cookie Cash</a></td>
-  <td class="num">$1</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 4.57</td>
-  <td class="num">284 of 367</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.57">1 in 4.57</td>
+  <td class="num" data-v="284">284 of 367</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/holiday-blowout-0777/">Holiday Blowout!</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 8.48</td>
-  <td class="num">5105 of 8108</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="8.48">1 in 8.48</td>
+  <td class="num" data-v="5105">5105 of 8108</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/500-inferno-0697/">$500 Inferno</a></td>
-  <td class="num">$5</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 4.10</td>
-  <td class="num">15717 of 26622</td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.1">1 in 4.10</td>
+  <td class="num" data-v="15717">15717 of 26622</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/win-100-200-or-500-0713/">Win $100, $200 or $500</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 8.11</td>
-  <td class="num">2853 of 22045</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="8.11">1 in 8.11</td>
+  <td class="num" data-v="2853">2853 of 22045</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/win-100-200-or-500-0654/">Win $100, $200 or $500</a></td>
-  <td class="num">$20</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 8.11</td>
-  <td class="num">3315 of 23443</td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="8.11">1 in 8.11</td>
+  <td class="num" data-v="3315">3315 of 23443</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/holiday-colors-0723/">Holiday Colors</a></td>
-  <td class="num">$1</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 4.66</td>
-  <td class="num">133 of 400</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.66">1 in 4.66</td>
+  <td class="num" data-v="133">133 of 400</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/pocket-change-0741/">Pocket Change</a></td>
-  <td class="num">$1</td>
-  <td class="num">$500</td>
-  <td class="num">1 in 4.67</td>
-  <td class="num">4 of 51</td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.67">1 in 4.67</td>
+  <td class="num" data-v="4">4 of 51</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/quick-200-0655/">Quick $200</a></td>
-  <td class="num">$2</td>
-  <td class="num">$200</td>
-  <td class="num">1 in 4.62</td>
-  <td class="num">3332 of 7482</td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="200">$200</td>
+  <td class="num" data-v="4.62">1 in 4.62</td>
+  <td class="num" data-v="3332">3332 of 7482</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/michigan-scratch-offs/win-50-100-or-200-0709/">Win $50, $100 or $200</a></td>
-  <td class="num">$10</td>
-  <td class="num">$200</td>
-  <td class="num">1 in 9.17</td>
-  <td class="num">10541 of 38311</td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="200">$200</td>
+  <td class="num" data-v="9.17">1 in 9.17</td>
+  <td class="num" data-v="10541">10541 of 38311</td>
 </tr>
 </tbody>
 </table>
 </div>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
+
+<h2 id="odds">The shortest overall odds in Michigan &mdash; and why they are not the best buy</h2>
+<p>The shortest overall odds of any Michigan scratch-off on sale belong to $300,000,000 Extraordinaire, at 1 in 3.10. Sort the table above by overall odds to rank every game the same way.</p>
+<p>Nearly every scratch-off site ranks games on this one number. We tested it: over 90 days of daily prize counts we
+compared eight ranking rules, and ranking by shortest overall odds came out <strong>worst</strong>, with the highest
+collapse rate of any rule at <strong>1.86%</strong>, against <strong>1.47%</strong> for ranking on expected value.
+Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize, very often one equal to the ticket price,
+and they are fixed the day a game is printed, while the prizes still unclaimed change every day.</p>
 
 <div class="markline"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><h2>Every top prize is gone on 3 Michigan games</h2></div>
 <p class="sub">These are still on sale, but their jackpots have all been claimed. Straight from the
@@ -1074,8 +1091,7 @@ Michigan Lottery's own prize counts — worth checking before you hand over the 
 <p>3 Michigan games are still on sale with every advertised top prize already claimed: Lady Luck 777, King Cashword, Detroit Tigers. They are listed in full above.</p>
 <h3>How often are these Michigan prize counts updated?</h3>
 <p>Every morning. ScratchWolf re-reads the Michigan Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released.</p>
-<p class="more"><a href="https://scratchwolf.com/michigan-scratch-offs/best-odds/">See every Michigan scratch-off ranked by overall odds &rarr;</a><br>
-<a href="https://scratchwolf.com/michigan-scratch-offs/prizes-remaining/">See which Michigan games still have their top prizes &rarr;</a><br>
+<p class="more"><a href="https://scratchwolf.com/michigan-scratch-offs/prizes-remaining/">See which Michigan games still have their top prizes &rarr;</a><br>
 <a href="https://scratchwolf.com/michigan-scratch-offs/this-week/">What changed in Michigan scratch-offs this week &rarr;</a></p>
 <h2>By ticket price</h2>
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
@@ -1089,14 +1105,14 @@ price, ranked.</p>
 <ul class="grid"><li><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></li><li><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></li><li><a href="https://scratchwolf.com/california-scratch-offs/">California</a></li><li><a href="https://scratchwolf.com/colorado-scratch-offs/">Colorado</a></li><li><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></li><li><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></li><li><a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a></li><li><a href="https://scratchwolf.com/florida-scratch-offs/">Florida</a></li><li><a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a></li><li><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></li><li><a href="https://scratchwolf.com/idaho-scratch-offs/">Idaho</a></li><li><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></li><li><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></li><li><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></li><li><a href="https://scratchwolf.com/kentucky-scratch-offs/">Kentucky</a></li><li><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></li><li><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></li><li><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></li><li><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></li><li><a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a></li><li><a href="https://scratchwolf.com/missouri-scratch-offs/">Missouri</a></li><li><a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a></li><li><a href="https://scratchwolf.com/montana-scratch-offs/">Montana</a></li><li><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></li><li><a href="https://scratchwolf.com/nebraska-scratch-offs/">Nebraska</a></li><li><a href="https://scratchwolf.com/new-hampshire-scratch-offs/">New Hampshire</a></li><li><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></li><li><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></li><li><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></li><li><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></li><li><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></li><li><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></li><li><a href="https://scratchwolf.com/pennsylvania-scratch-offs/">Pennsylvania</a></li><li><a href="https://scratchwolf.com/rhode-island-scratch-offs/">Rhode Island</a></li><li><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></li><li><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></li><li><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></li><li><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></li><li><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></li><li><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></li><li><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></li><li><a href="https://scratchwolf.com/wisconsin-scratch-offs/">Wisconsin</a></li><li><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></li></ul></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
-<p>Prize counts last recounted <time datetime="2026-12-17">December 17, 2026</time> from official state
-lottery sources. ScratchWolf is an educational tool — we do not sell tickets or accept wagers.</p>
+<p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
+educational tool — we do not sell tickets or accept wagers.</p>
 <p class="legal">ScratchWolf is not affiliated with or endorsed by any state lottery. Data is
 collected from official public sources and may be delayed; all lottery games have a negative
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>
