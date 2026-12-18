@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -214,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which scratch-off has the shortest overall odds in America right now?","acceptedAnswer":{"@type":"Answer","text":"A Win For Education, a  Virginia Lottery game, at 1 in 2.00 — the shortest overall odds of any game we track across 44 states. Overall odds describe how often a ticket wins ANY prize, including one equal to the ticket price, so this is the game that wins most often, not necessarily the one worth the most."}},{"@type":"Question","name":"Do scratch-offs with the shortest odds actually pay out more?","acceptedAnswer":{"@type":"Answer","text":"Not on our numbers. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Overall odds measure how often you win something, usually a small prize, not what the game is worth."}},{"@type":"Question","name":"Do more expensive scratch-offs have better odds?","acceptedAnswer":{"@type":"Answer","text":"Generally yes, and that is a real effect rather than folklore: higher ticket prices carry shorter overall odds and higher payout percentages. In our latest test, picking the most expensive game came third of 9 ways to pick on what the game was worth two weeks later. It is still not the strongest signal — how much of the prize pool is left matters more."}},{"@type":"Question","name":"How often do these numbers change?","acceptedAnswer":{"@type":"Answer","text":"The overall odds never change: they are fixed the day a game is printed. What changes daily is how many prizes are still unclaimed, which is what we recount every morning from each state lottery’s own published figures."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Overall odds"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which scratch-off has the shortest overall odds in America right now?","acceptedAnswer":{"@type":"Answer","text":"A Win For Education, a  Virginia Lottery game, at 1 in 2.00 — the shortest overall odds of any game we track across 44 states. Overall odds describe how often a ticket wins ANY prize, including one equal to the ticket price, so this is the game that wins most often, not necessarily the one worth the most."}},{"@type":"Question","name":"Do scratch-offs with the shortest odds actually pay out more?","acceptedAnswer":{"@type":"Answer","text":"Not on our numbers. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Overall odds measure how often you win something, usually a small prize, not what the game is worth."}},{"@type":"Question","name":"Do more expensive scratch-offs have better odds?","acceptedAnswer":{"@type":"Answer","text":"Generally yes, and that is a real effect rather than folklore: higher ticket prices carry shorter overall odds and higher payout percentages. In our latest test, picking the most expensive game came fourth of 11 ways to pick on what the game was worth two weeks later. It is still not the strongest signal — how much of the prize pool is left matters more."}},{"@type":"Question","name":"How often do these numbers change?","acceptedAnswer":{"@type":"Answer","text":"The overall odds never change: they are fixed the day a game is printed. What changes daily is how many prizes are still unclaimed, which is what we recount every morning from each state lottery’s own published figures."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Overall odds"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -229,13 +233,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="national_best_odds">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-18">December 18, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Overall odds</p>
 <h1>Scratch-Off Odds in Every State</h1>
 <p class="sub">The shortest overall odds on sale in each of 44 states, ranked
 nationally and recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> The shortest overall odds on any scratch-off we track belong to A Win For Education in Virginia, at 1 in 2.00. That number is printed on the ticket and it is what almost every scratch-off site ranks on — but it answers a narrower question than most people think.</p>
+<p class="lead"><b>As of <time datetime="2026-12-18">December 18, 2026</time>:</b> The shortest overall odds on any scratch-off we track belong to A Win For Education in Virginia, at 1 in 2.00. That number is printed on the ticket and it is what almost every scratch-off site ranks on — but it answers a narrower question than most people think.</p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="AZ" data-name="Arizona" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>Know which scratch-offs in your state lost their top prizes before you buy.</b>
@@ -256,7 +260,7 @@ nationally and recounted every morning.</p>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
 <h2>What we found when we ranked games by overall odds</h2>
-<p>Nearly every site in this category ranks games on this one number. We tested it. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
+<p>Nearly every site in this category ranks games on this one number. We tested it. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
 <a href="https://scratchwolf.com/research/">See the full test</a>.</p>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize &mdash; very often a
 prize equal to the ticket price. A game at 1 in 2.29 hands back a great many small wins. And the
@@ -567,7 +571,7 @@ every day.</p>
   <tr>
   <td>38</td>
   <td><a href="https://scratchwolf.com/west-virginia-scratch-offs/#odds">West Virginia</a></td>
-  <td><a href="https://scratchwolf.com/west-virginia-scratch-offs/300-grand-1251/">$$300 GRAND</a></td>
+  <td><a href="https://scratchwolf.com/west-virginia-scratch-offs/300-grand-1251/">$300 GRAND</a></td>
   <td>$30</td>
   <td>1 in 3.12</td>
   <td>$300,000</td>
@@ -630,9 +634,9 @@ a state to see every one of its games ranked.</p>
 <h3>Which scratch-off has the shortest overall odds in America right now?</h3>
 <p>A Win For Education, a  Virginia Lottery game, at 1 in 2.00 — the shortest overall odds of any game we track across 44 states. Overall odds describe how often a ticket wins ANY prize, including one equal to the ticket price, so this is the game that wins most often, not necessarily the one worth the most.</p>
 <h3>Do scratch-offs with the shortest odds actually pay out more?</h3>
-<p>Not on our numbers. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Overall odds measure how often you win something, usually a small prize, not what the game is worth.</p>
+<p>Not on our numbers. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Overall odds measure how often you win something, usually a small prize, not what the game is worth.</p>
 <h3>Do more expensive scratch-offs have better odds?</h3>
-<p>Generally yes, and that is a real effect rather than folklore: higher ticket prices carry shorter overall odds and higher payout percentages. In our latest test, picking the most expensive game came third of 9 ways to pick on what the game was worth two weeks later. It is still not the strongest signal — how much of the prize pool is left matters more.</p>
+<p>Generally yes, and that is a real effect rather than folklore: higher ticket prices carry shorter overall odds and higher payout percentages. In our latest test, picking the most expensive game came fourth of 11 ways to pick on what the game was worth two weeks later. It is still not the strongest signal — how much of the prize pool is left matters more.</p>
 <h3>How often do these numbers change?</h3>
 <p>The overall odds never change: they are fixed the day a game is printed. What changes daily is how many prizes are still unclaimed, which is what we recount every morning from each state lottery’s own published figures.</p>
 
@@ -647,7 +651,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

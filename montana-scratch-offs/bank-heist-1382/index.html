@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -214,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Bank Heist — Montana scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Bank Heist, a $5 Montana Lottery scratch-off (game #1382).","url":"https://scratchwolf.com/montana-scratch-offs/bank-heist-1382/","identifier":"1382","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the odds of winning Bank Heist?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Bank Heist are 1 in 3.59. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Bank Heist cost?","acceptedAnswer":{"@type":"Answer","text":"A Bank Heist ticket costs $5 at Montana Lottery retailers."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Montana","item":"https://scratchwolf.com/montana-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Bank Heist"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Bank Heist — Montana scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Bank Heist, a $5 Montana Lottery scratch-off (game #1382).","url":"https://scratchwolf.com/montana-scratch-offs/bank-heist-1382/","identifier":"1382","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the odds of winning Bank Heist?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Bank Heist are 1 in 3.59. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Bank Heist cost?","acceptedAnswer":{"@type":"Answer","text":"A Bank Heist ticket costs $5 at Montana Lottery retailers."}},{"@type":"Question","name":"What is the payout of Bank Heist?","acceptedAnswer":{"@type":"Answer","text":"As printed, Bank Heist pays 65¢ per $1 in prizes across its whole print run, from the Montana Lottery's own prize table. That is the game as it started; what is left to win changes every day as prizes are claimed and tickets are sold."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Montana","item":"https://scratchwolf.com/montana-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Bank Heist"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -240,9 +244,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div><dt>Top prize</dt><dd>$60,000</dd></div>
   <div><dt>Overall odds</dt><dd>1 in 3.59</dd></div>
   <div><dt>Top prizes left</dt><dd>—</dd></div>
-  <div><dt>Odds to win more than the price</dt><dd>1 in 11.8</dd></div>
+  <div><dt>Odds to beat the ticket price</dt><dd>1 in 11.8</dd></div>
+  <div><dt>Payout at launch</dt><dd>65¢ per $1</dd></div>
 </dl>
-<p class="note">Odds to win more than the price come from the printed odds of each prize above the ticket price.</p>
+<p class="note">Odds to beat the ticket price come from the printed odds of each prize above the ticket price. Payout at launch is the prize money the whole print run pays per $1 of tickets, from the Montana Lottery’s printed prize table. It describes the game as printed, not what is left today.</p>
 
 <form id="track" class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="MT" data-name="Montana" data-api="/api" data-app="https://scratchwolf.com/app" data-game="1382" data-game-name="Bank Heist">
   <b>Track Bank Heist: get an email when it loses a top prize</b>
@@ -332,6 +337,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p>Overall odds for Bank Heist are 1 in 3.59. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize.</p>
 <h3>How much does Bank Heist cost?</h3>
 <p>A Bank Heist ticket costs $5 at Montana Lottery retailers.</p>
+<h3>What is the payout of Bank Heist?</h3>
+<p>As printed, Bank Heist pays 65¢ per $1 in prizes across its whole print run, from the Montana Lottery's own prize table. That is the game as it started; what is left to win changes every day as prizes are claimed and tickets are sold.</p>
 <p class="more"><a href="https://scratchwolf.com/montana-scratch-offs/5-dollar/">All $5 Montana scratch-offs, ranked &rarr;</a></p>
 <h2>Other Montana scratch-offs</h2>
 <ul class="related"><li><a href="https://scratchwolf.com/montana-scratch-offs/bonus-20x-multiplier-1361/">Bonus 20X Multiplier</a> <span class="sub">$5</span></li><li><a href="https://scratchwolf.com/montana-scratch-offs/cash-plus-1340/">Ca$h Plu$</a> <span class="sub">$5</span></li><li><a href="https://scratchwolf.com/montana-scratch-offs/cold-hard-cash-1424/">Cold Hard Cash</a> <span class="sub">$5</span></li><li><a href="https://scratchwolf.com/montana-scratch-offs/crossword-x-1408/">Crossword X</a> <span class="sub">$5</span></li><li><a href="https://scratchwolf.com/montana-scratch-offs/legendary-crossword-1366/">Legendary Crossword</a> <span class="sub">$5</span></li><li><a href="https://scratchwolf.com/montana-scratch-offs/luxury-dollars-1356/">Luxury Dollars</a> <span class="sub">$5</span></li></ul>
@@ -358,7 +365,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

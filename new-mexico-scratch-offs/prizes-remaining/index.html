@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -229,13 +233,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="prizes_remaining">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-18">December 18, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a> › Prizes remaining</p>
 <h1>New Mexico Scratch-Off Prizes Remaining</h1>
 <p class="sub">Top prizes still unclaimed on every New Mexico Lottery scratch-off, recounted every
 morning from the state's own published figures.</p>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> Every one of the 48 New Mexico scratch-offs we track still has at least one top prize unclaimed.</p>
+<p class="lead"><b>As of <time datetime="2026-12-18">December 18, 2026</time>:</b> Every one of the 48 New Mexico scratch-offs we track still has at least one top prize unclaimed.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 9 New Mexico games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="prizes_remaining_top_aiwatch" data-ga-state="NM">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=NM" data-ga-event="app_cta" data-ga-placement="prizes_remaining_top_aiwatch" data-ga-state="NM">See the AI Watch list →</a>
@@ -463,8 +467,8 @@ been claimed, and a state lottery is under no obligation to stop selling a game 
   </tr>
   <tr>
   <td>25</td>
-  <td><a href="https://scratchwolf.com/new-mexico-scratch-offs/snowman-cash-696/">Snowman Cash</a> <span class="gnum">#696</span></td>
-  <td>$5</td>
+  <td><a href="https://scratchwolf.com/new-mexico-scratch-offs/i-love-cash-686/">I Love Cash</a> <span class="gnum">#686</span></td>
+  <td>$2</td>
   <td>$5,000</td>
   <td>2 of 3</td>
   <td>67%</td>
@@ -495,7 +499,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

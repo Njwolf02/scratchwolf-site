@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -214,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Mississippi scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 75 active Mississippi Lottery scratch-off games.","url":"https://scratchwolf.com/mississippi-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Mississippi scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"75 Mississippi Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Mississippi Lottery's own published data."}},{"@type":"Question","name":"Which Mississippi scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$100 Million Extravaganza has the shortest published overall odds in Mississippi, at 1 in 3.40. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Mississippi scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"31 Mississippi games are still on sale with every advertised top prize already claimed: $500,000 Extreme Cash, Colossal Cash, 50X The Money, Spectacular Riches, Full of $5,000s, and 26 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Mississippi prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Mississippi Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Mississippi"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Mississippi scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 75 active Mississippi Lottery scratch-off games.","url":"https://scratchwolf.com/mississippi-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-18","dateModified":"2026-12-18"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Mississippi scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"75 Mississippi Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Mississippi Lottery's own published data."}},{"@type":"Question","name":"Which Mississippi scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$100 Million Extravaganza has the shortest published overall odds in Mississippi, at 1 in 3.40. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Mississippi scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"31 Mississippi games are still on sale with every advertised top prize already claimed: $500,000 Extreme Cash, Colossal Cash, 50X The Money, Spectacular Riches, Full of $5,000s, and 26 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Mississippi prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Mississippi Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Mississippi"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -229,18 +233,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-18">December 18, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Mississippi</p>
 <h1>Mississippi Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 75 active Mississippi Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> Of the 72 Mississippi games with a firm value-left figure, Millionaire Maker ($30) has the most value left per $1, at 79¢. 75 Mississippi Lottery scratch-offs are on sale, from $1 to $30. The Mississippi Lottery publishes how many top prizes are left for every one of them, and 31 are still sold with every top prize gone. The biggest top prize still unclaimed is $1,000,000, on Millionaire Maker.</p>
+<p class="lead"><b>As of <time datetime="2026-12-18">December 18, 2026</time>:</b> Of the 72 Mississippi games with a firm value-left figure, Millionaire Maker ($30) has the most value left per $1, at 79¢. 75 Mississippi Lottery scratch-offs are on sale, from $1 to $30. The Mississippi Lottery publishes how many top prizes are left for every one of them, and 31 are still sold with every top prize gone. The biggest top prize still unclaimed is $1,000,000, on Millionaire Maker.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 6 Mississippi games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MS">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=MS" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MS">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b>  Of the games AI Watch flagged between September 18 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 11, AI Watch flagged 7 Mississippi games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 19 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="MS" data-name="Mississippi" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>31 Mississippi scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
@@ -270,7 +274,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.84">1 in 3.84</td>
   <td class="num" data-v="7">7 of 10</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.787935">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/cash-explosion-260/">CA$H Explosion</a></td>
@@ -278,7 +282,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.57">1 in 3.57</td>
   <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.734406">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/100-million-extravaganza-213/">$100 Million Extravaganza</a></td>
@@ -286,7 +290,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.4">1 in 3.40</td>
   <td class="num" data-v="4">4 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.715561">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/50x-242/">50X</a></td>
@@ -294,7 +298,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.65">1 in 3.65</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.732082">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/500-000-extreme-cash-210/">$500,000 Extreme Cash</a></td>
@@ -302,7 +306,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.45">1 in 3.45</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.75047">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/colossal-cash-196/">Colossal Cash</a></td>
@@ -310,7 +314,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.5">1 in 3.50</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.725088">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/cash-fever-243/">Cash Fever</a></td>
@@ -318,7 +322,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.79">1 in 3.79</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.712939">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/wild-cherry-226/">Wild Cherry</a></td>
@@ -326,7 +330,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
   <td class="num" data-v="2">2 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.712113">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/200-000-payout-party-271/">$200,000 Payout Party</a></td>
@@ -334,7 +338,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.88">1 in 3.88</td>
   <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.71225">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/wheel-of-fortune-10-248/">Wheel of Fortune ($10)</a></td>
@@ -342,7 +346,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.8">1 in 3.80</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.717863">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/20x-239/">20X</a></td>
@@ -350,7 +354,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.87">1 in 3.87</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.713273">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/grand-stacks-256/">Grand Stacks</a></td>
@@ -358,7 +362,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.59">1 in 4.59</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.713328">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/triple-red-7s-212/">Triple Red 7s</a></td>
@@ -366,7 +370,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.83">1 in 3.83</td>
   <td class="num" data-v="1">1 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.719746">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/ultimate-lucky-7s-264/">Ultimate Lucky 7s</a></td>
@@ -374,7 +378,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.14">1 in 4.14</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.711947">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/50x-the-money-200/">50X The Money</a></td>
@@ -382,7 +386,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.59">1 in 3.59</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.7082">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/spectacular-riches-203/">Spectacular Riches</a></td>
@@ -390,7 +394,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.59">1 in 4.59</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.71208">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/holiday-hoopla-270/">Holiday Hoopla</a></td>
@@ -398,7 +402,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.05">1 in 4.05</td>
   <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.697807">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/six-figures-267/">Six Figures</a></td>
@@ -406,7 +410,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.47">1 in 4.47</td>
   <td class="num" data-v="8">8 of 10</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.737116">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/wheel-of-fortune-5-247/">Wheel of Fortune ($5)</a></td>
@@ -414,7 +418,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.39">1 in 4.39</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.688774">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/ghostbusters-265/">Ghostbusters</a></td>
@@ -422,7 +426,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.04">1 in 4.04</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.712327">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/triple-lucky-7s-263/">Triple Lucky 7s</a></td>
@@ -430,7 +434,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.34">1 in 4.34</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.687181">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/full-of-5-000s-225/">Full of $5,000s</a></td>
@@ -438,7 +442,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.5">1 in 4.50</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.737404">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/10x-238/">10X</a></td>
@@ -446,7 +450,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.08">1 in 4.08</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.694323">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/big-money-riches-255/">Big Money Riches</a></td>
@@ -454,7 +458,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.98">1 in 3.98</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.70047">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/blazing-hot-bucks-206/">Blazing Hot Bucks</a></td>
@@ -462,7 +466,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.95">1 in 3.95</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.687992">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/break-the-bank-217/">Break the Bank</a></td>
@@ -470,7 +474,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.01">1 in 4.01</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.692901">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/cash-money-222/">Cash Money</a></td>
@@ -478,7 +482,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.04">1 in 4.04</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.688748">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/double-the-money-229/">Double the Money</a></td>
@@ -486,7 +490,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.92">1 in 4.92</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.688057">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/elvis-65/">Elvis</a></td>
@@ -494,7 +498,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.24">1 in 4.24</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.661947">66¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/fun-5s-168/">Fun 5s</a></td>
@@ -502,7 +506,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.31">1 in 4.31</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.683363">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/gold-rush-209/">Gold Rush</a></td>
@@ -510,7 +514,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.91">1 in 3.91</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.689045">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lady-luck-235/">Lady Luck</a></td>
@@ -518,7 +522,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.02">1 in 4.02</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.688047">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/money-bags-241/">Money Bags</a></td>
@@ -526,7 +530,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.01">1 in 4.01</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.687765">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/stacks-of-cash-158/">Stacks of Cash</a></td>
@@ -534,7 +538,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.82">1 in 3.82</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.685723">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/bonus-ball-bingo-274/">Bonus Ball Bingo</a></td>
@@ -542,7 +546,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.63">1 in 3.63</td>
   <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.688263">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/classic-bingo-231/">Classic Bingo</a></td>
@@ -550,7 +554,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.58">1 in 3.58</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.696115">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/cashword-connect-252/">Cashword Connect</a></td>
@@ -558,7 +562,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="4.05">1 in 4.05</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.688132">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/gold-bar-bingo-202/">Gold Bar Bingo</a></td>
@@ -566,7 +570,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.57">1 in 3.57</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.700111">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/super-cashword-191/">Super Cashword</a></td>
@@ -574,7 +578,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="4.07">1 in 4.07</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.66618">67¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/5x-crossword-237/">5X Crossword</a></td>
@@ -582,7 +586,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="35000">$35,000</td>
   <td class="num" data-v="4.14">1 in 4.14</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.643888">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/wild-7s-bingo-258/">Wild 7s Bingo</a></td>
@@ -590,7 +594,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.1">1 in 4.10</td>
   <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.644113">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/bingo-night-221/">Bingo Night</a></td>
@@ -598,7 +602,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.09">1 in 4.09</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.643948">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/power-play-blitz-251/">Power Play Blitz</a></td>
@@ -606,7 +610,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.6">1 in 4.60</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.636628">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/the-three-stooges-234/">The Three Stooges</a></td>
@@ -614,7 +618,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.55">1 in 4.55</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.635001">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/wheel-of-fortune-2-246/">Wheel of Fortune ($2)</a></td>
@@ -622,7 +626,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.92">1 in 4.92</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.632289">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/winners-galore-228/">WINNER$ GALORE</a></td>
@@ -630,7 +634,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.6">1 in 4.60</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.635738">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/tic-tac-multiplier-266/">Tic Tac Multiplier</a></td>
@@ -638,7 +642,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.76">1 in 4.76</td>
   <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.635606">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/double-lucky-7s-262/">Double Lucky 7s</a></td>
@@ -646,7 +650,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.63">1 in 4.63</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634412">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/2x-236/">2X</a></td>
@@ -654,15 +658,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.58">1 in 4.58</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/bring-the-heat-172/">Bring the Heat</a></td>
-  <td class="num" data-v="2">$2</td>
-  <td class="num" data-v="20000">$20,000</td>
-  <td class="num" data-v="4.73">1 in 4.73</td>
-  <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634037">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/spicy-hot-cash-254/">Spicy Hot Cash!</a></td>
@@ -670,7 +666,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.64">1 in 4.64</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.63341">63¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/bring-the-heat-172/">Bring the Heat</a></td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.73">1 in 4.73</td>
+  <td class="num" data-v="1">1 of 2</td>
+  <td class="num" data-v="0.636104">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/mystery-multiplier-185/">Mystery Multiplier</a></td>
@@ -678,7 +682,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.58">1 in 4.58</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.636508">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/home-run-riches-166/">Home Run Riches</a></td>
@@ -686,7 +690,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.94">1 in 4.94</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634161">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/wonder-bucks-157/">Wonder Bucks</a></td>
@@ -694,7 +698,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.91">1 in 4.91</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634178">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/neon-9s-273/">Neon 9s</a></td>
@@ -702,7 +706,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.92">1 in 4.92</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.63442">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/double-match-171/">Double Match</a></td>
@@ -710,7 +714,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.23">1 in 4.23</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.635084">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/20-000-power-shot-179/">$20,000 Power Shot</a></td>
@@ -718,7 +722,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.55">1 in 4.55</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.639955">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/double-it-240/">Double It!</a></td>
@@ -726,7 +730,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.6">1 in 4.60</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.635047">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/emerald-8s-230/">Emerald 8s</a></td>
@@ -734,7 +738,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.54">1 in 4.54</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634675">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/high-roller-187/">High Roller</a></td>
@@ -742,7 +746,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.53">1 in 4.53</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.633539">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/it-takes-2-175/">It Takes 2</a></td>
@@ -750,7 +754,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.65">1 in 4.65</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634457">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-doubler-194/">Lucky Doubler</a></td>
@@ -758,7 +762,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.47">1 in 4.47</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.636661">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/triple-play-257/">Triple Play</a></td>
@@ -766,7 +770,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.69">1 in 4.69</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.633428">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-7s-261/">Lucky 7s</a></td>
@@ -774,7 +778,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="7000">$7,000</td>
   <td class="num" data-v="4.75">1 in 4.75</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.605052">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/quick-7s-227/">Quick 7s</a></td>
@@ -782,15 +786,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="7000">$7,000</td>
   <td class="num" data-v="4.78">1 in 4.78</td>
   <td class="num" data-v="0">0 of 5</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/5-grand-272/">5 Grand</a></td>
-  <td class="num" data-v="1">$1</td>
-  <td class="num" data-v="5000">$5,000</td>
-  <td class="num" data-v="4.81">1 in 4.81</td>
-  <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.605795">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/rapid-refund-233/">Rapid Refund</a></td>
@@ -798,7 +794,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="4.82">1 in 4.82</td>
   <td class="num" data-v="2">2 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.605334">61¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/5-grand-272/">5 Grand</a></td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="5000">$5,000</td>
+  <td class="num" data-v="4.81">1 in 4.81</td>
+  <td class="num" data-v="1">1 of 2</td>
+  <td class="num" data-v="0.604349">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-numbers-204/">Lucky Numbers</a></td>
@@ -806,7 +810,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="4.82">1 in 4.82</td>
   <td class="num" data-v="0">0 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.605373">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/3-times-lucky-162/">3 Times Lucky</a></td>
@@ -814,7 +818,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3000">$3,000</td>
   <td class="num" data-v="4.75">1 in 4.75</td>
   <td class="num" data-v="8">8 of 24</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.601456">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/2027-276/">2027</a></td>
@@ -822,23 +826,23 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2027">$2,027</td>
   <td class="num" data-v="4.82">1 in 4.82</td>
   <td class="num" data-v="9">9 of 10</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.604658">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/30th-annual-cruisin-the-coast-259/">30th Annual Cruisin’ the Coast</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.15">1 in 4.15</td>
-  <td class="num" data-v="454">454 of 863</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="449">449 of 863</td>
+  <td class="num" data-v="0.691289">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/massive-money-blowout-275/">Massive Money Blowout</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="9.22">1 in 9.22</td>
-  <td class="num" data-v="123">123 of 138</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="121">121 of 138</td>
+  <td class="num" data-v="0.714997">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/merry-bright-268/">Merry &amp; Bright</a></td>
@@ -846,7 +850,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.3">1 in 4.30</td>
   <td class="num" data-v="6">6 of 10</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.634859">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/hit-50-250/">Hit $50</a></td>
@@ -854,7 +858,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.73">1 in 4.73</td>
   <td class="num" data-v="6">6 of 32</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.604689">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/mississippi-scratch-offs/fast-bucks-253/">Fast Bucks</a></td>
@@ -862,7 +866,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200">$200</td>
   <td class="num" data-v="4.61">1 in 4.61</td>
   <td class="num" data-v="95">95 of 323</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.605377">61¢</td>
 </tr>
 </tbody>
 </table>
@@ -871,7 +875,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 
 <h2 id="odds">The shortest overall odds in Mississippi &mdash; and what they don’t tell you</h2>
 <p>The shortest overall odds of any Mississippi scratch-off on sale belong to $100 Million Extravaganza, at 1 in 3.40. Sort the table above by overall odds to rank every game the same way.</p>
-<p>Nearly every scratch-off site ranks games on this one number. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
+<p>Nearly every scratch-off site ranks games on this one number. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
 <a href="https://scratchwolf.com/research/">See the full test</a>.</p>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize, very often one equal to the ticket price,
 and they are fixed the day a game is printed, while the prizes still unclaimed change every day.</p>
@@ -1079,7 +1083,7 @@ Mississippi Lottery's own prize counts — worth checking before you hand over t
   <li><a href="https://scratchwolf.com/mississippi-scratch-offs/triple-lucky-7s-263/">Triple Lucky 7s</a> <span class="gnum">#263</span>: 1 top prize claimed, 1 of 3 left</li>
   <li><a href="https://scratchwolf.com/mississippi-scratch-offs/triple-play-257/">Triple Play</a> <span class="gnum">#257</span>: 1 top prize claimed, 0 of 2 left</li>
   <li><a href="https://scratchwolf.com/mississippi-scratch-offs/neon-9s-273/">Neon 9s</a> <span class="gnum">#273</span>: 1 top prize claimed, 1 of 2 left</li>
-  <li><a href="https://scratchwolf.com/mississippi-scratch-offs/30th-annual-cruisin-the-coast-259/">30th Annual Cruisin’ the Coast</a> <span class="gnum">#259</span>: 13 top prizes claimed, 454 of 863 left</li>
+  <li><a href="https://scratchwolf.com/mississippi-scratch-offs/30th-annual-cruisin-the-coast-259/">30th Annual Cruisin’ the Coast</a> <span class="gnum">#259</span>: 18 top prizes claimed, 449 of 863 left</li>
   <li><a href="https://scratchwolf.com/mississippi-scratch-offs/merry-bright-268/">Merry &amp; Bright</a> <span class="gnum">#268</span>: 1 top prize claimed, 6 of 10 left</li>
 </ul><p class="note">The 5 biggest top prizes of 7 Mississippi games that lost one.</p>
 
@@ -1092,7 +1096,7 @@ Mississippi Lottery's own prize counts — worth checking before you hand over t
 <h3>How many Mississippi scratch-off games are on sale right now?</h3>
 <p>75 Mississippi Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Mississippi Lottery's own published data.</p>
 <h3>Which Mississippi scratch-off has the shortest overall odds?</h3>
-<p>$100 Million Extravaganza has the shortest published overall odds in Mississippi, at 1 in 3.40. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
+<p>$100 Million Extravaganza has the shortest published overall odds in Mississippi, at 1 in 3.40. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
 <h3>Which Mississippi scratch-offs have no top prizes left?</h3>
 <p>31 Mississippi games are still on sale with every advertised top prize already claimed: $500,000 Extreme Cash, Colossal Cash, 50X The Money, Spectacular Riches, Full of $5,000s, and 26 more. They are listed in full above.</p>
 <h3>How often are these Mississippi prize counts updated?</h3>
@@ -1103,7 +1107,7 @@ Mississippi Lottery's own prize counts — worth checking before you hand over t
 effect, though not the strongest signal. Pick a tier to see every Mississippi game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/mississippi-scratch-offs/1-dollar/">$1 <span>(9)</span></a><a href="https://scratchwolf.com/mississippi-scratch-offs/2-dollar/">$2 <span>(22)</span></a><a href="https://scratchwolf.com/mississippi-scratch-offs/3-dollar/">$3 <span>(3)</span></a><a href="https://scratchwolf.com/mississippi-scratch-offs/5-dollar/">$5 <span>(22)</span></a><a href="https://scratchwolf.com/mississippi-scratch-offs/10-dollar/">$10 <span>(11)</span></a><a href="https://scratchwolf.com/mississippi-scratch-offs/20-dollar/">$20 <span>(7)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Mississippi scratch-offs: top prizes remaining and odds. Data as of December 17, 2026. https://scratchwolf.com/mississippi-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Mississippi scratch-offs: top prizes remaining and odds. Data as of December 18, 2026. https://scratchwolf.com/mississippi-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fmississippi-scratch-offs%2F">Tell us →</a></p>
 
@@ -1118,7 +1122,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

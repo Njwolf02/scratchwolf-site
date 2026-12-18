@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -214,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Virginia scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 91 active Virginia Lottery scratch-off games.","url":"https://scratchwolf.com/virginia-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Virginia scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"91 Virginia Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Virginia Lottery's own published data."}},{"@type":"Question","name":"Which Virginia scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"A Win For Education has the shortest published overall odds in Virginia, at 1 in 2. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Virginia scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"13 Virginia games are still on sale with every advertised top prize already claimed: Power Payout Multiplier, Payday Tripler, WINNERS CLUB, 10 YEARS OF CASH, CASH WHEEL, and 8 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Virginia prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Virginia Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Virginia"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Virginia scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 91 active Virginia Lottery scratch-off games.","url":"https://scratchwolf.com/virginia-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-18","dateModified":"2026-12-18"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Virginia scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"91 Virginia Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Virginia Lottery's own published data."}},{"@type":"Question","name":"Which Virginia scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"A Win For Education has the shortest published overall odds in Virginia, at 1 in 2. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Virginia scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"13 Virginia games are still on sale with every advertised top prize already claimed: Power Payout Multiplier, Payday Tripler, WINNERS CLUB, 10 YEARS OF CASH, CASH WHEEL, and 8 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Virginia prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Virginia Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Virginia"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -229,18 +233,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-18">December 18, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Virginia</p>
 <h1>Virginia Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 91 active Virginia Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> Of the 76 Virginia games with a firm value-left figure, Platinum 7s ($20) has the most value left per $1, at 82¢. 91 Virginia Lottery scratch-offs are on sale, from $1 to $50. The Virginia Lottery publishes how many top prizes are left for every one of them, and 13 are still sold with every top prize gone. The biggest top prize still unclaimed is $7,000,000*, on 500X THE MONEY.</p>
+<p class="lead"><b>As of <time datetime="2026-12-18">December 18, 2026</time>:</b> Of the 76 Virginia games with a firm value-left figure, Platinum 7s ($20) has the most value left per $1, at 82¢. 91 Virginia Lottery scratch-offs are on sale, from $1 to $50. The Virginia Lottery publishes how many top prizes are left for every one of them, and 13 are still sold with every top prize gone. The biggest top prize still unclaimed is $7,000,000*, on 500X THE MONEY.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 9 Virginia games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="VA">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=VA" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="VA">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b>  Of the games AI Watch flagged between September 18 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 11, AI Watch flagged 8 Virginia games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 19 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="VA" data-name="Virginia" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>13 Virginia scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
@@ -270,7 +274,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="7000000">$7,000,000*</td>
   <td class="num" data-v="3.39">1 in 3.39</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.785734">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/set-for-life-2368/">SET FOR LIFE</a></td>
@@ -278,7 +282,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="6000000">$6,000,000*</td>
   <td class="num" data-v="3.7">1 in 3.7</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.801607">80¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/173-000-000-extravaganza-2143/">$173,000,000 Extravaganza</a></td>
@@ -286,7 +290,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000000">$5,000,000*</td>
   <td class="num" data-v="3.08">1 in 3.08</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.779196">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/100x-the-money-2149/">100X The Money</a></td>
@@ -294,7 +298,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000000">$5,000,000*</td>
   <td class="num" data-v="2.82">1 in 2.82</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.77342">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/50x-the-money-2405/">50X THE MONEY</a></td>
@@ -302,7 +306,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3000000">$3,000,000*</td>
   <td class="num" data-v="3.03">1 in 3.03</td>
   <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.759945">76¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/premier-play-2414/">PREMIER PLAY</a></td>
@@ -310,7 +314,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3000000">$3,000,000*</td>
   <td class="num" data-v="4.88">1 in 4.88</td>
   <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.796291">80¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/50x-the-money-2305/">50X The Money</a></td>
@@ -318,7 +322,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3000000">$3,000,000*</td>
   <td class="num" data-v="3.03">1 in 3.03</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.758545">76¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/platinum-7s-2422/">Platinum 7s</a></td>
@@ -326,7 +330,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000*</td>
   <td class="num" data-v="3.48">1 in 3.48</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.754428">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/supreme-riches-2151/">Supreme Riches</a></td>
@@ -334,7 +338,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000*</td>
   <td class="num" data-v="3.65">1 in 3.65</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.749209">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/money-blitz-2175/">Money Blitz</a></td>
@@ -342,7 +346,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000*</td>
   <td class="num" data-v="3.29">1 in 3.29</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.731578">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/life-of-luxury-2399/">LIFE OF LUXURY</a></td>
@@ -350,7 +354,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="3.43">1 in 3.43</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.747559">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/100-000-a-year-2343/">$100,000 A YEAR</a></td>
@@ -358,7 +362,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="2.91">1 in 2.91</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.749269">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/dominion-dollars-2193/">Dominion Dollars</a></td>
@@ -366,7 +370,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="3.06">1 in 3.06</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.779392">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/20x-the-money-2377/">20X THE MONEY</a></td>
@@ -374,7 +378,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="3.65">1 in 3.65</td>
   <td class="num" data-v="3">3 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.716012">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/in-the-money-2393/">In The Money</a></td>
@@ -382,7 +386,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="3.5">1 in 3.5</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.771254">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/1-000-000-gold-rush-2309/">$1,000,000 GOLD RUSH</a></td>
@@ -398,7 +402,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="3.87">1 in 3.87</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.698779">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/1-000-000-crossword-gems-2425/">$1,000,000 Crossword Gems</a></td>
@@ -406,7 +410,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.41">1 in 3.41</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.761056">76¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/the-big-ticket-the-perfect-gift-cold-hard-cash-2373/">The BIG Ticket: The Perfect Gift/Cold Hard Cash</a></td>
@@ -414,7 +418,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="2.93">1 in 2.93</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.741614">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/power-payout-multiplier-2367/">Power Payout Multiplier</a></td>
@@ -422,7 +426,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="4.14">1 in 4.14</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.705835">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/payday-tripler-2390/">Payday Tripler</a></td>
@@ -430,7 +434,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="3.44">1 in 3.44</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.739333">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/winners-club-2354/">WINNERS CLUB</a></td>
@@ -438,7 +442,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000*</td>
   <td class="num" data-v="2.95">1 in 2.95</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.793285">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/mega-777s-2126/">Mega 777s</a></td>
@@ -446,7 +450,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="777777">$777,777</td>
   <td class="num" data-v="3.45">1 in 3.45</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.718166">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/10-years-of-cash-2357/">10 YEARS OF CASH</a></td>
@@ -454,7 +458,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="600000">$600,000*</td>
   <td class="num" data-v="4.29">1 in 4.29</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.690307">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/gold-7s-2421/">Gold 7s</a></td>
@@ -462,7 +466,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="577777">$577,777</td>
   <td class="num" data-v="3.9">1 in 3.9</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.728718">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/wrapped-in-riches-2430/">WRAPPED IN RICHES</a></td>
@@ -470,7 +474,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="4.08">1 in 4.08</td>
   <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.72791">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/500-000-disco-dollars-2381/">$500,000 Disco Dollars</a></td>
@@ -478,7 +482,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="6">1 in 6</td>
   <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.709645">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/black-ice-2433/">Black Ice</a></td>
@@ -486,7 +490,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="4.24">1 in 4.24</td>
   <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.734385">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/big-bills-2396/">BIG BILLS</a></td>
@@ -494,7 +498,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="4.04">1 in 4.04</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.722427">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/six-figures-2389/">SIX FIGURES</a></td>
@@ -502,7 +506,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.97">1 in 3.97</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720232">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/instant-cash-2402/">Instant Cash</a></td>
@@ -510,7 +514,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="5.25">1 in 5.25</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.732874">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/big-bank-payday-2413/">BIG BANK PAYDAY</a></td>
@@ -518,7 +522,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.727166">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/crossword-spectacular-2375/">Crossword Spectacular</a></td>
@@ -526,7 +530,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="300000">$300,000</td>
   <td class="num" data-v="3.69">1 in 3.69</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.723179">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/gold-bar-7s-2195/">Gold Bar 7s</a></td>
@@ -534,7 +538,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="3.71">1 in 3.71</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.709812">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/livin-lucky-with-luke-combs-2194/">Livin Lucky with Luke Combs</a></td>
@@ -542,7 +546,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.01">1 in 4.01</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.686556">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/monopoly-fortunes-2136/">MONOPOLY FORTUNES</a></td>
@@ -550,7 +554,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.12">1 in 4.12</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.68079">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/the-price-is-right-2174/">The Price is Right</a></td>
@@ -558,7 +562,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.27">1 in 4.27</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.66413">66¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/silver-7s-2420/">Silver 7s</a></td>
@@ -566,7 +570,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="177777">$177,777</td>
   <td class="num" data-v="4.31">1 in 4.31</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.70413">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/money-money-money-2401/">Money Money Money</a></td>
@@ -574,7 +578,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="4.06">1 in 4.06</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.701132">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-vault-2366/">Cash Vault</a></td>
@@ -582,7 +586,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.82">1 in 3.82</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.703284">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/merry-money-tree-2429/">MERRY MONEY TREE</a></td>
@@ -590,7 +594,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="125000">$125,000</td>
   <td class="num" data-v="4.21">1 in 4.21</td>
   <td class="num" data-v="3">3 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.683633">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/pawfect-payday-2412/">PAWFECT PAYDAY</a></td>
@@ -598,7 +602,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="125000">$125,000</td>
   <td class="num" data-v="4.24">1 in 4.24</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.690353">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/bingo-2331/">BINGO</a></td>
@@ -606,7 +610,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.53">1 in 3.53</td>
   <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.685066">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/double-the-money-2415/">Double The Money</a></td>
@@ -614,7 +618,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.91">1 in 4.91</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.692376">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/5-times-lucky-2398/">5 TIMES LUCKY</a></td>
@@ -622,7 +626,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.16">1 in 4.16</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.681512">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/red-7s-doubler-2319/">RED 7S DOUBLER</a></td>
@@ -630,7 +634,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.79">1 in 3.79</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.679662">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/bank-buster-2388/">BANK BUSTER</a></td>
@@ -638,7 +642,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.04">1 in 4.04</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.670828">67¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-in-a-flash-2380/">Cash in a Flash</a></td>
@@ -646,15 +650,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.83">1 in 3.83</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/virginia-scratch-offs/bonus-spin-crossword-2273/">BONUS SPIN CROSSWORD</a></td>
-  <td class="num" data-v="5">$5</td>
-  <td class="num" data-v="100000">$100,000</td>
-  <td class="num" data-v="3.83">1 in 3.83</td>
-  <td class="num" data-v="2">2 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.702648">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/gold-hard-cash-2383/">GOLD HARD CASH</a></td>
@@ -662,15 +658,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.76">1 in 4.76</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.679042">68¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/virginia-scratch-offs/10x-the-money-2382/">10X The Money</a></td>
+  <td><a href="https://scratchwolf.com/virginia-scratch-offs/bonus-spin-crossword-2273/">BONUS SPIN CROSSWORD</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="100000">$100,000</td>
-  <td class="num" data-v="4.48">1 in 4.48</td>
-  <td class="num" data-v="2">2 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="2">2 of 6</td>
+  <td class="num" data-v="0.690702">69¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/100-000-jumbo-cash-2184/">$100,000 Jumbo Cash</a></td>
@@ -678,7 +674,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.03">1 in 4.03</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.664731">66¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/virginia-scratch-offs/10x-the-money-2382/">10X The Money</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="4.48">1 in 4.48</td>
+  <td class="num" data-v="2">2 of 5</td>
+  <td class="num" data-v="0.684766">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/clue-2342/">CLUE</a></td>
@@ -686,7 +690,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.54">1 in 4.54</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.700146">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/virginia-lottery-green-2272/">Virginia Lottery Green</a></td>
@@ -694,7 +698,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.6">1 in 4.6</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.679828">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-wheel-2395/">CASH WHEEL</a></td>
@@ -702,7 +706,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="5.02">1 in 5.02</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.69728">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/pink-panther-diamond-tripler-2363/">PINK PANTHER DIAMOND TRIPLER</a></td>
@@ -710,7 +714,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.19">1 in 4.19</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.698855">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/super-loteria-2199/">Super Loteria</a></td>
@@ -718,7 +722,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.02">1 in 4.02</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.681601">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/bonanza-bucks-2198/">Bonanza Buck$</a></td>
@@ -726,15 +730,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.87">1 in 3.87</td>
   <td class="num" data-v="11">11 of 40</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.779231">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/peppermint-payout-2428/">PEPPERMINT PAYOUT</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.32">1 in 4.32</td>
-  <td class="num" data-v="4">4 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="3">3 of 5</td>
+  <td class="num" data-v="0.663814">66¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/money-match-2157/">Money Match</a></td>
@@ -742,7 +746,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="6.82">1 in 6.82</td>
   <td class="num" data-v="1">1 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.639216">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/virginia-adventure-2279/">VIRGINIA ADVENTURE</a></td>
@@ -750,7 +754,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.5">1 in 4.5</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.640911">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/20-000-bankroll-2187/">$20,000 Bankroll</a></td>
@@ -758,7 +762,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="3.31">1 in 3.31</td>
   <td class="num" data-v="96">96 of 200</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.748422">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/pirates-treasure-2290/">Pirates Treasure</a></td>
@@ -766,7 +770,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="5.63">1 in 5.63</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.628862">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/5x-the-money-2406/">5X THE MONEY</a></td>
@@ -774,7 +778,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.53">1 in 4.53</td>
   <td class="num" data-v="3">3 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.641369">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/5x-the-money-2293/">5X The Money</a></td>
@@ -782,7 +786,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.53">1 in 4.53</td>
   <td class="num" data-v="0">0 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.642627">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/rollin-riches-2362/">Rollin Riches</a></td>
@@ -790,7 +794,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.26">1 in 4.26</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.660167">66¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/shamrock-7s-2391/">SHAMROCK 7S</a></td>
@@ -798,7 +802,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.15">1 in 4.15</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.63591">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/win-win-win-2365/">WIN WIN WIN</a></td>
@@ -806,7 +810,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="15000">$15,000</td>
   <td class="num" data-v="4.03">1 in 4.03</td>
   <td class="num" data-v="0">0 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.651939">65¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-surge-2374/">Cash Surge</a></td>
@@ -822,7 +826,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="3.75">1 in 3.75</td>
   <td class="num" data-v="916">916 of 2684</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.781311">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/2x-the-money-2409/">2X The Money</a></td>
@@ -830,7 +834,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="4000">$4,000</td>
   <td class="num" data-v="4.7">1 in 4.7</td>
   <td class="num" data-v="5">5 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.613629">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/2x-the-money-2376/">2X The Money</a></td>
@@ -838,7 +842,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="4000">$4,000</td>
   <td class="num" data-v="4.7">1 in 4.7</td>
   <td class="num" data-v="2">2 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.612812">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/bronze-7s-2419/">Bronze 7s</a></td>
@@ -846,7 +850,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2777">$2,777</td>
   <td class="num" data-v="4.52">1 in 4.52</td>
   <td class="num" data-v="0">0 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.628467">63¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/2027-2431/">2027</a></td>
@@ -854,15 +858,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2027">$2,027</td>
   <td class="num" data-v="4.84">1 in 4.84</td>
   <td class="num" data-v="4">4 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.624164">62¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/loaded-with-2-000s-2416/">Loaded with $2,000s</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="3.26">1 in 3.26</td>
-  <td class="num" data-v="912">912 of 3372</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="901">901 of 3372</td>
+  <td class="num" data-v="0.737617">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-overload-2348/">CASH OVERLOAD</a></td>
@@ -878,7 +882,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="7.4">1 in 7.4</td>
   <td class="num" data-v="19">19 of 200</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.764358">76¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/fast-cash-2378/">Fast Cash</a></td>
@@ -886,7 +890,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.74">1 in 4.74</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.622541">62¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/black-cherry-doubler-2394/">Black Cherry Doubler</a></td>
@@ -894,7 +898,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.66">1 in 4.66</td>
   <td class="num" data-v="1">1 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.61214">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/lucky-gems-2400/">Lucky Gems</a></td>
@@ -902,7 +906,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1500">$1,500</td>
   <td class="num" data-v="4.66">1 in 4.66</td>
   <td class="num" data-v="0">0 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.611565">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/blackjack-2351/">Blackjack</a></td>
@@ -910,39 +914,39 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.69">1 in 4.69</td>
   <td class="num" data-v="48">48 of 68</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.608695">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-blast-2349/">CASH BLAST</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="600">$600</td>
   <td class="num" data-v="9.34">1 in 9.34</td>
-  <td class="num" data-v="2293">2293 of 5407</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="2281">2281 of 5407</td>
+  <td class="num" data-v="0.740634">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/cash-blowout-2321/">CASH BLOWOUT</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="9.35">1 in 9.35</td>
-  <td class="num" data-v="2087">2087 of 5285</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="2083">2083 of 5285</td>
+  <td class="num" data-v="0.712348">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/holiday-tripler-2427/">HOLIDAY TRIPLER</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="300">$300</td>
   <td class="num" data-v="4.63">1 in 4.63</td>
-  <td class="num" data-v="354">354 of 602</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="348">348 of 602</td>
+  <td class="num" data-v="0.614504">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/loaded-with-250s-2434/">Loaded with $250s</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="4.08">1 in 4.08</td>
-  <td class="num" data-v="9934">9934 of 11082</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="9864">9864 of 11082</td>
+  <td class="num" data-v="0.670535">67¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/loaded-with-250s-2392/">LOADED WITH $250S</a></td>
@@ -950,15 +954,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="4.08">1 in 4.08</td>
   <td class="num" data-v="280">280 of 8155</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.670066">67¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/haunted-hundreds-2426/">HAUNTED HUNDREDS</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="4.35">1 in 4.35</td>
-  <td class="num" data-v="1707">1707 of 5340</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="1705">1705 of 5340</td>
+  <td class="num" data-v="0.648255">65¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/loaded-with-100s-2397/">Loaded with $100s</a></td>
@@ -966,14 +970,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="4.32">1 in 4.32</td>
   <td class="num" data-v="834">834 of 8178</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.645914">65¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/a-win-for-education-2386/">A Win For Education</a></td>
   <td class="num" data-v="">—</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="2">1 in 2</td>
-  <td class="num" data-v="1556">1556 of 2031</td>
+  <td class="num" data-v="1553">1553 of 2031</td>
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
@@ -981,7 +985,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="2">1 in 2</td>
-  <td class="num" data-v="521">521 of 2043</td>
+  <td class="num" data-v="519">519 of 2043</td>
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
@@ -990,7 +994,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="4.97">1 in 4.97</td>
   <td class="num" data-v="1129">1129 of 6120</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.612365">61¢</td>
 </tr>
 </tbody>
 </table>
@@ -999,7 +1003,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 
 <h2 id="odds">The shortest overall odds in Virginia &mdash; and what they don’t tell you</h2>
 <p>The shortest overall odds of any Virginia scratch-off on sale belong to A Win For Education, at 1 in 2.00. Sort the table above by overall odds to rank every game the same way.</p>
-<p>Nearly every scratch-off site ranks games on this one number. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
+<p>Nearly every scratch-off site ranks games on this one number. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
 <a href="https://scratchwolf.com/research/">See the full test</a>.</p>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize, very often one equal to the ticket price,
 and they are fixed the day a game is printed, while the prizes still unclaimed change every day.</p>
@@ -1094,14 +1098,14 @@ Virginia Lottery's own prize counts — worth checking before you hand over the 
 </div>
 
 <h2>What changed in Virginia this week</h2>
-<p>In the last seven days, 13 Virginia scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 14 Virginia scratch-offs lost at least one top prize.</p>
 <ul>
   <li><a href="https://scratchwolf.com/virginia-scratch-offs/money-match-2157/">Money Match</a> <span class="gnum">#2157</span>: 1 top prize claimed, 1 of 7 left</li>
+  <li><a href="https://scratchwolf.com/virginia-scratch-offs/peppermint-payout-2428/">PEPPERMINT PAYOUT</a> <span class="gnum">#2428</span>: 1 top prize claimed, 3 of 5 left</li>
   <li><a href="https://scratchwolf.com/virginia-scratch-offs/cash-surge-2374/">Cash Surge</a> <span class="gnum">#2374</span>: 5 top prizes claimed, 135 of 632 left</li>
   <li><a href="https://scratchwolf.com/virginia-scratch-offs/bursting-with-5-000s-2300/">Bursting with $5,000s</a> <span class="gnum">#2300</span>: 2 top prizes claimed, 916 of 2,684 left</li>
   <li><a href="https://scratchwolf.com/virginia-scratch-offs/cash-overload-2348/">CASH OVERLOAD</a> <span class="gnum">#2348</span>: 1 top prize claimed, 174 of 200 left</li>
-  <li><a href="https://scratchwolf.com/virginia-scratch-offs/loaded-with-2-000s-2416/">Loaded with $2,000s</a> <span class="gnum">#2416</span>: 42 top prizes claimed, 912 of 3,372 left</li>
-</ul><p class="note">The 5 biggest top prizes of 13 Virginia games that lost one.</p>
+</ul><p class="note">The 5 biggest top prizes of 14 Virginia games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=VA" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="VA">
   <b>See which of these are actually worth buying</b>
@@ -1112,7 +1116,7 @@ Virginia Lottery's own prize counts — worth checking before you hand over the 
 <h3>How many Virginia scratch-off games are on sale right now?</h3>
 <p>91 Virginia Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Virginia Lottery's own published data.</p>
 <h3>Which Virginia scratch-off has the shortest overall odds?</h3>
-<p>A Win For Education has the shortest published overall odds in Virginia, at 1 in 2. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
+<p>A Win For Education has the shortest published overall odds in Virginia, at 1 in 2. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
 <h3>Which Virginia scratch-offs have no top prizes left?</h3>
 <p>13 Virginia games are still on sale with every advertised top prize already claimed: Power Payout Multiplier, Payday Tripler, WINNERS CLUB, 10 YEARS OF CASH, CASH WHEEL, and 8 more. They are listed in full above.</p>
 <h3>How often are these Virginia prize counts updated?</h3>
@@ -1123,7 +1127,7 @@ Virginia Lottery's own prize counts — worth checking before you hand over the 
 effect, though not the strongest signal. Pick a tier to see every Virginia game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/virginia-scratch-offs/1-dollar/">$1 <span>(10)</span></a><a href="https://scratchwolf.com/virginia-scratch-offs/2-dollar/">$2 <span>(11)</span></a><a href="https://scratchwolf.com/virginia-scratch-offs/5-dollar/">$5 <span>(26)</span></a><a href="https://scratchwolf.com/virginia-scratch-offs/10-dollar/">$10 <span>(15)</span></a><a href="https://scratchwolf.com/virginia-scratch-offs/20-dollar/">$20 <span>(13)</span></a><a href="https://scratchwolf.com/virginia-scratch-offs/30-dollar/">$30 <span>(9)</span></a><a href="https://scratchwolf.com/virginia-scratch-offs/50-dollar/">$50 <span>(5)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Virginia scratch-offs: top prizes remaining and odds. Data as of December 17, 2026. https://scratchwolf.com/virginia-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Virginia scratch-offs: top prizes remaining and odds. Data as of December 18, 2026. https://scratchwolf.com/virginia-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fvirginia-scratch-offs%2F">Tell us →</a></p>
 
@@ -1138,7 +1142,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

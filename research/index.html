@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"/>
 <title>Do Scratch-Off Picking Rules Work? A Test on State Prize Counts | ScratchWolf</title>
-<meta name="description" content="9 common ways to pick a scratch-off, each tested on 1,047 real picks in 42 states and judged two weeks later. Results, method, limits and data to download."/>
+<meta name="description" content="11 common ways to pick a scratch-off, each tested on 1,044 real picks in 42 states and judged two weeks later. Results, method, limits and data to download."/>
 <link rel="canonical" href="https://scratchwolf.com/research/"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
 <meta property="og:type" content="article"/>
 <meta property="og:title" content="Do Scratch-Off Picking Rules Work? A Test on State Prize Counts | ScratchWolf"/>
-<meta property="og:description" content="9 common ways to pick a scratch-off, each tested on 1,047 real picks in 42 states and judged two weeks later. Results, method, limits and data to download."/>
+<meta property="og:description" content="11 common ways to pick a scratch-off, each tested on 1,044 real picks in 42 states and judged two weeks later. Results, method, limits and data to download."/>
 <meta property="og:url" content="https://scratchwolf.com/research/"/>
 <meta property="og:site_name" content="ScratchWolf"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -214,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Scratch-off ranking rules, tested on state lottery prize counts","description":"9 common ways to pick a scratch-off, each tested on 1,047 real picks in 42 states and judged two weeks later. Results, method, limits and data to download.","url":"https://scratchwolf.com/research/","dateModified":"2026-12-17","temporalCoverage":"2026-11-09/2026-12-17","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/research/ranking-rules-test.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/research/ai-watch-record.csv"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Research"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Scratch-off ranking rules, tested on state lottery prize counts","description":"11 common ways to pick a scratch-off, each tested on 1,044 real picks in 42 states and judged two weeks later. Results, method, limits and data to download.","url":"https://scratchwolf.com/research/","dateModified":"2026-12-18","temporalCoverage":"2026-11-10/2026-12-18","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/research/ranking-rules-test.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/research/ai-watch-record.csv"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Research"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -229,17 +233,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="research">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-18">December 18, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Research</p>
 <h1>Do the usual ways of picking a scratch-off work?</h1>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> We tested 9 ways people choose a game on 1,047 real picks in 42 states, and checked each pick two weeks later against the state lotteries’ own prize counts.</p>
+<p class="lead"><b>As of <time datetime="2026-12-18">December 18, 2026</time>:</b> We tested 11 ways people choose a game on 1,044 real picks in 42 states, and checked each pick two weeks later against the state lotteries’ own prize counts.</p>
 
 <h2>What we found</h2>
 <ul>
   <li><b>Highest expected value</b> picked the games worth the most two weeks later: 85¢ per $1 on average.</li>
-  <li>In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.</li>
-  <li>Collapses were rare: 6 of the 9 rules picked no game whose value collapsed in these weeks, and the most was 4.4% of picks, for “Highest Wolf Factor (buy old, not new)”.</li>
+  <li>In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.</li>
+  <li>Collapses were rare: 6 of the 11 rules picked no game whose value collapsed in these weeks, and the most was 4.1% of picks, for “Highest Wolf Factor (buy old, not new)”.</li>
   <li>No rule picks a winning ticket. Every result is printed before the ticket reaches the store; these numbers are about how much prize money is left in a game, not about any one ticket.</li>
 </ul>
 
@@ -250,27 +254,32 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <thead><tr><th data-sort="text">Rule</th><th class="num" data-sort="num" data-first="desc">Mean value</th>
 <th class="num" data-sort="num" data-first="desc">Median</th><th class="num" data-sort="num">Collapses</th><th class="num" data-sort="num" data-first="desc">Picks</th></tr></thead>
 <tbody>
-<tr><td>Highest expected value</td><td class="num" data-v="0.8503">85¢</td><td class="num" data-v="0.839">84¢</td><td class="num" data-v="0.0306">3.1%</td><td class="num" data-v="1047">1,047</td></tr>
-<tr><td>Expected value minus AI Watch claim risk</td><td class="num" data-v="0.837">84¢</td><td class="num" data-v="0.8337">83¢</td><td class="num" data-v="0.0287">2.9%</td><td class="num" data-v="1047">1,047</td></tr>
-<tr><td>Highest ticket price</td><td class="num" data-v="0.7807">78¢</td><td class="num" data-v="0.7903">79¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
-<tr><td>Shortest overall odds</td><td class="num" data-v="0.7713">77¢</td><td class="num" data-v="0.7755">78¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
-<tr><td>Highest Wolf Factor (buy old, not new)</td><td class="num" data-v="0.7534">75¢</td><td class="num" data-v="0.7502">75¢</td><td class="num" data-v="0.0444">4.4%</td><td class="num" data-v="924">924</td></tr>
-<tr><td>Most tickets left (estimated)</td><td class="num" data-v="0.7064">71¢</td><td class="num" data-v="0.7137">71¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="952">952</td></tr>
-<tr><td>Largest share of top prizes left</td><td class="num" data-v="0.6968">70¢</td><td class="num" data-v="0.7042">70¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="973">973</td></tr>
-<tr><td>Short odds, top prizes intact</td><td class="num" data-v="0.6444">64¢</td><td class="num" data-v="0.6543">65¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
-<tr><td>Lowest AI Watch claim risk</td><td class="num" data-v="0.6405">64¢</td><td class="num" data-v="0.6305">63¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1047">1,047</td></tr>
+<tr><td>Highest expected value</td><td class="num" data-v="0.8495">85¢</td><td class="num" data-v="0.8391">84¢</td><td class="num" data-v="0.0287">2.9%</td><td class="num" data-v="1044">1,044</td></tr>
+<tr><td>Expected value minus AI Watch claim risk</td><td class="num" data-v="0.8371">84¢</td><td class="num" data-v="0.8314">83¢</td><td class="num" data-v="0.0278">2.8%</td><td class="num" data-v="1044">1,044</td></tr>
+<tr><td>Highest payout at launch</td><td class="num" data-v="0.8015">80¢</td><td class="num" data-v="0.805">81¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="277">277</td></tr>
+<tr><td>Highest ticket price</td><td class="num" data-v="0.7851">79¢</td><td class="num" data-v="0.7957">80¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1044">1,044</td></tr>
+<tr><td>Shortest overall odds</td><td class="num" data-v="0.7717">77¢</td><td class="num" data-v="0.7773">78¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1044">1,044</td></tr>
+<tr><td>Highest Wolf Factor (buy old, not new)</td><td class="num" data-v="0.753">75¢</td><td class="num" data-v="0.7501">75¢</td><td class="num" data-v="0.0413">4.1%</td><td class="num" data-v="921">921</td></tr>
+<tr><td>Largest share of top prizes left</td><td class="num" data-v="0.7207">72¢</td><td class="num" data-v="0.7151">72¢</td><td class="num" data-v="0.0028">0.3%</td><td class="num" data-v="970">970</td></tr>
+<tr><td>Most tickets left (estimated)</td><td class="num" data-v="0.7063">71¢</td><td class="num" data-v="0.7137">71¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="949">949</td></tr>
+<tr><td>Newest game</td><td class="num" data-v="0.682">68¢</td><td class="num" data-v="0.6789">68¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1044">1,044</td></tr>
+<tr><td>Lowest AI Watch claim risk</td><td class="num" data-v="0.6365">64¢</td><td class="num" data-v="0.6305">63¢</td><td class="num" data-v="0.0038">0.4%</td><td class="num" data-v="1044">1,044</td></tr>
+<tr><td>Short odds, top prizes intact</td><td class="num" data-v="0.6322">63¢</td><td class="num" data-v="0.6408">64¢</td><td class="num" data-v="0">0.0%</td><td class="num" data-v="1044">1,044</td></tr>
 </tbody>
 </table>
 </div>
 <script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
 <p><a href="https://scratchwolf.com/research/ranking-rules-test.csv" download>Download these results (CSV)</a></p>
 <h3>What each rule picks</h3>
-<ul><li><b>Highest expected value:</b> The game returning the most prize money per $1, from the state’s own remaining prize counts.</li><li><b>Highest Wolf Factor (buy old, not new):</b> The game whose top prizes are lasting longest compared with its tickets.</li><li><b>Largest share of top prizes left:</b> The game with the biggest share of its top prizes still unclaimed.</li><li><b>Shortest overall odds:</b> The game with the shortest overall odds printed on the ticket.</li><li><b>Short odds, top prizes intact:</b> Shortest overall odds, weighted by the share of top prizes left.</li><li><b>Highest ticket price:</b> The most expensive game.</li><li><b>Most tickets left (estimated):</b> The game with the largest estimated share of its tickets unsold.</li><li><b>Lowest AI Watch claim risk:</b> The game least likely to lose a top prize in the next two weeks.</li><li><b>Expected value minus AI Watch claim risk:</b> Value per $1, less the chance of losing a top prize in the next two weeks.</li></ul>
+<ul><li><b>Highest expected value:</b> The game returning the most prize money per $1, from the state’s own remaining prize counts.</li><li><b>Highest Wolf Factor (buy old, not new):</b> The game whose top prizes are lasting longest compared with its tickets.</li><li><b>Largest share of top prizes left:</b> The game with the biggest share of its top prizes still unclaimed.</li><li><b>Shortest overall odds:</b> The game with the shortest overall odds printed on the ticket.</li><li><b>Short odds, top prizes intact:</b> Shortest overall odds, weighted by the share of top prizes left.</li><li><b>Highest ticket price:</b> The most expensive game.</li><li><b>Most tickets left (estimated):</b> The game with the largest estimated share of its tickets unsold.</li><li><b>Newest game:</b> The game most recently put on sale: the state’s launch date where it publishes one, otherwise the day it first appeared on the state’s list.</li><li><b>Highest payout at launch:</b> The game whose printed prize table paid back the most per $1 when it launched; picks only on days every game on sale had that figure.</li><li><b>Lowest AI Watch claim risk:</b> The game least likely to lose a top prize in the next two weeks.</li><li><b>Expected value minus AI Watch claim risk:</b> Value per $1, less the chance of losing a top prize in the next two weeks.</li></ul>
+
+<p>Which popular strategies beat picking at random, one by one: <a href="https://scratchwolf.com/strategies/">scratch-off strategies, tested</a>.</p>
 
 <h2>How the test works</h2>
 <ul>
-  <li><b>The picks.</b> On each day from November 9 to December 3, 2026, in each state with at least 3 games we could value, every rule chose one game using only what was known that morning. That gave 1,047 state-days; a rule that needs a figure a state does not publish made fewer picks.</li>
-  <li><b>The judgement.</b> Each pick was scored by the game’s value 14 days later, from the same daily prize counts, through December 17, 2026.</li>
+  <li><b>The picks.</b> On each day from November 10 to December 4, 2026, in each state with at least 3 games we could value, every rule chose one game using only what was known that morning. That gave 1,044 state-days; a rule that needs a figure a state does not publish made fewer picks.</li>
+  <li><b>Ties are shared.</b> When several games tie, as $30 games do on price, a rule’s pick is worth the average of the tied games, not whichever came first in our list.</li>
+  <li><b>The judgement.</b> Each pick was scored by the game’s value 14 days later, from the same daily prize counts, through December 18, 2026.</li>
   <li><b>The two AI Watch rules</b> use a claim-risk model trained the same way as <a href="https://scratchwolf.com/ai-watch/">AI Watch</a>, but only on earlier days than any pick, so it never saw the outcomes it is judged on.</li>
   <li><b>Why only these weeks.</b> Our value figures before November included errors we have since corrected and listed in the <a href="https://scratchwolf.com/about/#changelog">changelog</a>. Testing on them would test the errors.</li>
 </ul>
@@ -283,12 +292,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </ul>
 
 <h2>AI Watch’s record</h2>
-<p>Of the games AI Watch flagged between September 18 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time. Every prediction is stored the morning it is made and scored once the outcome is known; the method and the state-by-state record are on the <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a>.</p>
+<p>Of the games AI Watch flagged between September 19 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time. Every prediction is stored the morning it is made and scored once the outcome is known; the method and the state-by-state record are on the <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a>.</p>
 <p><a href="https://scratchwolf.com/research/ai-watch-record.csv" download>Download AI Watch’s record, nationally and by state (CSV)</a></p>
 
 <h2>Cite this</h2>
-<p class="note">ScratchWolf (2026). Picking scratch-off games: 9 ranking rules tested on state lottery prize counts. Data through December 17, 2026. https://scratchwolf.com/research/</p>
-<p>The test is <code>scripts/compare-pick-strategies.py</code>, run on December 17, 2026. The shortest-odds rule’s 77¢ and the other figures on this site that quote this test are read from the same results file, so they change together when it is re-run.</p></main>
+<p class="note">ScratchWolf (2026). Picking scratch-off games: 11 ranking rules tested on state lottery prize counts. Data through December 18, 2026. https://scratchwolf.com/research/</p>
+<p>The test is <code>scripts/compare-pick-strategies.py</code>, run on December 18, 2026. The shortest-odds rule’s 77¢ and the other figures on this site that quote this test are read from the same results file, so they change together when it is re-run.</p></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
 <p>Prize counts are recounted every morning from official state lottery sources. ScratchWolf is an
@@ -298,7 +307,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>

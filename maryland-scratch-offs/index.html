@@ -149,6 +149,10 @@ th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* /strategies/ results: the word carries the verdict, the colour only repeats it. */
+.verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted)}
+.verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
 .cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
 .cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
 .cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
@@ -214,7 +218,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Maryland scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 93 active Maryland Lottery scratch-off games.","url":"https://scratchwolf.com/maryland-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Maryland scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"93 Maryland Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Maryland Lottery's own published data."}},{"@type":"Question","name":"Which Maryland scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$5,000,000 LUXE has the shortest published overall odds in Maryland, at 1 in 2.50. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Maryland scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"3 Maryland games are still on sale with every advertised top prize already claimed: JURASSIC PARK, SKEE-BALL®, THE BIG SPIN. They are listed in full above."}},{"@type":"Question","name":"How often are these Maryland prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Maryland Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Maryland"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Maryland scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 93 active Maryland Lottery scratch-off games.","url":"https://scratchwolf.com/maryland-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-18","dateModified":"2026-12-18"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Maryland scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"93 Maryland Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Maryland Lottery's own published data."}},{"@type":"Question","name":"Which Maryland scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$5,000,000 LUXE has the shortest published overall odds in Maryland, at 1 in 2.50. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Maryland scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"3 Maryland games are still on sale with every advertised top prize already claimed: JURASSIC PARK, SKEE-BALL®, THE BIG SPIN. They are listed in full above."}},{"@type":"Question","name":"How often are these Maryland prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Maryland Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Maryland"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -229,18 +233,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-18">December 18, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Maryland</p>
 <h1>Maryland Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 93 active Maryland Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> Of the 79 Maryland games with a firm value-left figure, Mega Money ($30) has the most value left per $1, at 84¢. 93 Maryland Lottery scratch-offs are on sale, from $1 to $50. The Maryland Lottery publishes how many top prizes are left for every one of them, and 3 are still sold with every top prize gone. The biggest top prize still unclaimed is $5,000,000, on $5,000,000 Fortune.</p>
+<p class="lead"><b>As of <time datetime="2026-12-18">December 18, 2026</time>:</b> Of the 81 Maryland games with a firm value-left figure, Mega Money ($30) has the most value left per $1, at 84¢. 93 Maryland Lottery scratch-offs are on sale, from $1 to $50. The Maryland Lottery publishes how many top prizes are left for every one of them, and 3 are still sold with every top prize gone. The biggest top prize still unclaimed is $5,000,000, on $5,000,000 Fortune.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 11 Maryland games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MD">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=MD" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MD">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b>  Of the games AI Watch flagged between September 18 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 11, AI Watch flagged 14 Maryland games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 19 and December 4, 28.3% lost a top prize within 14 days, against 6.2% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="MD" data-name="Maryland" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>3 Maryland scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
@@ -270,7 +274,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000000">$5,000,000</td>
   <td class="num" data-v="2.55">1 in 2.55</td>
   <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.788034">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/5-000-000-luxe-789/">$5,000,000 LUXE</a></td>
@@ -278,7 +282,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000000">$5,000,000</td>
   <td class="num" data-v="2.5">1 in 2.50</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.788466">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/5-000-000-cash-681/">$5,000,000 CASH</a></td>
@@ -294,7 +298,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.9">1 in 2.90</td>
   <td class="num" data-v="4">4 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.788378">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/200x-the-cash-830/">200X the Cash</a></td>
@@ -302,7 +306,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.8">1 in 2.80</td>
   <td class="num" data-v="4">4 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.788458">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/200x-the-cash-777/">200X the Cash</a></td>
@@ -310,7 +314,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.84">1 in 2.84</td>
   <td class="num" data-v="3">3 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.787122">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/ace-of-spades-766/">Ace of Spades</a></td>
@@ -318,7 +322,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.73">1 in 2.73</td>
   <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.789239">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/diamonds-gold-797/">Diamonds &amp; Gold</a></td>
@@ -326,7 +330,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.81">1 in 2.81</td>
   <td class="num" data-v="1">1 of 2</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.787491">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/extreme-green-811/">Extreme Green</a></td>
@@ -334,7 +338,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.14">1 in 3.14</td>
   <td class="num" data-v="4">4 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.77233">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/the-game-of-life-609/">THE GAME OF LIFE™</a></td>
@@ -342,7 +346,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.02">1 in 3.02</td>
   <td class="num" data-v="3">3 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.778778">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/1-000-000-crossword-788/">$1,000,000 Crossword</a></td>
@@ -350,7 +354,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="2.83">1 in 2.83</td>
   <td class="num" data-v="2">2 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.773027">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/triple-red-777s-803/">Triple Red 777s</a></td>
@@ -358,7 +362,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="2.98">1 in 2.98</td>
   <td class="num" data-v="3">3 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.7732">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/all-about-cash-758/">All About Cash</a></td>
@@ -374,7 +378,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.15">1 in 3.15</td>
   <td class="num" data-v="1">1 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.77168">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/bonus-bingo-x20-726/">Bonus Bingo X20</a></td>
@@ -382,7 +386,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="2.96">1 in 2.96</td>
   <td class="num" data-v="2">2 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.757732">76¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/gifts-of-green-772/">Gifts of Green</a></td>
@@ -390,7 +394,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="2.83">1 in 2.83</td>
   <td class="num" data-v="1">1 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.776446">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/money-787/">Money</a></td>
@@ -398,7 +402,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="3.34">1 in 3.34</td>
   <td class="num" data-v="3">3 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.769125">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/ravens-x10-808/">Ravens X10</a></td>
@@ -406,7 +410,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.4">1 in 3.40</td>
   <td class="num" data-v="3">3 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750736">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/ravens-x10-760/">Ravens X10</a></td>
@@ -414,7 +418,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.4">1 in 3.40</td>
   <td class="num" data-v="1">1 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750206">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/more-money-739/">More Money</a></td>
@@ -422,7 +426,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.5">1 in 3.50</td>
   <td class="num" data-v="2">2 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.749468">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/double-your-money-757/">Double Your Money</a></td>
@@ -438,7 +442,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.37">1 in 3.37</td>
   <td class="num" data-v="7">7 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750459">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/100-000-crossword-815/">$100,000 Crossword</a></td>
@@ -446,7 +450,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.05">1 in 3.05</td>
   <td class="num" data-v="7">7 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.745253">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/high-voltage-814/">High Voltage</a></td>
@@ -454,7 +458,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.29">1 in 3.29</td>
   <td class="num" data-v="6">6 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750607">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/rose-gold-796/">Rose Gold</a></td>
@@ -462,7 +466,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.4">1 in 3.40</td>
   <td class="num" data-v="5">5 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750708">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/100-000-cash-655/">$100,000 Ca$h</a></td>
@@ -470,7 +474,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="2.79">1 in 2.79</td>
   <td class="num" data-v="44">44 of 65</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.788239">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/bingo-x10-792/">Bingo X10</a></td>
@@ -478,7 +482,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.22">1 in 3.22</td>
   <td class="num" data-v="3">3 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.746026">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/kings-queens-765/">Kings &amp; Queens</a></td>
@@ -486,7 +490,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.41">1 in 3.41</td>
   <td class="num" data-v="3">3 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750717">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/scratch-match-793/">Scratch &amp; Match</a></td>
@@ -494,7 +498,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.45">1 in 3.45</td>
   <td class="num" data-v="3">3 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.749098">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/red-5s-doubler-776/">Red 5's Doubler</a></td>
@@ -502,7 +506,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.44">1 in 3.44</td>
   <td class="num" data-v="2">2 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.75016">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/50x-the-cash-782/">50X the Cash</a></td>
@@ -510,7 +514,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.29">1 in 3.29</td>
   <td class="num" data-v="2">2 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.748918">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/silver-bell-bucks-771/">Silver Bell Bucks</a></td>
@@ -518,7 +522,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.31">1 in 3.31</td>
   <td class="num" data-v="1">1 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.748505">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/100-000-crossword-762/">$100,000 Crossword</a></td>
@@ -526,7 +530,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.06">1 in 3.06</td>
   <td class="num" data-v="1">1 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.743338">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/great-8s-828/">Great 8s</a></td>
@@ -534,7 +538,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="88888">$88,888</td>
   <td class="num" data-v="3.41">1 in 3.41</td>
   <td class="num" data-v="8">8 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750518">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/triple-red-7s-multiplier-802/">Triple Red 7s Multiplier</a></td>
@@ -542,7 +546,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="77777">$77,777</td>
   <td class="num" data-v="3.34">1 in 3.34</td>
   <td class="num" data-v="5">5 of 10</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.749617">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/lucky-7s-tripler-746/">Lucky 7s Tripler</a></td>
@@ -550,7 +554,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="57777">$57,777</td>
   <td class="num" data-v="3.95">1 in 3.95</td>
   <td class="num" data-v="4">4 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720688">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/triple-red-7s-tripler-801/">Triple Red 7s Tripler</a></td>
@@ -558,7 +562,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="57777">$57,777</td>
   <td class="num" data-v="3.94">1 in 3.94</td>
   <td class="num" data-v="3">3 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.719817">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/holly-day-cash-823/">Holly-Day Cash</a></td>
@@ -566,7 +570,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.92">1 in 3.92</td>
   <td class="num" data-v="7">7 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720416">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/old-bay-bucks-827/">OLD BAY™ Bucks</a></td>
@@ -574,7 +578,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.88">1 in 3.88</td>
   <td class="num" data-v="7">7 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.721168">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/gold-bar-bingo-809/">Gold Bar Bingo</a></td>
@@ -582,7 +586,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.75">1 in 3.75</td>
   <td class="num" data-v="5">5 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.724266">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/cash-blast-750/">Cash Blast</a></td>
@@ -598,7 +602,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.88">1 in 3.88</td>
   <td class="num" data-v="3">3 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.719828">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/deluxe-crossword-763/">Deluxe Crossword</a></td>
@@ -606,7 +610,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.47">1 in 3.47</td>
   <td class="num" data-v="3">3 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.71442">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/the-price-is-right-813/">The Price is Right™</a></td>
@@ -614,7 +618,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.56">1 in 3.56</td>
   <td class="num" data-v="3">3 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720272">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/50-000-cash-613/">$50,000 Cash</a></td>
@@ -622,7 +626,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.03">1 in 3.03</td>
   <td class="num" data-v="50">50 of 160</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.773867">77¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/deluxe-crossword-816/">Deluxe Crossword</a></td>
@@ -630,7 +634,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.45">1 in 3.45</td>
   <td class="num" data-v="5">5 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.715357">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/in-the-green-810/">In the Green</a></td>
@@ -638,7 +642,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.87">1 in 3.87</td>
   <td class="num" data-v="3">3 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.71407">71¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/20x-the-cash-781/">20X the Cash</a></td>
@@ -646,7 +650,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.76">1 in 3.76</td>
   <td class="num" data-v="1">1 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720103">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/cash-scratch-fever-755/">Cash Scratch Fever</a></td>
@@ -654,7 +658,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.88">1 in 3.88</td>
   <td class="num" data-v="2">2 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720241">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/hello-money-817/">Hello Money!</a></td>
@@ -670,7 +674,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.97">1 in 3.97</td>
   <td class="num" data-v="1">1 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720875">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/winning-streak-786/">Winning Streak</a></td>
@@ -678,7 +682,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.78">1 in 3.78</td>
   <td class="num" data-v="2">2 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.719507">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/big-money-732/">Big Money</a></td>
@@ -686,7 +690,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.83">1 in 3.83</td>
   <td class="num" data-v="1">1 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720121">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/gold-bar-bingo-756/">Gold Bar Bingo</a></td>
@@ -694,7 +698,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.76">1 in 3.76</td>
   <td class="num" data-v="1">1 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.725384">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/break-the-bank-761/">Break the Bank</a></td>
@@ -702,7 +706,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.77">1 in 3.77</td>
   <td class="num" data-v="1">1 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720845">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/money-maker-775/">Money Maker</a></td>
@@ -710,7 +714,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.88">1 in 3.88</td>
   <td class="num" data-v="1">1 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720811">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/jurassic-park-764/">JURASSIC PARK</a></td>
@@ -718,7 +722,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.64">1 in 3.64</td>
   <td class="num" data-v="0">0 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.720121">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/peppermint-payout-822/">Peppermint Payout</a></td>
@@ -726,7 +730,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.94">1 in 3.94</td>
   <td class="num" data-v="5">5 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.679451">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/30x-cash-819/">30X Cash</a></td>
@@ -734,7 +738,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="2.83">1 in 2.83</td>
   <td class="num" data-v="283">283 of 320</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.78897">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/diamond-bingo-749/">Diamond Bingo</a></td>
@@ -742,15 +746,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.77">1 in 3.77</td>
   <td class="num" data-v="4">4 of 7</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/maryland-scratch-offs/loteria-667/">Loteria™</a></td>
-  <td class="num" data-v="3">$3</td>
-  <td class="num" data-v="30000">$30,000</td>
-  <td class="num" data-v="3.86">1 in 3.86</td>
-  <td class="num" data-v="2">2 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.676197">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/press-your-luck-740/">PRESS YOUR LUCK®</a></td>
@@ -758,7 +754,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.01">1 in 4.01</td>
   <td class="num" data-v="3">3 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.672867">67¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/maryland-scratch-offs/loteria-667/">Loteria™</a></td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="30000">$30,000</td>
+  <td class="num" data-v="3.86">1 in 3.86</td>
+  <td class="num" data-v="2">2 of 8</td>
+  <td class="num" data-v="0.676402">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/ms-pac-man-794/">Ms.PAC-MAN™</a></td>
@@ -766,7 +770,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.92">1 in 3.92</td>
   <td class="num" data-v="3">3 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.675605">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/diamond-bingo-804/">Diamond Bingo</a></td>
@@ -774,7 +778,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.76">1 in 3.76</td>
   <td class="num" data-v="3">3 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.675875">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/bonus-crossword-784/">Bonus Crossword</a></td>
@@ -782,7 +786,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.66">1 in 3.66</td>
   <td class="num" data-v="3">3 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.675945">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/ravens-x2-759/">Ravens X2</a></td>
@@ -790,7 +794,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="3.83">1 in 3.83</td>
   <td class="num" data-v="1">1 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.641481">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/ravens-x2-807/">Ravens X2</a></td>
@@ -798,7 +802,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.02">1 in 4.02</td>
   <td class="num" data-v="1">1 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.64052">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/skee-ball-687/">SKEE-BALL®</a></td>
@@ -806,7 +810,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="15000">$15,000</td>
   <td class="num" data-v="4.09">1 in 4.09</td>
   <td class="num" data-v="0">0 of 8</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.676054">68¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/harlem-globetrotters-774/">Harlem Globetrotters®</a></td>
@@ -814,7 +818,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.83">1 in 3.83</td>
   <td class="num" data-v="5">5 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.641462">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/stacks-of-green-826/">Stacks of Green</a></td>
@@ -822,7 +826,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.15">1 in 4.15</td>
   <td class="num" data-v="4">4 of 4</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.619856">62¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/10x-cash-818/">10X Cash</a></td>
@@ -830,7 +834,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.48">1 in 3.48</td>
   <td class="num" data-v="93">93 of 134</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750604">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/seasons-greetings-821/">Season's Greetings</a></td>
@@ -838,7 +842,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.95">1 in 3.95</td>
   <td class="num" data-v="4">4 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.639752">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/10x-the-cash-780/">10X the Cash</a></td>
@@ -846,7 +850,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.91">1 in 3.91</td>
   <td class="num" data-v="2">2 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.640852">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/back-to-the-future-736/">Back to the Future™</a></td>
@@ -854,7 +858,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.2">1 in 4.20</td>
   <td class="num" data-v="2">2 of 7</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.619882">62¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/maryland-treasures-790/">Maryland Treasures</a></td>
@@ -862,7 +866,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.07">1 in 4.07</td>
   <td class="num" data-v="1">1 of 5</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.64128">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/magic-8-ball-719/">MAGIC 8 BALL™</a></td>
@@ -870,7 +874,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="8888">$8,888</td>
   <td class="num" data-v="4.1">1 in 4.10</td>
   <td class="num" data-v="1">1 of 6</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.641265">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/triple-red-7s-doubler-799/">Triple Red 7s Doubler</a></td>
@@ -878,7 +882,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="7777">$7,777</td>
   <td class="num" data-v="4">1 in 4.00</td>
   <td class="num" data-v="5">5 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.640485">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/lucky-7s-doubler-745/">Lucky 7s Doubler</a></td>
@@ -886,7 +890,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="7777">$7,777</td>
   <td class="num" data-v="4.02">1 in 4.02</td>
   <td class="num" data-v="1">1 of 9</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.640742">64¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/5-000-large-712/">$5,000 Large</a></td>
@@ -894,7 +898,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="2.64">1 in 2.64</td>
   <td class="num" data-v="792">792 of 1057</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.787617">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/2-000-large-711/">$2,000 Large</a></td>
@@ -902,7 +906,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="3.32">1 in 3.32</td>
   <td class="num" data-v="655">655 of 1892</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.749732">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/loose-change-812/">Loose Change®</a></td>
@@ -910,7 +914,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.51">1 in 4.51</td>
   <td class="num" data-v="12">12 of 24</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.598685">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/5x-the-cash-779/">5X the Cash</a></td>
@@ -918,7 +922,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.58">1 in 4.58</td>
   <td class="num" data-v="5">5 of 31</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.600079">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/cash-tripler-785/">Cash Tripler</a></td>
@@ -926,7 +930,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.55">1 in 4.55</td>
   <td class="num" data-v="5">5 of 24</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.600635">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/triple-red-7s-798/">Triple Red 7s</a></td>
@@ -934,23 +938,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="777">$777</td>
   <td class="num" data-v="4.48">1 in 4.48</td>
   <td class="num" data-v="17">17 of 35</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/maryland-scratch-offs/cozy-cash-820/">Cozy Cash</a></td>
-  <td class="num" data-v="1">$1</td>
-  <td class="num" data-v="500">$500</td>
-  <td class="num" data-v="4.33">1 in 4.33</td>
-  <td class="num" data-v="27">27 of 35</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/maryland-scratch-offs/white-elephant-829/">White Elephant</a></td>
-  <td class="num" data-v="1">$1</td>
-  <td class="num" data-v="500">$500</td>
-  <td class="num" data-v="4.33">1 in 4.33</td>
-  <td class="num" data-v="16">16 of 20</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.600653">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/win-100-200-or-500-825/">Win $100, $200 or $500</a></td>
@@ -958,7 +946,23 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="8.74">1 in 8.74</td>
   <td class="num" data-v="10549">10549 of 12822</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.775317">78¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/maryland-scratch-offs/cozy-cash-820/">Cozy Cash</a></td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.33">1 in 4.33</td>
+  <td class="num" data-v="27">27 of 35</td>
+  <td class="num" data-v="0.600465">60¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/maryland-scratch-offs/white-elephant-829/">White Elephant</a></td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.33">1 in 4.33</td>
+  <td class="num" data-v="16">16 of 20</td>
+  <td class="num" data-v="0.601173">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/just-1-buck-767/">Just 1 Buck</a></td>
@@ -966,7 +970,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.34">1 in 4.34</td>
   <td class="num" data-v="12">12 of 41</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.600723">60¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/win-100-200-or-500-718/">Win $100, $200 or $500</a></td>
@@ -974,7 +978,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="8.84">1 in 8.84</td>
   <td class="num" data-v="160">160 of 14733</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.775006">78¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/win-50-100-or-200-806/">Win $50, $100 or $200</a></td>
@@ -982,7 +986,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200">$200</td>
   <td class="num" data-v="9.1">1 in 9.10</td>
   <td class="num" data-v="6186">6186 of 18893</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750201">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/win-50-100-or-200-751/">Win $50, $100 or $200</a></td>
@@ -990,7 +994,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="200">$200</td>
   <td class="num" data-v="9.15">1 in 9.15</td>
   <td class="num" data-v="380">380 of 21755</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.750713">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/win-25-50-or-100-795/">Win $25, $50 or $100</a></td>
@@ -998,7 +1002,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="9.36">1 in 9.36</td>
   <td class="num" data-v="538">538 of 28190</td>
-  <td class="num" data-v="">—</td>
+  <td class="num" data-v="0.719974">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/maryland-scratch-offs/the-big-spin-791/">THE BIG SPIN</a></td>
@@ -1015,7 +1019,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 
 <h2 id="odds">The shortest overall odds in Maryland &mdash; and what they don’t tell you</h2>
 <p>The shortest overall odds of any Maryland scratch-off on sale belong to $5,000,000 LUXE, at 1 in 2.50. Sort the table above by overall odds to rank every game the same way.</p>
-<p>Nearly every scratch-off site ranks games on this one number. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
+<p>Nearly every scratch-off site ranks games on this one number. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value.
 <a href="https://scratchwolf.com/research/">See the full test</a>.</p>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize, very often one equal to the ticket price,
 and they are fixed the day a game is printed, while the prizes still unclaimed change every day.</p>
@@ -1068,7 +1072,7 @@ Maryland Lottery's own prize counts — worth checking before you hand over the 
 <h3>How many Maryland scratch-off games are on sale right now?</h3>
 <p>93 Maryland Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Maryland Lottery's own published data.</p>
 <h3>Which Maryland scratch-off has the shortest overall odds?</h3>
-<p>$5,000,000 LUXE has the shortest published overall odds in Maryland, at 1 in 2.50. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 9 ways to pick a game, over 1,047 picks in 42 states from November 9 to December 3, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
+<p>$5,000,000 LUXE has the shortest published overall odds in Maryland, at 1 in 2.50. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 11 ways to pick a game, over 1,044 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
 <h3>Which Maryland scratch-offs have no top prizes left?</h3>
 <p>3 Maryland games are still on sale with every advertised top prize already claimed: JURASSIC PARK, SKEE-BALL®, THE BIG SPIN. They are listed in full above.</p>
 <h3>How often are these Maryland prize counts updated?</h3>
@@ -1079,7 +1083,7 @@ Maryland Lottery's own prize counts — worth checking before you hand over the 
 effect, though not the strongest signal. Pick a tier to see every Maryland game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/maryland-scratch-offs/1-dollar/">$1 <span>(7)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/2-dollar/">$2 <span>(11)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/3-dollar/">$3 <span>(8)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/5-dollar/">$5 <span>(23)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/10-dollar/">$10 <span>(22)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/20-dollar/">$20 <span>(10)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/30-dollar/">$30 <span>(8)</span></a><a href="https://scratchwolf.com/maryland-scratch-offs/50-dollar/">$50 <span>(3)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Maryland scratch-offs: top prizes remaining and odds. Data as of December 17, 2026. https://scratchwolf.com/maryland-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Maryland scratch-offs: top prizes remaining and odds. Data as of December 18, 2026. https://scratchwolf.com/maryland-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fmaryland-scratch-offs%2F">Tell us →</a></p>
 
@@ -1094,7 +1098,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 </body>
 </html>
