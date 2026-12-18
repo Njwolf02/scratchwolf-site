@@ -1,0 +1,53 @@
+{
+  "runDate": "2026-12-18",
+  "strategies": {
+    "value-left": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "launch-payout": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "ticket-price": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "biggest-top-prize": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "shortest-odds": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "beat-price-odds": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "top-prizes-left": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "top-prize-count": {
+      "verdict": "even",
+      "label": "Did not hold up"
+    },
+    "older-top-prize": {
+      "verdict": "held",
+      "label": "Held up"
+    },
+    "tickets-left": {
+      "verdict": "even",
+      "label": "Did not hold up"
+    },
+    "new-games": {
+      "verdict": "even",
+      "label": "Did not hold up"
+    },
+    "last-sale-day": {
+      "verdict": "few",
+      "label": "Too few picks to tell"
+    }
+  }
+}
