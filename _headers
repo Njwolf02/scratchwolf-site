@@ -9,3 +9,8 @@
   Cache-Control: public, max-age=86400
 /apple-touch-icon.png
   Cache-Control: public, max-age=86400
+# Fonts ARE content-hashed (scripts/build-site-fonts.py names each file by its sha256), so a changed font is a new URL
+# and the old one can be kept for a year. Rules run in byte order, so /assets/* has already set its day: detach it.
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
