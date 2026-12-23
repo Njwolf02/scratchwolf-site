@@ -123,7 +123,7 @@
     return ' Your free Premium tracks more than 3 until ' + until + '; after that, alerts continue for the first 3 you tracked.';
   }
 
-  function done(result, me, isNew, homeState) {
+  function done(result, me, isNew, homeState, stateNotSaved) {
     finished = true;
     syncDock();
     var status = result && result.status;
@@ -141,7 +141,10 @@
       return;
     }
 
+    // The daily email goes to the account's home state, so never promise it when saving that state failed.
     var daily = !isNew ? ''
+      : stateNotSaved
+        ? 'We could not save ' + stateName + ' as your state just now — pick it in Settings to get the daily email.'
       : homeState && homeState !== state
         ? 'Your daily email stays set to ' + homeState + ' — you can change it in Settings.'
         : 'Your first ' + stateName + ' email arrives tomorrow morning, and new accounts have Premium free for 14 days. If it lands in Promotions, drag it to Primary so you see it.';
@@ -208,10 +211,15 @@
         var data = me.ok ? me.data : {};
         var home = data.favoriteState || null;
         // No home state yet = a NEW account: GA4's recommended sign_up event, beside login.
-        var setHome = home ? Promise.resolve() : (track('sign_up', { method: 'site_email_code', state: state }),
+        // An account that could not be read may already have a state: leave it alone and say so.
+        var setHome = !me.ok ? Promise.resolve(me) : home ? Promise.resolve() : (track('sign_up', { method: 'site_email_code', state: state }),
           call('PUT', '/v1/me/settings', { favoriteState: state }));
-        return setHome.then(function () { return me.ok ? trackGame(data, 'signup') : (game ? { status: 'failed' } : null); })
-          .then(function (result) { done(result, data, true, home); });
+        return setHome.then(function (saved) {
+          var stateNotSaved = !!saved && !saved.ok;
+          if (stateNotSaved) failed('state', 'api_' + (saved.data.code || 'error'));
+          return (me.ok ? trackGame(data, 'signup') : Promise.resolve(game ? { status: 'failed' } : null))
+            .then(function (result) { done(result, data, true, home, stateNotSaved); });
+        });
       }).catch(function () { done(game ? { status: 'failed' } : null, {}, true, null); });
     }).catch(function () {
       say('Could not reach ScratchWolf. Check your connection and try again.');
