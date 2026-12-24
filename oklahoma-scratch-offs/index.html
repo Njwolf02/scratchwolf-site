@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Oklahoma scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 62 active Oklahoma Lottery scratch-off games.","url":"https://scratchwolf.com/oklahoma-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-23","dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Oklahoma scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"62 Oklahoma Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Oklahoma Lottery's own published data."}},{"@type":"Question","name":"Which Oklahoma scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$5 Million Jackpot has the shortest published overall odds in Oklahoma, at 1 in 2.37. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Oklahoma scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"9 Oklahoma games are still on sale with every advertised top prize already claimed: 50X Wild, Stroke of Luck, Mystery Crossword, Diamond Dollars, Triple Play, and 4 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Oklahoma prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Oklahoma Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Oklahoma"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Oklahoma scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 62 active Oklahoma Lottery scratch-off games.","url":"https://scratchwolf.com/oklahoma-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-24","dateModified":"2026-12-24"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Oklahoma scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"62 Oklahoma Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Oklahoma Lottery's own published data."}},{"@type":"Question","name":"Which Oklahoma scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$5 Million Jackpot has the shortest published overall odds in Oklahoma, at 1 in 2.37. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Oklahoma scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"9 Oklahoma games are still on sale with every advertised top prize already claimed: 50X Wild, Stroke of Luck, Mystery Crossword, Diamond Dollars, Triple Play, and 4 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Oklahoma prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Oklahoma Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Oklahoma"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,18 +244,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Oklahoma</p>
 <h1>Oklahoma Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 62 active Oklahoma Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> Of the 59 Oklahoma games with a firm value-left figure, Win Big ($50) has the most value left per $1, at 92¢. 62 Oklahoma Lottery scratch-offs are on sale, from $1 to $100. The Oklahoma Lottery publishes how many top prizes are left for every one of them, and 9 are still sold with every top prize gone. The biggest top prize still unclaimed is $5,000,000, on $5 Million Jackpot.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> Of the 59 Oklahoma games with a firm value-left figure, Win Big ($50) has the most value left per $1, at 93¢. 62 Oklahoma Lottery scratch-offs are on sale, from $1 to $100. The Oklahoma Lottery publishes how many top prizes are left for every one of them, and 9 are still sold with every top prize gone. The biggest top prize still unclaimed is $5,000,000, on $5 Million Jackpot.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 4 Oklahoma games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="OK">Premium shows all 4 →</a></p>
+  <p><b>AI Watch</b> is flagging 3 Oklahoma games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="OK">Premium shows all 3 →</a></p>
   <a href="https://scratchwolf.com/app/?state=OK" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="OK">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 16, AI Watch flagged 4 Oklahoma games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 24 and December 9, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 17, AI Watch flagged 4 Oklahoma games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="OK" data-name="Oklahoma" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>9 Oklahoma scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
@@ -357,14 +368,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.737517">74¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/cash-flash-858/">Cash Flash</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="100000">$100,000</td>
-  <td class="num" data-v="2.82">1 in 2.82</td>
-  <td class="num" data-v="3">3 of 3</td>
-  <td class="num" data-v="0.740343">74¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/molten-money-875/">Molten Money</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100000">$100,000</td>
@@ -389,20 +392,20 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.741234">74¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/color-blast-bingo-851/">Color Blast Bingo</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="100000">$100,000</td>
-  <td class="num" data-v="2.8">1 in 2.80</td>
-  <td class="num" data-v="2">2 of 3</td>
-  <td class="num" data-v="0.739372">74¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/jaws-834/">JAWS</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3">1 in 3.00</td>
   <td class="num" data-v="1">1 of 3</td>
   <td class="num" data-v="0.738586">74¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/color-blast-bingo-851/">Color Blast Bingo</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="2.8">1 in 2.80</td>
+  <td class="num" data-v="2">2 of 3</td>
+  <td class="num" data-v="0.739372">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/wild-double-crossword-846/">Wild Double Crossword</a></td>
@@ -419,6 +422,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2.83">1 in 2.83</td>
   <td class="num" data-v="1">1 of 3</td>
   <td class="num" data-v="0.741023">74¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/cash-flash-858/">Cash Flash</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="2.82">1 in 2.82</td>
+  <td class="num" data-v="2">2 of 3</td>
+  <td class="num" data-v="0.740343">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/cash-king-830/">Cash King</a></td>
@@ -545,7 +556,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.33">1 in 3.33</td>
-  <td class="num" data-v="3">3 of 5</td>
+  <td class="num" data-v="2">2 of 5</td>
   <td class="num" data-v="0.639441">64¢</td>
 </tr>
 <tr>
@@ -725,20 +736,20 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.751414">75¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/frozen-frenzy-870/">Frozen Frenzy</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="500">$500</td>
-  <td class="num" data-v="2.58">1 in 2.58</td>
-  <td class="num" data-v="133">133 of 223</td>
-  <td class="num" data-v="0.738491">74¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/500-frenzy-871/">$500 Frenzy</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.27">3.27</td>
-  <td class="num" data-v="1432">1432 of 2026</td>
+  <td class="num" data-v="1426">1426 of 2026</td>
   <td class="num" data-v="0.6869">69¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/frozen-frenzy-870/">Frozen Frenzy</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="2.58">1 in 2.58</td>
+  <td class="num" data-v="130">130 of 223</td>
+  <td class="num" data-v="0.738491">74¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/oklahoma-scratch-offs/500-frenzy-820/">$500 Frenzy</a></td>
@@ -761,7 +772,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="4.76">1 in 4.76</td>
-  <td class="num" data-v="3498">3498 of 6521</td>
+  <td class="num" data-v="3497">3497 of 6521</td>
   <td class="num" data-v="0.579682">58¢</td>
 </tr>
 </tbody>
@@ -842,13 +853,14 @@ Oklahoma Lottery's own prize counts — worth checking before you hand over the 
 </div>
 
 <h2>What changed in Oklahoma this week</h2>
-<p>In the last seven days, 4 Oklahoma scratch-offs lost at least one top prize. 7 new games went on sale.</p>
+<p>In the last seven days, 6 Oklahoma scratch-offs lost at least one top prize. 1 new game went on sale.</p>
 <ul>
+  <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/cash-flash-858/">Cash Flash</a> <span class="gnum">#858</span>: 1 top prize claimed, 2 of 3 left</li>
   <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/christmas-vacation-869/">Christmas Vacation</a> <span class="gnum">#869</span>: 1 top prize claimed, 2 of 3 left</li>
+  <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/bingo-night-849/">Bingo Night</a> <span class="gnum">#849</span>: 1 top prize claimed, 2 of 5 left</li>
   <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/2-000-stacked-761/">$2,000 Stacked</a> <span class="gnum">#761</span>: 1 top prize claimed, 291 of 1,104 left</li>
-  <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/frozen-frenzy-870/">Frozen Frenzy</a> <span class="gnum">#870</span>: 12 top prizes claimed, 133 of 223 left</li>
-  <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/500-frenzy-871/">$500 Frenzy</a> <span class="gnum">#871</span>: 53 top prizes claimed, 1,432 of 2,026 left</li>
-</ul>
+  <li><a href="https://scratchwolf.com/oklahoma-scratch-offs/frozen-frenzy-870/">Frozen Frenzy</a> <span class="gnum">#870</span>: 13 top prizes claimed, 130 of 223 left</li>
+</ul><p class="note">The 5 biggest top prizes of 6 Oklahoma games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=OK" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="OK">
   <b>See which of these are actually worth buying</b>
@@ -870,7 +882,7 @@ Oklahoma Lottery's own prize counts — worth checking before you hand over the 
 effect, though not the strongest signal. Pick a tier to see every Oklahoma game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/oklahoma-scratch-offs/1-dollar/">$1 <span>(9)</span></a><a href="https://scratchwolf.com/oklahoma-scratch-offs/2-dollar/">$2 <span>(8)</span></a><a href="https://scratchwolf.com/oklahoma-scratch-offs/3-dollar/">$3 <span>(8)</span></a><a href="https://scratchwolf.com/oklahoma-scratch-offs/5-dollar/">$5 <span>(14)</span></a><a href="https://scratchwolf.com/oklahoma-scratch-offs/10-dollar/">$10 <span>(13)</span></a><a href="https://scratchwolf.com/oklahoma-scratch-offs/20-dollar/">$20 <span>(4)</span></a><a href="https://scratchwolf.com/oklahoma-scratch-offs/30-dollar/">$30 <span>(3)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Oklahoma scratch-offs: top prizes remaining and odds. Data as of December 23, 2026. https://scratchwolf.com/oklahoma-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Oklahoma scratch-offs: top prizes remaining and odds. Data as of December 24, 2026. https://scratchwolf.com/oklahoma-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Foklahoma-scratch-offs%2F">Tell us →</a></p>
 

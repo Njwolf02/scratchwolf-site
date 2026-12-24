@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I see scratch-off prizes remaining for my state?","acceptedAnswer":{"@type":"Answer","text":"Pick your state in the table below. Each state page lists every scratch-off on sale with how many of its top prizes are still unclaimed, re-read every morning from that state lottery’s own published prize tables. We track 38 states and D.C. today."}},{"@type":"Question","name":"Which state sells the most scratch-offs with no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"Oregon: 40 of the 90 Oregon games we track are still on sale with every top prize claimed. Its prizes-remaining page names them."}},{"@type":"Question","name":"Why do lotteries keep selling scratch-offs with no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"A state lottery is not required to pull a game when its jackpots are claimed, and many keep selling until the remaining tickets run out. Right now 229 scratch-offs across the states we track are still listed for sale with every top prize gone — which is exactly why it is worth checking before you buy."}},{"@type":"Question","name":"How often are scratch-off prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"We re-read every state’s figures each morning. Most lotteries publish once a day, so a prize claimed this afternoon may not show until tomorrow, and a few publish less often."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Prizes remaining"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I see scratch-off prizes remaining for my state?","acceptedAnswer":{"@type":"Answer","text":"Pick your state in the table below. Each state page lists every scratch-off on sale with how many of its top prizes are still unclaimed, re-read every morning from that state lottery’s own published prize tables. We track 38 states and D.C. today."}},{"@type":"Question","name":"Which state sells the most scratch-offs with no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"Oregon: 41 of the 90 Oregon games we track are still on sale with every top prize claimed. Its prizes-remaining page names them."}},{"@type":"Question","name":"Why do lotteries keep selling scratch-offs with no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"A state lottery is not required to pull a game when its jackpots are claimed, and many keep selling until the remaining tickets run out. Right now 223 scratch-offs across the states we track are still listed for sale with every top prize gone — which is exactly why it is worth checking before you buy."}},{"@type":"Question","name":"How often are scratch-off prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"We re-read every state’s figures each morning. Most lotteries publish once a day, so a prize claimed this afternoon may not show until tomorrow, and a few publish less often."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Prizes remaining"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,13 +244,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="national_prizes_remaining">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Prizes remaining</p>
 <h1>Scratch-Off Prizes Remaining in Every State</h1>
 <p class="sub">Top prizes still unclaimed on every scratch-off we track, state by state, recounted
 every morning from each lottery’s own published figures.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> Of 2,422 scratch-offs we track in 38 states and D.C., 229 are still on sale with every top prize already claimed.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> Of 2,393 scratch-offs we track in 38 states and D.C., 223 are still on sale with every top prize already claimed.</p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="AZ" data-name="Arizona" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>Know which scratch-offs in your state lost their top prizes before you buy.</b>
@@ -280,9 +291,9 @@ the raw count. Each state page shows both.</p>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/arkansas-scratch-offs/prizes-remaining/">Arkansas</a></td>
-  <td>65</td>
-  <td>3</td>
-  <td>5%</td>
+  <td>57</td>
+  <td>2</td>
+  <td>4%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/california-scratch-offs/prizes-remaining/">California</a></td>
@@ -299,8 +310,8 @@ the raw count. Each state page shows both.</p>
   <tr>
   <td><a href="https://scratchwolf.com/connecticut-scratch-offs/prizes-remaining/">Connecticut</a></td>
   <td>58</td>
-  <td>0</td>
-  <td>0%</td>
+  <td>1</td>
+  <td>2%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/delaware-scratch-offs/prizes-remaining/">Delaware</a></td>
@@ -339,20 +350,20 @@ the raw count. Each state page shows both.</p>
   <td>2%</td>
   </tr>
   <tr>
-  <td><a href="https://scratchwolf.com/iowa-scratch-offs/prizes-remaining/">Iowa</a></td>
+  <td><a href="https://scratchwolf.com/iowa-scratch-offs/prizes-remaining/">Iowa</a> <span class="note">(source not updating)</span></td>
   <td>53</td>
   <td>0</td>
   <td>0%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/louisiana-scratch-offs/prizes-remaining/">Louisiana</a></td>
-  <td>31</td>
-  <td>1</td>
-  <td>3%</td>
+  <td>30</td>
+  <td>0</td>
+  <td>0%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/maine-scratch-offs/prizes-remaining/">Maine</a></td>
-  <td>27</td>
+  <td>26</td>
   <td>0</td>
   <td>0%</td>
   </tr>
@@ -424,9 +435,9 @@ the raw count. Each state page shows both.</p>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/north-carolina-scratch-offs/prizes-remaining/">North Carolina</a></td>
-  <td>71</td>
-  <td>2</td>
-  <td>3%</td>
+  <td>60</td>
+  <td>0</td>
+  <td>0%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/ohio-scratch-offs/prizes-remaining/">Ohio</a></td>
@@ -443,8 +454,8 @@ the raw count. Each state page shows both.</p>
   <tr>
   <td><a href="https://scratchwolf.com/oregon-scratch-offs/prizes-remaining/">Oregon</a></td>
   <td>90</td>
-  <td>40</td>
-  <td>44%</td>
+  <td>41</td>
+  <td>46%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/prizes-remaining/">Pennsylvania</a></td>
@@ -472,15 +483,15 @@ the raw count. Each state page shows both.</p>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/texas-scratch-offs/prizes-remaining/">Texas</a></td>
-  <td>78</td>
+  <td>74</td>
   <td>1</td>
   <td>1%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/virginia-scratch-offs/prizes-remaining/">Virginia</a></td>
-  <td>69</td>
-  <td>4</td>
-  <td>6%</td>
+  <td>65</td>
+  <td>0</td>
+  <td>0%</td>
   </tr>
   <tr>
   <td><a href="https://scratchwolf.com/washington-scratch-offs/prizes-remaining/">Washington</a></td>
@@ -518,13 +529,14 @@ not publish per-game top-prize counts are not listed.</p>
 <h3>Where can I see scratch-off prizes remaining for my state?</h3>
 <p>Pick your state in the table below. Each state page lists every scratch-off on sale with how many of its top prizes are still unclaimed, re-read every morning from that state lottery’s own published prize tables. We track 38 states and D.C. today.</p>
 <h3>Which state sells the most scratch-offs with no top prizes left?</h3>
-<p>Oregon: 40 of the 90 Oregon games we track are still on sale with every top prize claimed. Its prizes-remaining page names them.</p>
+<p>Oregon: 41 of the 90 Oregon games we track are still on sale with every top prize claimed. Its prizes-remaining page names them.</p>
 <h3>Why do lotteries keep selling scratch-offs with no top prizes left?</h3>
-<p>A state lottery is not required to pull a game when its jackpots are claimed, and many keep selling until the remaining tickets run out. Right now 229 scratch-offs across the states we track are still listed for sale with every top prize gone — which is exactly why it is worth checking before you buy.</p>
+<p>A state lottery is not required to pull a game when its jackpots are claimed, and many keep selling until the remaining tickets run out. Right now 223 scratch-offs across the states we track are still listed for sale with every top prize gone — which is exactly why it is worth checking before you buy.</p>
 <h3>How often are scratch-off prize counts updated?</h3>
 <p>We re-read every state’s figures each morning. Most lotteries publish once a day, so a prize claimed this afternoon may not show until tomorrow, and a few publish less often.</p>
 
-<p><a href="https://scratchwolf.com/best-odds/">Scratch-offs ranked by overall odds in every state &rarr;</a></p>
+<p><a href="https://scratchwolf.com/no-top-prizes-left/">Every scratch-off with no top prizes left, by state &rarr;</a><br>
+<a href="https://scratchwolf.com/best-odds/">Scratch-offs ranked by overall odds in every state &rarr;</a></p>
 </main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>

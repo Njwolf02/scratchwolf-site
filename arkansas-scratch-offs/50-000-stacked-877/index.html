@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"$50,000 Stacked — Arkansas scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for $50,000 Stacked, a $20 Arkansas Lottery scratch-off (game #877).","url":"https://scratchwolf.com/arkansas-scratch-offs/50-000-stacked-877/","identifier":"877","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-23","dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"18 of the 80 top prizes are still unclaimed, according to the Arkansas Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for $50,000 Stacked are 1 in 3.03. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does $50,000 Stacked cost?","acceptedAnswer":{"@type":"Answer","text":"A $50,000 Stacked ticket costs $20 at Arkansas Lottery retailers."}},{"@type":"Question","name":"How much value is left on $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"75¢ per $1: that is the prize money still unclaimed for each $1 of tickets still unsold, from the Arkansas Lottery's latest published counts."}},{"@type":"Question","name":"What is the payout of $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"As printed, $50,000 Stacked pays 78¢ per $1 in prizes across its whole print run, from the Arkansas Lottery's own prize table. That is the game as it started; what is left to win changes every day as prizes are claimed and tickets are sold."}},{"@type":"Question","name":"What is the biggest prize still available on $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"$50,000 — the Arkansas Lottery still shows 18 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Arkansas","item":"https://scratchwolf.com/arkansas-scratch-offs/"},{"@type":"ListItem","position":3,"name":"$50,000 Stacked"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"$50,000 Stacked — Arkansas scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for $50,000 Stacked, a $20 Arkansas Lottery scratch-off (game #877).","url":"https://scratchwolf.com/arkansas-scratch-offs/50-000-stacked-877/","identifier":"877","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-24","dateModified":"2026-12-24"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"18 of the 80 top prizes are still unclaimed, according to the Arkansas Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for $50,000 Stacked are 1 in 3.03. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does $50,000 Stacked cost?","acceptedAnswer":{"@type":"Answer","text":"A $50,000 Stacked ticket costs $20 at Arkansas Lottery retailers."}},{"@type":"Question","name":"How much value is left on $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"75¢ per $1: that is the prize money still unclaimed for each $1 of tickets still unsold, from the Arkansas Lottery's latest published counts."}},{"@type":"Question","name":"What is the payout of $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"As printed, $50,000 Stacked pays 78¢ per $1 in prizes across its whole print run, from the Arkansas Lottery's own prize table. That is the game as it started; what is left to win changes every day as prizes are claimed and tickets are sold."}},{"@type":"Question","name":"What is the biggest prize still available on $50,000 Stacked?","acceptedAnswer":{"@type":"Answer","text":"$50,000 — the Arkansas Lottery still shows 18 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Arkansas","item":"https://scratchwolf.com/arkansas-scratch-offs/"},{"@type":"ListItem","position":3,"name":"$50,000 Stacked"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,12 +244,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="game">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a> › $50,000 Stacked</p>
 <h1>$50,000 Stacked</h1>
 <p class="sub">Arkansas Lottery scratch-off · Game #877</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> 18 of $50,000 Stacked's 80 top prizes are still unclaimed, by the Arkansas Lottery's latest published count. $50,000 Stacked is a $20 instant game from the Arkansas Lottery, listed as game #877. Its overall odds of winning any prize are 1 in 3.03.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> 18 of $50,000 Stacked's 80 top prizes are still unclaimed, by the Arkansas Lottery's latest published count. $50,000 Stacked is a $20 instant game from the Arkansas Lottery, listed as game #877. Its overall odds of winning any prize are 1 in 3.03.</p>
 <dl class="facts">
   <div><dt>Ticket price</dt><dd>$20</dd></div>
   <div><dt>Top prize</dt><dd>$50,000</dd></div>
@@ -247,6 +258,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div><dt>Value left</dt><dd>75¢ per $1</dd></div>
   <div><dt>Tickets left (estimate)</dt><dd>about 29%</dd></div>
   <div><dt>Payout at launch</dt><dd>78¢ per $1</dd></div>
+  <div><dt>On sale since</dt><dd>January 6, 2026</dd></div>
 </dl>
 <p class="note">Value left is the prize money still unclaimed per $1 of tickets still unsold, from the Arkansas Lottery’s latest counts. Tickets left is estimated from the share of prizes still unclaimed, or from the state’s own sales figure where it publishes one. Payout at launch is the prize money the whole print run pays per $1 of tickets, from the Arkansas Lottery’s printed prize table. It describes the game as printed, not what is left today.</p>
 
@@ -272,7 +284,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 <p class="note"><a href="https://scratchwolf.com/methodology/">How the Buy Score is worked out</a>: what goes into it, how much each part counts, and a worked example.</p>
 <h2>Prizes remaining by tier</h2>
-<div class="table-wrap"><table><thead><tr><th>Prize</th><th class="num">Remaining</th><th class="num">Originally printed</th></tr></thead>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Prizes by tier"><table><thead><tr><th>Prize</th><th class="num">Remaining</th><th class="num">Originally printed</th></tr></thead>
 <tbody><tr>
   <td>$50,000</td>
   <td class="num">18</td>
@@ -295,32 +307,32 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tr>
 <tr>
   <td>$500</td>
-  <td class="num">2,120</td>
+  <td class="num">2,113</td>
   <td class="num">7,238</td>
 </tr>
 <tr>
   <td>$100</td>
-  <td class="num">8,340</td>
+  <td class="num">8,308</td>
   <td class="num">28,769</td>
 </tr>
 <tr>
   <td>$50</td>
-  <td class="num">11,939</td>
+  <td class="num">11,884</td>
   <td class="num">41,875</td>
 </tr>
 <tr>
   <td>$40</td>
-  <td class="num">12,093</td>
+  <td class="num">12,035</td>
   <td class="num">41,875</td>
 </tr>
 <tr>
   <td>$30</td>
-  <td class="num">52,157</td>
+  <td class="num">51,962</td>
   <td class="num">177,688</td>
 </tr>
 <tr>
   <td>$20</td>
-  <td class="num">64,693</td>
+  <td class="num">64,444</td>
   <td class="num">219,457</td>
 </tr></tbody></table></div>
 <h2>$50,000 Stacked — common questions</h2>

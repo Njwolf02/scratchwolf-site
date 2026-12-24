@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Kentucky scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 88 active Kentucky Lottery scratch-off games.","url":"https://scratchwolf.com/kentucky-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-23","dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Kentucky scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"88 Kentucky Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Kentucky Lottery's own published data."}},{"@type":"Question","name":"Which Kentucky scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Fastest Road to $3 Million™ has the shortest published overall odds in Kentucky, at 1 in 2.60. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Kentucky scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"16 Kentucky games are still on sale with every advertised top prize already claimed: $5,000,000 Fortune, Wild Cash 200X, $500,000 Snowfall, 24K Gold, Cash Bonus, and 11 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Kentucky prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Kentucky Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Kentucky"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Kentucky scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 88 active Kentucky Lottery scratch-off games.","url":"https://scratchwolf.com/kentucky-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-24","dateModified":"2026-12-24"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Kentucky scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"88 Kentucky Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Kentucky Lottery's own published data."}},{"@type":"Question","name":"Which Kentucky scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Fastest Road to $3 Million™ has the shortest published overall odds in Kentucky, at 1 in 2.60. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Kentucky scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"16 Kentucky games are still on sale with every advertised top prize already claimed: $5,000,000 Fortune, Wild Cash 200X, $500,000 Snowfall, 24K Gold, Cash Bonus, and 11 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Kentucky prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Kentucky Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Kentucky"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,18 +244,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Kentucky</p>
 <h1>Kentucky Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 88 active Kentucky Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> Of the 86 Kentucky games with a firm value-left figure, Mega Cash ($20) has the most value left per $1, at 84¢. 88 Kentucky Lottery scratch-offs are on sale, from $1 to $50. The Kentucky Lottery publishes how many top prizes are left for 87 of them, and 16 are still sold with every top prize gone. The biggest top prize still unclaimed is $3,300,000, on $5 Million Money Maker.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> Of the 86 Kentucky games with a firm value-left figure, Mega Cash ($20) has the most value left per $1, at 84¢. 88 Kentucky Lottery scratch-offs are on sale, from $1 to $50. The Kentucky Lottery publishes how many top prizes are left for 87 of them, and 16 are still sold with every top prize gone. The biggest top prize still unclaimed is $3,300,000, on $5 Million Money Maker.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 5 Kentucky games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="KY">Premium shows all 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=KY" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="KY">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 16, AI Watch flagged 5 Kentucky games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 24 and December 9, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 17, AI Watch flagged 5 Kentucky games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="KY" data-name="Kentucky" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>16 Kentucky scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
@@ -637,14 +648,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.700044">70¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/kentucky-scratch-offs/100-000-winter-spectacular-170/">$100,000 Winter Spectacular</a></td>
-  <td class="num" data-v="5">$5</td>
-  <td class="num" data-v="100000">$100,000</td>
-  <td class="num" data-v="3.83">1 in 3.83</td>
-  <td class="num" data-v="3">3</td>
-  <td class="num" data-v="0.700144">70¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/lincoln-125/">Lincoln</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="100000">$100,000</td>
@@ -659,6 +662,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3.67">1 in 3.67</td>
   <td class="num" data-v="1">1</td>
   <td class="num" data-v="0.700107">70¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/kentucky-scratch-offs/100-000-winter-spectacular-170/">$100,000 Winter Spectacular</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.83">1 in 3.83</td>
+  <td class="num" data-v="2">2</td>
+  <td class="num" data-v="0.700144">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/kentucky-scratch-offs/diamonds-131/">Diamonds</a></td>
@@ -897,7 +908,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="8.52">1 in 8.52</td>
-  <td class="num" data-v="1107">1,107</td>
+  <td class="num" data-v="1105">1,105</td>
   <td class="num" data-v="0.735">74¢</td>
 </tr>
 <tr>
@@ -905,7 +916,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="9.93">1 in 9.93</td>
-  <td class="num" data-v="454">454</td>
+  <td class="num" data-v="453">453</td>
   <td class="num" data-v="0.735111">74¢</td>
 </tr>
 <tr>
@@ -921,7 +932,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="550">$550</td>
   <td class="num" data-v="9.76">1 in 9.76</td>
-  <td class="num" data-v="698">698</td>
+  <td class="num" data-v="696">696</td>
   <td class="num" data-v="0.724208">72¢</td>
 </tr>
 <tr>
@@ -937,7 +948,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.77">1 in 3.77</td>
-  <td class="num" data-v="647">647</td>
+  <td class="num" data-v="644">644</td>
   <td class="num" data-v="0.700019">70¢</td>
 </tr>
 <tr>
@@ -945,7 +956,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.11">1 in 4.11</td>
-  <td class="num" data-v="3771">3,771</td>
+  <td class="num" data-v="3767">3,767</td>
   <td class="num" data-v="0.700021">70¢</td>
 </tr>
 <tr>
@@ -953,7 +964,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="9.75">1 in 9.75</td>
-  <td class="num" data-v="5089">5,089</td>
+  <td class="num" data-v="5077">5,077</td>
   <td class="num" data-v="0.714165">71¢</td>
 </tr>
 <tr>
@@ -961,7 +972,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.98">1 in 3.98</td>
-  <td class="num" data-v="1726">1,726</td>
+  <td class="num" data-v="1723">1,723</td>
   <td class="num" data-v="0.699261">70¢</td>
 </tr>
 <tr>
@@ -1092,14 +1103,14 @@ Kentucky Lottery's own prize counts — worth checking before you hand over the 
 </div>
 
 <h2>What changed in Kentucky this week</h2>
-<p>In the last seven days, 9 Kentucky scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 10 Kentucky scratch-offs lost at least one top prize.</p>
 <ul>
+  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/100-000-winter-spectacular-170/">$100,000 Winter Spectacular</a> <span class="gnum">#170</span>: 1 top prize claimed, 2 left</li>
   <li><a href="https://scratchwolf.com/kentucky-scratch-offs/fun-5s-157/">Fun 5's</a> <span class="gnum">#157</span>: 1 top prize claimed, 3 left</li>
-  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/mega-bonus-blowout-123/">Mega Bonus Blowout</a> <span class="gnum">#123</span>: 7 top prizes claimed, 454 left</li>
-  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/maximum-money-blowout-160/">Maximum Money Blowout</a> <span class="gnum">#160</span>: 17 top prizes claimed, 1,107 left</li>
-  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/big-bonus-blowout-132/">Big Bonus Blowout</a> <span class="gnum">#132</span>: 9 top prizes claimed, 698 left</li>
-  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/bonus-blowout-930/">Bonus Blowout</a> <span class="gnum">#930</span>: 1 top prize claimed, 72 left</li>
-</ul><p class="note">The 5 biggest top prizes of 9 Kentucky games that lost one.</p>
+  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/mega-bonus-blowout-123/">Mega Bonus Blowout</a> <span class="gnum">#123</span>: 7 top prizes claimed, 453 left</li>
+  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/maximum-money-blowout-160/">Maximum Money Blowout</a> <span class="gnum">#160</span>: 16 top prizes claimed, 1,105 left</li>
+  <li><a href="https://scratchwolf.com/kentucky-scratch-offs/big-bonus-blowout-132/">Big Bonus Blowout</a> <span class="gnum">#132</span>: 9 top prizes claimed, 696 left</li>
+</ul><p class="note">The 5 biggest top prizes of 10 Kentucky games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=KY" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="KY">
   <b>See which of these are actually worth buying</b>
@@ -1121,7 +1132,7 @@ Kentucky Lottery's own prize counts — worth checking before you hand over the 
 effect, though not the strongest signal. Pick a tier to see every Kentucky game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/kentucky-scratch-offs/1-dollar/">$1 <span>(4)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/2-dollar/">$2 <span>(5)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/3-dollar/">$3 <span>(8)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/5-dollar/">$5 <span>(24)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/10-dollar/">$10 <span>(21)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/20-dollar/">$20 <span>(17)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/30-dollar/">$30 <span>(5)</span></a><a href="https://scratchwolf.com/kentucky-scratch-offs/50-dollar/">$50 <span>(4)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Kentucky scratch-offs: top prizes remaining and odds. Data as of December 23, 2026. https://scratchwolf.com/kentucky-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Kentucky scratch-offs: top prizes remaining and odds. Data as of December 24, 2026. https://scratchwolf.com/kentucky-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fkentucky-scratch-offs%2F">Tell us →</a></p>
 

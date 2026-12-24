@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Massachusetts scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 128 active Massachusetts Lottery scratch-off games.","url":"https://scratchwolf.com/massachusetts-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-23","dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Massachusetts scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"128 Massachusetts Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Massachusetts Lottery's own published data."}},{"@type":"Question","name":"Which Massachusetts scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"MILLIONS has the shortest published overall odds in Massachusetts, at 1 in 2.76. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Massachusetts scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"24 Massachusetts games are still on sale with every advertised top prize already claimed: BILLION DOLLAR EXTRAVAGANZA, MILLIONS, $10,000,000 BONANZA, $5,000,000 100X CASHWORD 2024, $4,000,000 DIAMONDS, and 19 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Massachusetts prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Massachusetts Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Massachusetts"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Massachusetts scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 128 active Massachusetts Lottery scratch-off games.","url":"https://scratchwolf.com/massachusetts-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-24","dateModified":"2026-12-24"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Massachusetts scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"128 Massachusetts Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Massachusetts Lottery's own published data."}},{"@type":"Question","name":"Which Massachusetts scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"MILLIONS has the shortest published overall odds in Massachusetts, at 1 in 2.76. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Massachusetts scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"24 Massachusetts games are still on sale with every advertised top prize already claimed: BILLION DOLLAR EXTRAVAGANZA, MILLIONS, $10,000,000 BONANZA, $5,000,000 100X CASHWORD 2024, $4,000,000 DIAMONDS, and 19 more. They are listed in full above."}},{"@type":"Question","name":"How often are these Massachusetts prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Massachusetts Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Massachusetts"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,18 +244,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Massachusetts</p>
 <h1>Massachusetts Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 128 active Massachusetts Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> Of the 92 Massachusetts games with a firm value-left figure, “$10,000,000 Cash Blast” ($20) has the most value left per $1, at 96¢. 128 Massachusetts Lottery scratch-offs are on sale, from $1 to $50. The Massachusetts Lottery publishes how many top prizes are left for every one of them, and 24 are still sold with every top prize gone. The biggest top prize still unclaimed is $25,000,000, on $25,000,000 MEGA MONEY.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> Of the 92 Massachusetts games with a firm value-left figure, “$10,000,000 Cash Blast” ($20) has the most value left per $1, at 96¢. 128 Massachusetts Lottery scratch-offs are on sale, from $1 to $50. The Massachusetts Lottery publishes how many top prizes are left for every one of them, and 24 are still sold with every top prize gone. The biggest top prize still unclaimed is $25,000,000, on $25,000,000 MEGA MONEY.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 9 Massachusetts games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MA">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 7 Massachusetts games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MA">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=MA" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="MA">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 16, AI Watch flagged 9 Massachusetts games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 24 and December 9, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 17, AI Watch flagged 10 Massachusetts games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="MA" data-name="Massachusetts" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>24 Massachusetts scratch-offs are still on sale with every top prize gone. Know which before you buy.</b>
@@ -925,6 +936,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.802047">80¢</td>
 </tr>
 <tr>
+  <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-bonus-scratch-511/">$100,000 BONUS SCRATCH</a></td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="4.65">1 in 4.65</td>
+  <td class="num" data-v="1">1 of 4</td>
+  <td class="num" data-v="0.728938">73¢</td>
+</tr>
+<tr>
   <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-double-play-557/">$100,000 DOUBLE PLAY</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100000">$100,000</td>
@@ -947,14 +966,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="4.6">1 in 4.60</td>
   <td class="num" data-v="1">1 of 5</td>
   <td class="num" data-v="0.729235">73¢</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-bonus-scratch-511/">$100,000 BONUS SCRATCH</a></td>
-  <td class="num" data-v="2">$2</td>
-  <td class="num" data-v="100000">$100,000</td>
-  <td class="num" data-v="4.65">1 in 4.65</td>
-  <td class="num" data-v="1">1 of 4</td>
-  <td class="num" data-v="0.728938">73¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-cash-extra-448/">$100,000 CASH EXTRA</a></td>
@@ -1193,7 +1204,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="8.86">1 in 8.86</td>
-  <td class="num" data-v="37993">37993 of 44352</td>
+  <td class="num" data-v="37960">37960 of 44352</td>
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
@@ -1201,7 +1212,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="8.86">1 in 8.86</td>
-  <td class="num" data-v="4473">4473 of 14784</td>
+  <td class="num" data-v="4307">4307 of 14784</td>
   <td class="num" data-v="0.802034">80¢</td>
 </tr>
 <tr>
@@ -1209,16 +1220,8 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.46">1 in 3.46</td>
-  <td class="num" data-v="4411">4411 of 40509</td>
+  <td class="num" data-v="4363">4363 of 40509</td>
   <td class="num" data-v="0.801923">80¢</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/50-100-and-500-blowout-477/">$50, $100 and $500 BLOWOUT</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="500">$500</td>
-  <td class="num" data-v="8.86">1 in 8.86</td>
-  <td class="num" data-v="69">69 of 29568</td>
-  <td class="num" data-v="0.802034">80¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/50-100-and-500-blowout-451/">$50, $100 and $500 BLOWOUT</a></td>
@@ -1226,6 +1229,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="8.86">1 in 8.86</td>
   <td class="num" data-v="69">69 of 29568</td>
+  <td class="num" data-v="0.802034">80¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/50-100-and-500-blowout-477/">$50, $100 and $500 BLOWOUT</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="8.86">1 in 8.86</td>
+  <td class="num" data-v="68">68 of 29568</td>
   <td class="num" data-v="0.802034">80¢</td>
 </tr>
 <tr>
@@ -1249,7 +1260,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="9.13">1 in 9.13</td>
-  <td class="num" data-v="447">447 of 9100</td>
+  <td class="num" data-v="441">441 of 9100</td>
   <td class="num" data-v="0.768055">77¢</td>
 </tr>
 <tr>
@@ -1257,15 +1268,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="9.15">1 in 9.15</td>
-  <td class="num" data-v="8711">8711 of 18200</td>
-  <td class="num" data-v="0.765002">77¢</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/candy-cane-cash-blowout-568/">Candy Cane Cash Blowout</a></td>
-  <td class="num" data-v="5">$5</td>
-  <td class="num" data-v="250">$250</td>
-  <td class="num" data-v="9.15">1 in 9.15</td>
-  <td class="num" data-v="2187">2187 of 9100</td>
+  <td class="num" data-v="8677">8677 of 18200</td>
   <td class="num" data-v="0.765002">77¢</td>
 </tr>
 <tr>
@@ -1274,6 +1277,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="9.15">1 in 9.15</td>
   <td class="num" data-v="69">69 of 7280</td>
+  <td class="num" data-v="0.765002">77¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/massachusetts-scratch-offs/candy-cane-cash-blowout-568/">Candy Cane Cash Blowout</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="250">$250</td>
+  <td class="num" data-v="9.15">1 in 9.15</td>
+  <td class="num" data-v="2085">2085 of 9100</td>
   <td class="num" data-v="0.765002">77¢</td>
 </tr>
 <tr>
@@ -1466,7 +1477,7 @@ Massachusetts Lottery's own prize counts — worth checking before you hand over
   <li><a href="https://scratchwolf.com/massachusetts-scratch-offs/250-000-winter-winnings-519/">$250,000 WINTER WINNINGS</a> <span class="gnum">#519</span>: 1 top prize claimed, 9 of 39 left</li>
   <li><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-double-play-557/">$100,000 DOUBLE PLAY</a> <span class="gnum">#557</span>: 1 top prize claimed, 2 of 4 left</li>
   <li><a href="https://scratchwolf.com/massachusetts-scratch-offs/jolly-peng-win-cashword-566/">Jolly Peng-Win Cashword</a> <span class="gnum">#566</span>: 1 top prize claimed, 1 of 3 left</li>
-  <li><a href="https://scratchwolf.com/massachusetts-scratch-offs/instant-500s-408/">Instant $500s</a> <span class="gnum">#408</span>: 6 top prizes claimed, 433 of 72,016 left</li>
+  <li><a href="https://scratchwolf.com/massachusetts-scratch-offs/instant-500s-408/">Instant $500s</a> <span class="gnum">#408</span>: 5 top prizes claimed, 433 of 72,016 left</li>
 </ul><p class="note">The 5 biggest top prizes of 14 Massachusetts games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=MA" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="MA">
@@ -1489,7 +1500,7 @@ Massachusetts Lottery's own prize counts — worth checking before you hand over
 effect, though not the strongest signal. Pick a tier to see every Massachusetts game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/massachusetts-scratch-offs/1-dollar/">$1 <span>(14)</span></a><a href="https://scratchwolf.com/massachusetts-scratch-offs/2-dollar/">$2 <span>(26)</span></a><a href="https://scratchwolf.com/massachusetts-scratch-offs/5-dollar/">$5 <span>(34)</span></a><a href="https://scratchwolf.com/massachusetts-scratch-offs/10-dollar/">$10 <span>(34)</span></a><a href="https://scratchwolf.com/massachusetts-scratch-offs/20-dollar/">$20 <span>(10)</span></a><a href="https://scratchwolf.com/massachusetts-scratch-offs/30-dollar/">$30 <span>(6)</span></a><a href="https://scratchwolf.com/massachusetts-scratch-offs/50-dollar/">$50 <span>(4)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Massachusetts scratch-offs: top prizes remaining and odds. Data as of December 23, 2026. https://scratchwolf.com/massachusetts-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Massachusetts scratch-offs: top prizes remaining and odds. Data as of December 24, 2026. https://scratchwolf.com/massachusetts-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fmassachusetts-scratch-offs%2F">Tell us →</a></p>
 

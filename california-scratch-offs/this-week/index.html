@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which California scratch-offs lost a top prize this week?","acceptedAnswer":{"@type":"Answer","text":"Mystery Crossword, Sparkling 7's, MEGA Crossword, Poker Multiplier, LOTERIA™, and 10 more. The table on this page lists them from the biggest top prize down, with how many are left now."}},{"@type":"Question","name":"Which California scratch-off has the biggest top prize still out there?","acceptedAnswer":{"@type":"Answer","text":"Royal Jackpot: 3 of its 5 top prizes of $15,000,000 are still unclaimed."}},{"@type":"Question","name":"How is \"this week\" counted?","acceptedAnswer":{"@type":"Answer","text":"We compare each game's top prizes remaining today with the same count from seven days earlier, both read from the California Lottery's own published prize tables. A game we have no count for from a week ago is left out of the weekly figures rather than guessed at."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"California","item":"https://scratchwolf.com/california-scratch-offs/"},{"@type":"ListItem","position":3,"name":"This week"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which California scratch-offs lost a top prize this week?","acceptedAnswer":{"@type":"Answer","text":"Royal Jackpot, Fire & Ice, Instant Prize Crossword, Neon Jackpot, Polar Payout, and 14 more. The table on this page lists them from the biggest top prize down, with how many are left now."}},{"@type":"Question","name":"Which California scratch-off has the biggest top prize still out there?","acceptedAnswer":{"@type":"Answer","text":"Royal Jackpot: 2 of its 5 top prizes of $15,000,000 are still unclaimed."}},{"@type":"Question","name":"How is \"this week\" counted?","acceptedAnswer":{"@type":"Answer","text":"We compare each game's top prizes remaining today with the same count from seven days earlier, both read from the California Lottery's own published prize tables. A game we have no count for from a week ago is left out of the weekly figures rather than guessed at."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"California","item":"https://scratchwolf.com/california-scratch-offs/"},{"@type":"ListItem","position":3,"name":"This week"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,13 +244,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="this_week">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/california-scratch-offs/">California</a> › This week</p>
 <h1>California Scratch-Offs This Week</h1>
 <p class="sub">The last seven days in California’s top prizes: what was claimed, what is still out there,
 and what is still on sale with nothing left at the top.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> In the last seven days, 15 California scratch-offs lost at least one top prize.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> In the last seven days, 19 California scratch-offs lost at least one top prize.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 20 California games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="this_week_top_aiwatch" data-ga-state="CA">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=CA" data-ga-event="app_cta" data-ga-placement="this_week_top_aiwatch" data-ga-state="CA">See the AI Watch list →</a>
@@ -251,7 +262,7 @@ and what is still on sale with nothing left at the top.</p>
 <table>
   <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Left</th><th>Share left</th></tr></thead>
   <tbody>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/royal-jackpot-1718/">Royal Jackpot</a> <span class="gnum">#1718</span></td><td>$40</td><td>$15,000,000</td><td>3 of 5</td><td>60%</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/royal-jackpot-1718/">Royal Jackpot</a> <span class="gnum">#1718</span></td><td>$40</td><td>$15,000,000</td><td>2 of 5</td><td>40%</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/7s-1692/">7's</a> <span class="gnum">#1692</span></td><td>$30</td><td>$10,000,000</td><td>1 of 5</td><td>20%</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/200x-1740/">200X</a> <span class="gnum">#1740</span></td><td>$30</td><td>$10,000,000</td><td>4 of 6</td><td>67%</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/crossword-xtreme-1726/">Crossword Xtreme</a> <span class="gnum">#1726</span></td><td>$30</td><td>$7,000,000</td><td>2 of 5</td><td>40%</td></tr>
@@ -272,20 +283,20 @@ and what is still on sale with nothing left at the top.</p>
 <table>
   <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Claimed this week</th><th>Left now</th></tr></thead>
   <tbody>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/mystery-crossword-1743/">Mystery Crossword</a> <span class="gnum">#1743</span></td><td>$10</td><td>$750,000</td><td>1</td><td>35 of 50</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/royal-jackpot-1718/">Royal Jackpot</a> <span class="gnum">#1718</span></td><td>$40</td><td>$15,000,000</td><td>1</td><td>2 of 5</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/fire-ice-1758/">Fire &amp; Ice</a> <span class="gnum">#1758</span></td><td>$20</td><td>$5,000,000</td><td>1</td><td>4 of 5</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/instant-prize-crossword-1739/">Instant Prize Crossword</a> <span class="gnum">#1739</span></td><td>$20</td><td>$2,000,000</td><td>1</td><td>7 of 15</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/neon-jackpot-1734/">Neon Jackpot</a> <span class="gnum">#1734</span></td><td>$10</td><td>$1,000,000</td><td>1</td><td>4 of 8</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/polar-payout-1752/">Polar Payout</a> <span class="gnum">#1752</span></td><td>$10</td><td>$1,000,000</td><td>1</td><td>2 of 4</td></tr>
+  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/mystery-crossword-1743/">Mystery Crossword</a> <span class="gnum">#1743</span></td><td>$10</td><td>$750,000</td><td>2</td><td>34 of 50</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/sparkling-7s-1756/">Sparkling 7's</a> <span class="gnum">#1756</span></td><td>$5</td><td>$77,777</td><td>1</td><td>10 of 15</td></tr>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/mega-crossword-1717/">MEGA Crossword</a> <span class="gnum">#1717</span></td><td>$5</td><td>$75,000</td><td>1</td><td>11 of 35</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/poker-multiplier-1747/">Poker Multiplier</a> <span class="gnum">#1747</span></td><td>$5</td><td>$75,000</td><td>1</td><td>13 of 25</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/loteria-1729/">LOTERIA™</a> <span class="gnum">#1729</span></td><td>$3</td><td>$30,000</td><td>3</td><td>36 of 60</td></tr>
   <tr><td><a href="https://scratchwolf.com/california-scratch-offs/fireball-bingo-1711/">Fireball Bingo</a> <span class="gnum">#1711</span></td><td>$3</td><td>$20,000</td><td>1</td><td>19 of 50</td></tr>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/frosty-doubler-1754/">Frosty Doubler</a> <span class="gnum">#1754</span></td><td>$2</td><td>$20,000</td><td>3</td><td>18 of 22</td></tr>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/cocoa-crossword-1755/">Cocoa Crossword</a> <span class="gnum">#1755</span></td><td>$3</td><td>$20,000</td><td>2</td><td>8 of 10</td></tr>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/festive-wishes-1750/">Festive Wishes</a> <span class="gnum">#1750</span></td><td>$1</td><td>$5,000</td><td>2</td><td>62 of 85</td></tr>
-  <tr><td><a href="https://scratchwolf.com/california-scratch-offs/1-000-loaded-1757/">$1,000 Loaded</a> <span class="gnum">#1757</span></td><td>$10</td><td>$1,000</td><td>659</td><td>17,537 of 20,987</td></tr>
   </tbody>
 </table>
 </div>
-<p class="note">The 10 biggest top prizes of 15 California games that lost one this week.</p>
+<p class="note">The 10 biggest top prizes of 19 California games that lost one this week.</p>
 
 
 
@@ -308,9 +319,9 @@ and what is still on sale with nothing left at the top.</p>
 
 <h2>California this-week questions</h2>
 <h3>Which California scratch-offs lost a top prize this week?</h3>
-<p>Mystery Crossword, Sparkling 7's, MEGA Crossword, Poker Multiplier, LOTERIA™, and 10 more. The table on this page lists them from the biggest top prize down, with how many are left now.</p>
+<p>Royal Jackpot, Fire &amp; Ice, Instant Prize Crossword, Neon Jackpot, Polar Payout, and 14 more. The table on this page lists them from the biggest top prize down, with how many are left now.</p>
 <h3>Which California scratch-off has the biggest top prize still out there?</h3>
-<p>Royal Jackpot: 3 of its 5 top prizes of $15,000,000 are still unclaimed.</p>
+<p>Royal Jackpot: 2 of its 5 top prizes of $15,000,000 are still unclaimed.</p>
 <h3>How is &quot;this week&quot; counted?</h3>
 <p>We compare each game's top prizes remaining today with the same count from seven days earlier, both read from the California Lottery's own published prize tables. A game we have no count for from a week ago is left out of the weekly figures rather than guessed at.</p>
 

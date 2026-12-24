@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -244,6 +255,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div><dt>Top prize</dt><dd>$200</dd></div>
   <div><dt>Overall odds</dt><dd>1 in 3.80</dd></div>
   <div><dt>Top prizes left</dt><dd>—</dd></div>
+  <div><dt>On sale since</dt><dd>October 1, 2026</dd></div>
 </dl>
 
 <form id="track" class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="ME" data-name="Maine" data-api="/api" data-app="https://scratchwolf.com/app" data-game="742" data-game-name="HOLIDAY $200s">
@@ -275,7 +287,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p>A HOLIDAY $200s ticket costs $2 at Maine Lottery retailers.</p>
 <p class="more"><a href="https://scratchwolf.com/maine-scratch-offs/2-dollar/">All $2 Maine scratch-offs, ranked &rarr;</a></p>
 <h2>Other Maine scratch-offs</h2>
-<ul class="related"><li><a href="https://scratchwolf.com/maine-scratch-offs/pumpkin-spice-payout-731/">PUMPKIN SPICE PAYOUT</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/10x-the-win-687/">10X THE WIN</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/all-the-money-705/">ALL THE MONEY</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/big-money-spectacular-682/">BIG MONEY SPECTACULAR</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/electric-8s-708/">ELECTRIC 8's</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/holiday-500s-743/">HOLIDAY $500s</a> <span class="sub">$5</span></li></ul>
+<ul class="related"><li><a href="https://scratchwolf.com/maine-scratch-offs/pumpkin-spice-payout-731/">PUMPKIN SPICE PAYOUT</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/10x-the-win-687/">10X THE WIN</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/all-the-money-705/">ALL THE MONEY</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/big-money-spectacular-682/">BIG MONEY SPECTACULAR</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/electric-8s-708/">ELECTRIC 8's</a> <span class="sub">$2</span></li><li><a href="https://scratchwolf.com/maine-scratch-offs/loteria-735/">LOTERIA</a> <span class="sub">$3</span></li></ul>
 <a class="cta" href="https://scratchwolf.com/app/game/me/742" data-ga-event="app_cta" data-ga-placement="game_bottom" data-ga-state="ME">
   <b>How does HOLIDAY $200s compare with other Maine games?</b>
   <span>See its Buy Score, prize-depletion trend, our forecast of how likely its top prizes

@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which $10 scratch-off in California has the most value left?","acceptedAnswer":{"@type":"Answer","text":"Of the 11 California $10 games with a firm value-left figure, Set For Life has the most value left per $1, at 80¢. Value left is the prize money still unclaimed per $1 of tickets still unsold, from the California Lottery's own published counts; it changes as prizes are claimed and tickets are sold."}},{"@type":"Question","name":"Which $10 scratch-off has the shortest overall odds in California?","acceptedAnswer":{"@type":"Answer","text":"$1,000 Loaded has the shortest overall odds of any $10 California scratch-off on sale, at 1 in 3.31. Overall odds count ANY prize, including one equal to the $10 you paid, so this is the game that wins most often rather than the one worth the most."}},{"@type":"Question","name":"What is the biggest prize on a $10 scratch-off in California?","acceptedAnswer":{"@type":"Answer","text":"$6,000,000 on Set For Life, with 4 still unclaimed. A larger printed top prize does not make a ticket better value on its own — what matters is how many of those prizes are actually left."}},{"@type":"Question","name":"Are $10 scratch-offs better than cheaper tickets?","acceptedAnswer":{"@type":"Answer","text":"Usually the odds are shorter and the payout percentage higher as the price rises, and that is a real effect rather than folklore. It is not the strongest signal though: how much of the prize pool is still unclaimed matters more than the price on the front of the ticket."}},{"@type":"Question","name":"How many $10 scratch-offs are on sale in California?","acceptedAnswer":{"@type":"Answer","text":"12 right now, and 12 of them still have at least one top prize unclaimed. We recount these figures every morning from the California Lottery's own published prize tables."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"California","item":"https://scratchwolf.com/california-scratch-offs/"},{"@type":"ListItem","position":3,"name":"$10 tickets"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which $10 scratch-off in California has the most value left?","acceptedAnswer":{"@type":"Answer","text":"Of the 11 California $10 games with a firm value-left figure, Set For Life has the most value left per $1, at 81¢. Value left is the prize money still unclaimed per $1 of tickets still unsold, from the California Lottery's own published counts; it changes as prizes are claimed and tickets are sold."}},{"@type":"Question","name":"Which $10 scratch-off has the shortest overall odds in California?","acceptedAnswer":{"@type":"Answer","text":"$1,000 Loaded has the shortest overall odds of any $10 California scratch-off listed, at 1 in 3.31. Overall odds count ANY prize, including one equal to the $10 you paid, so this is the game that wins most often rather than the one worth the most."}},{"@type":"Question","name":"What is the biggest prize on a $10 scratch-off in California?","acceptedAnswer":{"@type":"Answer","text":"$6,000,000 on Set For Life, with 4 still unclaimed. A larger printed top prize does not make a ticket better value on its own — what matters is how many of those prizes are actually left."}},{"@type":"Question","name":"Are $10 scratch-offs better than cheaper tickets?","acceptedAnswer":{"@type":"Answer","text":"Usually the odds are shorter and the payout percentage higher as the price rises, and that is a real effect rather than folklore. It is not the strongest signal though: how much of the prize pool is still unclaimed matters more than the price on the front of the ticket."}},{"@type":"Question","name":"How many $10 scratch-offs are listed in California?","acceptedAnswer":{"@type":"Answer","text":"12, as listed by the California Lottery, and 12 of them still have at least one top prize unclaimed. We recount these figures every morning from the California Lottery's own published prize tables."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"California","item":"https://scratchwolf.com/california-scratch-offs/"},{"@type":"ListItem","position":3,"name":"$10 tickets"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,17 +244,29 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="price">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/california-scratch-offs/">California</a> › $10 tickets</p>
 <h1>Best $10 Scratch-Offs in California</h1>
-<p class="sub">All 12 $10 California Lottery scratch-off games, ranked by the overall
-odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> Of the 11 California $10 games with a firm value-left figure, Set For Life has the most value left per $1, at 80¢. 12 $10 California scratch-offs are on sale, and 12 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 3.31, on $1,000 Loaded.</p>
+<section class="best" aria-labelledby="best">
+<h2 id="best">Best $10 tickets in California</h2>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> Of the 11 California $10 games with a firm value-left figure, Set For Life has the most value left per $1, at 81¢.</p>
+<ol class="best-list">
+  <li><a href="https://scratchwolf.com/california-scratch-offs/set-for-life-1748/">Set For Life</a> <span class="gnum">#1748</span>
+  <span class="best-fig"><b>81¢</b> of prizes left per $1 · top prizes left: 4 of 6</span></li>
+  <li><a href="https://scratchwolf.com/california-scratch-offs/mystery-crossword-1743/">Mystery Crossword</a> <span class="gnum">#1743</span>
+  <span class="best-fig"><b>77¢</b> of prizes left per $1 · top prizes left: 34 of 50</span></li>
+  <li><a href="https://scratchwolf.com/california-scratch-offs/neon-jackpot-1734/">Neon Jackpot</a> <span class="gnum">#1734</span>
+  <span class="best-fig"><b>76¢</b> of prizes left per $1 · top prizes left: 4 of 8</span></li>
+</ol>
+<p class="note">Value left is the prize money still unclaimed per $1 of tickets still unsold, from the California Lottery’s own counts. The other 1 has no figure, or one that is modelled or comes late in the game, where it leans high.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 20 California games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="price_top_aiwatch" data-ga-state="CA">Premium shows the top 5 →</a></p>
-  <a href="https://scratchwolf.com/app/?state=CA" data-ga-event="app_cta" data-ga-placement="price_top_aiwatch" data-ga-state="CA">See the AI Watch list →</a>
+  <p>The app gives all 12 a Buy Score, worked out again every morning.</p>
+  <a href="https://scratchwolf.com/app/browse?state=CA&amp;price=10" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="CA">See all 12 $10 California tickets ranked →</a>
 </div>
+</section>
+<p class="lead">12 $10 California scratch-offs are listed by the California Lottery, and 12 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 3.31, on $1,000 Loaded.</p>
+
 <p class="more">Other California ticket prices: <a href="https://scratchwolf.com/california-scratch-offs/1-dollar/">$1</a> · <a href="https://scratchwolf.com/california-scratch-offs/2-dollar/">$2</a> · <a href="https://scratchwolf.com/california-scratch-offs/3-dollar/">$3</a> · <a href="https://scratchwolf.com/california-scratch-offs/5-dollar/">$5</a> · <a href="https://scratchwolf.com/california-scratch-offs/20-dollar/">$20</a> · <a href="https://scratchwolf.com/california-scratch-offs/30-dollar/">$30</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="CA" data-name="California" data-api="/api" data-app="https://scratchwolf.com/app">
@@ -264,6 +287,8 @@ odds printed on the ticket, with how many top prizes are still unclaimed. Recoun
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
 <h2>$10 California scratch-offs, ranked</h2>
+<p class="sub">All 12 $10 California Lottery scratch-off games, ranked by the overall
+odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>#</th><th>Game</th><th>Overall odds</th><th>Top prize</th><th>Top prizes left</th></tr></thead>
@@ -273,7 +298,7 @@ odds printed on the ticket, with how many top prizes are still unclaimed. Recoun
   <td><a href="https://scratchwolf.com/california-scratch-offs/1-000-loaded-1757/">$1,000 Loaded</a> <span class="gnum">#1757</span></td>
   <td>1 in 3.31</td>
   <td>$1,000</td>
-  <td>17537 of 20987</td>
+  <td>17403 of 20987</td>
   </tr>
   <tr>
   <td>2</td>
@@ -301,14 +326,14 @@ odds printed on the ticket, with how many top prizes are still unclaimed. Recoun
   <td><a href="https://scratchwolf.com/california-scratch-offs/neon-jackpot-1734/">Neon Jackpot</a> <span class="gnum">#1734</span></td>
   <td>1 in 3.42</td>
   <td>$1,000,000</td>
-  <td>5 of 8</td>
+  <td>4 of 8</td>
   </tr>
   <tr>
   <td>6</td>
   <td><a href="https://scratchwolf.com/california-scratch-offs/mystery-crossword-1743/">Mystery Crossword</a> <span class="gnum">#1743</span></td>
   <td>1 in 3.47</td>
   <td>$750,000</td>
-  <td>35 of 50</td>
+  <td>34 of 50</td>
   </tr>
   <tr>
   <td>7</td>
@@ -336,7 +361,7 @@ odds printed on the ticket, with how many top prizes are still unclaimed. Recoun
   <td><a href="https://scratchwolf.com/california-scratch-offs/polar-payout-1752/">Polar Payout</a> <span class="gnum">#1752</span></td>
   <td>1 in 3.61</td>
   <td>$1,000,000</td>
-  <td>3 of 4</td>
+  <td>2 of 4</td>
   </tr>
   <tr>
   <td>11</td>
@@ -350,7 +375,7 @@ odds printed on the ticket, with how many top prizes are still unclaimed. Recoun
   <td><a href="https://scratchwolf.com/california-scratch-offs/50-or-100-1738/">$50 or $100</a> <span class="gnum">#1738</span></td>
   <td>1 in 8.13</td>
   <td>$100</td>
-  <td>67906 of 276255</td>
+  <td>67161 of 276255</td>
   </tr>
   </tbody>
 </table>
@@ -366,15 +391,15 @@ pool is still there, which changes every day while the printed odds never do.
 
 <h2>$10 California scratch-off questions</h2>
 <h3>Which $10 scratch-off in California has the most value left?</h3>
-<p>Of the 11 California $10 games with a firm value-left figure, Set For Life has the most value left per $1, at 80¢. Value left is the prize money still unclaimed per $1 of tickets still unsold, from the California Lottery's own published counts; it changes as prizes are claimed and tickets are sold.</p>
+<p>Of the 11 California $10 games with a firm value-left figure, Set For Life has the most value left per $1, at 81¢. Value left is the prize money still unclaimed per $1 of tickets still unsold, from the California Lottery's own published counts; it changes as prizes are claimed and tickets are sold.</p>
 <h3>Which $10 scratch-off has the shortest overall odds in California?</h3>
-<p>$1,000 Loaded has the shortest overall odds of any $10 California scratch-off on sale, at 1 in 3.31. Overall odds count ANY prize, including one equal to the $10 you paid, so this is the game that wins most often rather than the one worth the most.</p>
+<p>$1,000 Loaded has the shortest overall odds of any $10 California scratch-off listed, at 1 in 3.31. Overall odds count ANY prize, including one equal to the $10 you paid, so this is the game that wins most often rather than the one worth the most.</p>
 <h3>What is the biggest prize on a $10 scratch-off in California?</h3>
 <p>$6,000,000 on Set For Life, with 4 still unclaimed. A larger printed top prize does not make a ticket better value on its own — what matters is how many of those prizes are actually left.</p>
 <h3>Are $10 scratch-offs better than cheaper tickets?</h3>
 <p>Usually the odds are shorter and the payout percentage higher as the price rises, and that is a real effect rather than folklore. It is not the strongest signal though: how much of the prize pool is still unclaimed matters more than the price on the front of the ticket.</p>
-<h3>How many $10 scratch-offs are on sale in California?</h3>
-<p>12 right now, and 12 of them still have at least one top prize unclaimed. We recount these figures every morning from the California Lottery's own published prize tables.</p>
+<h3>How many $10 scratch-offs are listed in California?</h3>
+<p>12, as listed by the California Lottery, and 12 of them still have at least one top prize unclaimed. We recount these figures every morning from the California Lottery's own published prize tables.</p>
 
 <p><a href="https://scratchwolf.com/california-scratch-offs/prizes-remaining/">Which California games still have their top prizes &rarr;</a><br>
 <a href="https://scratchwolf.com/california-scratch-offs/">&larr; All California scratch-offs</a></p></main>

@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"/>
 <title>About ScratchWolf — where the data comes from and how it is worked out</title>
-<meta name="description" content="How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,855 scratch-offs in 43 states and D.C."/>
+<meta name="description" content="How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,826 scratch-offs in 43 states and D.C."/>
 <link rel="canonical" href="https://scratchwolf.com/about/"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
 <meta property="og:type" content="article"/>
 <meta property="og:title" content="About ScratchWolf — where the data comes from and how it is worked out"/>
-<meta property="og:description" content="How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,855 scratch-offs in 43 states and D.C."/>
+<meta property="og:description" content="How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,826 scratch-offs in 43 states and D.C."/>
 <meta property="og:url" content="https://scratchwolf.com/about/"/>
 <meta property="og:site_name" content="ScratchWolf"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About ScratchWolf — where the data comes from and how it is worked out","description":"How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,855 scratch-offs in 43 states and D.C.","url":"https://scratchwolf.com/about/","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/","logo":"https://scratchwolf.com/favicon-192.png","parentOrganization":{"@type":"Organization","name":"Wolf Digitable","url":"https://wolfdigitable.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About ScratchWolf — where the data comes from and how it is worked out","description":"How ScratchWolf works: who runs it, each state's official source, when prize counts update, and how a ticket's value is worked out, for 2,826 scratch-offs in 43 states and D.C.","url":"https://scratchwolf.com/about/","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/","logo":"https://scratchwolf.com/favicon-192.png","parentOrganization":{"@type":"Organization","name":"Wolf Digitable","url":"https://wolfdigitable.com/"}}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -256,7 +267,7 @@ which is what is named here. Most game pages also link to the exact source their
 <thead><tr><th>State</th><th>Read from</th><th>Games</th><th>Top-prize counts published</th></tr></thead>
 <tbody>
 <tr><td><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></td><td>arizonalottery.com</td><td>62</td><td>100%</td></tr>
-<tr><td><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></td><td>myarkansaslottery.com</td><td>65</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></td><td>myarkansaslottery.com</td><td>57</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/california-scratch-offs/">California</a></td><td>calottery.com</td><td>64</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/colorado-scratch-offs/">Colorado</a></td><td>coloradolottery.com</td><td>86</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></td><td>ctlottery.com</td><td>58</td><td>100%</td></tr>
@@ -266,11 +277,11 @@ which is what is named here. Most game pages also link to the exact source their
 <tr><td><a href="https://scratchwolf.com/idaho-scratch-offs/">Idaho</a></td><td>idaholottery.com</td><td>38</td><td>76% The state’s figures have stopped updating; its pages say so.</td></tr>
 <tr><td><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></td><td>illinoislottery.com</td><td>56</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></td><td>hoosierlottery.com</td><td>65</td><td>100%</td></tr>
-<tr><td><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></td><td>ialottery.com</td><td>53</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></td><td>ialottery.com</td><td>53</td><td>100% The state’s figures have stopped updating; its pages say so.</td></tr>
 <tr><td><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></td><td>playonkansas.com</td><td>46</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/kentucky-scratch-offs/">Kentucky</a></td><td>kylottery.com</td><td>88</td><td>99%</td></tr>
-<tr><td><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></td><td>louisianalottery.com</td><td>31</td><td>100%</td></tr>
-<tr><td><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></td><td>maine.gov</td><td>33</td><td>88%</td></tr>
+<tr><td><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></td><td>louisianalottery.com</td><td>30</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></td><td>maine.gov</td><td>32</td><td>88%</td></tr>
 <tr><td><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></td><td>mdlottery.com</td><td>93</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></td><td>masslottery.com</td><td>128</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/michigan-scratch-offs/">Michigan</a></td><td>michiganlottery.com</td><td>108</td><td>97%</td></tr>
@@ -283,7 +294,7 @@ which is what is named here. Most game pages also link to the exact source their
 <tr><td><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></td><td>njlottery.com</td><td>72</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></td><td>nmlottery.com</td><td>48</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></td><td>nylottery.ny.gov</td><td>68</td><td>100%</td></tr>
-<tr><td><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></td><td>nclottery.com</td><td>71</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></td><td>nclottery.com</td><td>60</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></td><td>ohiolottery.com</td><td>86</td><td>99%</td></tr>
 <tr><td><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></td><td>oklottery.com</td><td>62</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></td><td>api2.oregonlottery.org</td><td>90</td><td>100%</td></tr>
@@ -292,9 +303,9 @@ which is what is named here. Most game pages also link to the exact source their
 <tr><td><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></td><td>sceducationlottery.com</td><td>37</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></td><td>lottery-admin.sd.gov</td><td>30</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></td><td>tnlottery.com</td><td>108</td><td>100%</td></tr>
-<tr><td><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></td><td>texaslottery.com</td><td>78</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></td><td>texaslottery.com</td><td>74</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></td><td>vtlottery.com</td><td>91</td><td>57%</td></tr>
-<tr><td><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></td><td>valottery.com</td><td>69</td><td>100%</td></tr>
+<tr><td><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></td><td>valottery.com</td><td>65</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></td><td>walottery.com</td><td>64</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></td><td>dclottery.com</td><td>20</td><td>100%</td></tr>
 <tr><td><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></td><td>wvlottery.com</td><td>37</td><td>100%</td></tr>
@@ -336,7 +347,7 @@ which can appear near the end of a game, is not shown because it rests on too fe
 
 <h2>The pages built from it</h2>
 <p>Every scratch-off page on this site is generated from the same morning's count, none edited by hand:
-2,855 game pages, 44 state pages each with a prizes-remaining
+2,826 game pages, 44 state pages each with a prizes-remaining
 page, 291 price pages, and 5 “this
 week” pages. A game page shows the state's published figures — price, top prize, top prizes
 left and the prize table — and the overall odds of winning any prize, worked from the state's own
@@ -377,7 +388,7 @@ Ordering games by this score was tested against three separate measures of wheth
 better picks and never beat plain value ranking; on one it was worse. The model is good at spotting
 which games are about to lose a jackpot and poor at deciding what to buy, so that is exactly what we
 use it for.</p>
-<p><b>How it has done, measured live.</b> Of the games AI Watch flagged between September 24 and December 9, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. These are the predictions as they were published each morning, scored only after the outcome was known. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time. <a href="https://scratchwolf.com/ai-watch/">See the full AI Watch scorecard →</a></p>
+<p><b>How it has done, measured live.</b> Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. These are the predictions as they were published each morning, scored only after the outcome was known. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time. <a href="https://scratchwolf.com/ai-watch/">See the full AI Watch scorecard →</a></p>
 <p>We also retired a second model rather than keep it running. It ranked games by value minus the
 risk that value collapsed, and it worked when it was built — until the thing it predicted became
 rare enough that the adjustment stopped helping, and on its last run it was making the pick slightly
@@ -403,6 +414,18 @@ worse. Keeping it would have been easy and dishonest.</p>
 <h2 id="changelog">Changelog</h2>
 <p>What changed in what you see on ScratchWolf, newest first.</p>
 <ul class="changelog">
+  <li><time datetime="2026-12-24">December 24, 2026</time> Each “Best $5 scratch-offs” page, at every price, now opens with its best tickets: up to three games with the most value left per $1, from the state’s own counts. Where too few games have a firm figure, the page says so and why instead of naming one. Its button opens that state’s games at that price in the app.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> Easier to read: two links on the home page and several labels had too little contrast.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> The terms and the Premium page now say how refunds work.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> You can now delete your account in the app, under Settings. The privacy policy says what is deleted and what is kept, and database backups that may hold a copy are now kept for up to 12 months.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> <b>Correction.</b> The app described each state’s second-chance program from typed-in details, prize amounts included, that nothing kept up to date. They are removed; the app now says to check the state lottery’s own site.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> The tickets-left gauge on each game in the app is now free.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> <b>Correction.</b> Opening a game from another state in the app changed your home state to that one, and with an account, the state your daily email covers. Once your state is set, looking at a game no longer changes it. If your picks or email switched states, set yours again in Settings.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> <b>Correction.</b> The app said new games give “the best statistical odds” and that top prizes get harder to find as tickets sell. Neither is true of a game in general, and both are gone. Its Academy also gave the odds of winning more than the ticket price as 1 in 8 to 1 in 15; for most games they are between about 1 in 5 and 1 in 10.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> <b>Correction.</b> The app’s Ending Soon list and game pages could show a state’s deadline to claim a prize as the day sales end. They now use only dates a state gives as its last day of sale. The list for all states also looked at just the first 100 games; it now looks at every game.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> Published a list of every scratch-off still listed by its state lottery after the last top prize was claimed, state by state, with how we count and a line to cite it by.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> <b>Correction.</b> Game links shared from the app led to a page that did not exist. New links work, and the old ones now lead to the right game.</li>
+  <li><time datetime="2026-12-23">December 23, 2026</time> <b>Correction.</b> The app’s game list stopped at 100 games, so some Georgia and Michigan games could not be found there. It now shows every game in a state.</li>
   <li><time datetime="2026-12-22">December 22, 2026</time> This page now gives the full name of the person who runs ScratchWolf.</li>
   <li><time datetime="2026-12-18">December 18, 2026</time> The app’s game list can now be sorted the way each tested strategy picks, with the strategy’s test result beside it, and each strategy on the strategies page links to that list. Four new strategy sorts are part of Premium; every sort that was free stays free.</li>
   <li><time datetime="2026-12-18">December 18, 2026</time> <b>Correction.</b> The app’s “Newest” sort ordered games by when their figures last changed, so any game whose prize counts moved that day came first. It now orders them by when they went on sale: the state’s own launch date where it publishes one, otherwise the day the game first appeared on the state’s list.</li>
@@ -455,7 +478,7 @@ side by side so the comparison takes seconds instead of an afternoon.</p>
 
 <a class="cta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="about_bottom">
   <b>See your state’s scratch-offs</b>
-  <span>2,855 active games across 43 states and D.C., recounted this morning.</span>
+  <span>2,826 active games across 43 states and D.C., recounted this morning.</span>
 </a></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>

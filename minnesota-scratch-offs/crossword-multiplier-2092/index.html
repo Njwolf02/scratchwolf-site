@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Crossword Multiplier — Minnesota scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Crossword Multiplier, a $3 Minnesota Lottery scratch-off (game #2092).","url":"https://scratchwolf.com/minnesota-scratch-offs/crossword-multiplier-2092/","identifier":"2092","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-23","dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"4 of the 8 top prizes are still unclaimed, according to the Minnesota Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Crossword Multiplier are 1 in 3.58. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Crossword Multiplier cost?","acceptedAnswer":{"@type":"Answer","text":"A Crossword Multiplier ticket costs $3 at Minnesota Lottery retailers."}},{"@type":"Question","name":"How much value is left on Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"64¢ per $1: that is the prize money still unclaimed for each $1 of tickets still unsold, from the Minnesota Lottery's latest published counts."}},{"@type":"Question","name":"What is the payout of Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"As printed, Crossword Multiplier pays 66¢ per $1 in prizes across its whole print run, from the Minnesota Lottery's own prize table. That is the game as it started; what is left to win changes every day as prizes are claimed and tickets are sold."}},{"@type":"Question","name":"What is the biggest prize still available on Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"$21,000 — the Minnesota Lottery still shows 4 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Minnesota","item":"https://scratchwolf.com/minnesota-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Crossword Multiplier"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Crossword Multiplier — Minnesota scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Crossword Multiplier, a $3 Minnesota Lottery scratch-off (game #2092).","url":"https://scratchwolf.com/minnesota-scratch-offs/crossword-multiplier-2092/","identifier":"2092","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-24","dateModified":"2026-12-24"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"4 of the 8 top prizes are still unclaimed, according to the Minnesota Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Crossword Multiplier are 1 in 3.58. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Crossword Multiplier cost?","acceptedAnswer":{"@type":"Answer","text":"A Crossword Multiplier ticket costs $3 at Minnesota Lottery retailers."}},{"@type":"Question","name":"How much value is left on Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"64¢ per $1: that is the prize money still unclaimed for each $1 of tickets still unsold, from the Minnesota Lottery's latest published counts."}},{"@type":"Question","name":"What is the payout of Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"As printed, Crossword Multiplier pays 66¢ per $1 in prizes across its whole print run, from the Minnesota Lottery's own prize table. That is the game as it started; what is left to win changes every day as prizes are claimed and tickets are sold."}},{"@type":"Question","name":"What is the biggest prize still available on Crossword Multiplier?","acceptedAnswer":{"@type":"Answer","text":"$21,000 — the Minnesota Lottery still shows 4 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Minnesota","item":"https://scratchwolf.com/minnesota-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Crossword Multiplier"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,12 +244,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="game">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a> › Crossword Multiplier</p>
 <h1>Crossword Multiplier</h1>
 <p class="sub">Minnesota Lottery scratch-off · Game #2092</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> 4 of Crossword Multiplier's 8 top prizes are still unclaimed, by the Minnesota Lottery's latest published count. Crossword Multiplier is a $3 instant game from the Minnesota Lottery, listed as game #2092. Its overall odds of winning any prize are 1 in 3.58.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> 4 of Crossword Multiplier's 8 top prizes are still unclaimed, by the Minnesota Lottery's latest published count. Crossword Multiplier is a $3 instant game from the Minnesota Lottery, listed as game #2092. Its overall odds of winning any prize are 1 in 3.58.</p>
 <dl class="facts">
   <div><dt>Ticket price</dt><dd>$3</dd></div>
   <div><dt>Top prize</dt><dd>$21,000</dd></div>
@@ -248,6 +259,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div><dt>Odds to beat the ticket price</dt><dd>1 in 7.2</dd></div>
   <div><dt>Tickets left (estimate)</dt><dd>about 46%</dd></div>
   <div><dt>Payout at launch</dt><dd>66¢ per $1</dd></div>
+  <div><dt>On sale since</dt><dd>May 5, 2026</dd></div>
 </dl>
 <p class="note">Value left is the prize money still unclaimed per $1 of tickets still unsold, from the Minnesota Lottery’s latest counts. Odds to beat the ticket price come from the printed odds of each prize above the ticket price. Tickets left is estimated from the share of prizes still unclaimed, or from the state’s own sales figure where it publishes one. Payout at launch is the prize money the whole print run pays per $1 of tickets, from the Minnesota Lottery’s printed prize table. It describes the game as printed, not what is left today.</p>
 
@@ -273,7 +285,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 <p class="note"><a href="https://scratchwolf.com/methodology/">How the Buy Score is worked out</a>: what goes into it, how much each part counts, and a worked example.</p>
 <h2>Prizes remaining by tier</h2>
-<div class="table-wrap"><table><thead><tr><th>Prize</th><th class="num">Remaining</th><th class="num">Originally printed</th></tr></thead>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Prizes by tier"><table><thead><tr><th>Prize</th><th class="num">Remaining</th><th class="num">Originally printed</th></tr></thead>
 <tbody><tr>
   <td>$21,000</td>
   <td class="num">4</td>
@@ -326,7 +338,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tr>
 <tr>
   <td>$100</td>
-  <td class="num">989</td>
+  <td class="num">987</td>
   <td class="num">2,312</td>
 </tr>
 <tr>
@@ -341,52 +353,52 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tr>
 <tr>
   <td>$45</td>
-  <td class="num">1,242</td>
+  <td class="num">1,241</td>
   <td class="num">2,818</td>
 </tr>
 <tr>
   <td>$30</td>
-  <td class="num">3,968</td>
+  <td class="num">3,966</td>
   <td class="num">8,930</td>
 </tr>
 <tr>
   <td>$25</td>
-  <td class="num">12,377</td>
+  <td class="num">12,376</td>
   <td class="num">28,471</td>
 </tr>
 <tr>
   <td>$20</td>
-  <td class="num">6,697</td>
+  <td class="num">6,694</td>
   <td class="num">15,276</td>
 </tr>
 <tr>
   <td>$15</td>
-  <td class="num">13,445</td>
+  <td class="num">13,437</td>
   <td class="num">30,541</td>
 </tr>
 <tr>
   <td>$10</td>
-  <td class="num">6,792</td>
+  <td class="num">6,788</td>
   <td class="num">15,280</td>
 </tr>
 <tr>
   <td>$9</td>
-  <td class="num">7,140</td>
+  <td class="num">7,137</td>
   <td class="num">15,306</td>
 </tr>
 <tr>
   <td>$6</td>
-  <td class="num">28,494</td>
+  <td class="num">28,478</td>
   <td class="num">61,037</td>
 </tr>
 <tr>
   <td>$5</td>
-  <td class="num">106,591</td>
+  <td class="num">106,530</td>
   <td class="num">236,681</td>
 </tr>
 <tr>
   <td>$3</td>
-  <td class="num">203,456</td>
+  <td class="num">203,336</td>
   <td class="num">427,499</td>
 </tr></tbody></table></div>
 <h2>Crossword Multiplier — common questions</h2>

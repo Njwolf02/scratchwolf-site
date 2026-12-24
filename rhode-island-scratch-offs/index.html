@@ -159,7 +159,7 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
 .signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
@@ -188,6 +188,17 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
   color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
 .appbar a:hover{background:var(--brand-hover)}
+/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
+   because it is what the title promises. One button into the app, 44px tall. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.best h2{margin:0 0 8px;font-size:20px}
+.best .lead{margin:0 0 8px}
+.best-list{margin:8px 0;padding-left:22px}
+.best-list li{margin:6px 0;line-height:1.45}
+.best-list a{font-weight:700}
+.best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.best .note{margin:8px 0 0}
+.best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
 .grid a:hover{border-color:var(--navy)}
@@ -218,7 +229,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Rhode Island scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 46 active Rhode Island Lottery scratch-off games.","url":"https://scratchwolf.com/rhode-island-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-23","dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Rhode Island scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"46 Rhode Island Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Rhode Island Lottery's own published data."}},{"@type":"Question","name":"Which Rhode Island scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"LOTERIA GRANDE has the shortest published overall odds in Rhode Island, at 1 in 3.29. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Rhode Island scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"1 Rhode Island game is still on sale with every advertised top prize already claimed: BOSTON CELTICS. They are listed in full above."}},{"@type":"Question","name":"How often are these Rhode Island prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Rhode Island Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Rhode Island"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Rhode Island scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 46 active Rhode Island Lottery scratch-off games.","url":"https://scratchwolf.com/rhode-island-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-24","dateModified":"2026-12-24"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Rhode Island scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"46 Rhode Island Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Rhode Island Lottery's own published data."}},{"@type":"Question","name":"Which Rhode Island scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"LOTERIA GRANDE has the shortest published overall odds in Rhode Island, at 1 in 3.29. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Rhode Island scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"1 Rhode Island game is still on sale with every advertised top prize already claimed: BOSTON CELTICS. They are listed in full above."}},{"@type":"Question","name":"How often are these Rhode Island prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Rhode Island Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Rhode Island"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -233,18 +244,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body data-page-type="state">
 <header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-23">December 23, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-24">December 24, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Rhode Island</p>
 <h1>Rhode Island Scratch-Off Odds &amp; Prizes Remaining</h1>
 <p class="sub">All 46 active Rhode Island Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-23">December 23, 2026</time>:</b> Of the 42 Rhode Island games with a firm value-left figure, 2 MILLION ROYALE ($50) has the most value left per $1, at 81¢. 46 Rhode Island Lottery scratch-offs are on sale, from $1 to $50. The Rhode Island Lottery publishes how many top prizes are left for every one of them, and 1 is still sold with every top prize gone. The biggest top prize still unclaimed is $1,400,000, on 2 MILLION ROYALE.</p>
+<p class="lead"><b>As of <time datetime="2026-12-24">December 24, 2026</time>:</b> Of the 42 Rhode Island games with a firm value-left figure, 2 MILLION ROYALE ($50) has the most value left per $1, at 81¢. 46 Rhode Island Lottery scratch-offs are on sale, from $1 to $50. The Rhode Island Lottery publishes how many top prizes are left for every one of them, and 1 is still sold with every top prize gone. The biggest top prize still unclaimed is $1,400,000, on 2 MILLION ROYALE.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 5 Rhode Island games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="RI">Premium shows all 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 4 Rhode Island games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="RI">Premium shows all 4 →</a></p>
   <a href="https://scratchwolf.com/app/?state=RI" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="RI">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 16, AI Watch flagged 7 Rhode Island games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 24 and December 9, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 17, AI Watch flagged 6 Rhode Island games; 3 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="RI" data-name="Rhode Island" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>1 Rhode Island scratch-off is still on sale with every top prize gone. Know which before you buy.</b>
@@ -517,20 +528,20 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.679629">68¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/rhode-island-scratch-offs/ghostbusters-jumanji-1501/">GHOSTBUSTERS JUMANJI</a></td>
-  <td class="num" data-v="5">$5</td>
-  <td class="num" data-v="25000">$25,000</td>
-  <td class="num" data-v="3.84">1 in 3.84</td>
-  <td class="num" data-v="3">3 of 4</td>
-  <td class="num" data-v="0.699572">70¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/rhode-island-scratch-offs/classic-bingo-1439/">CLASSIC BINGO</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="3.92">1 in 3.92</td>
   <td class="num" data-v="1">1 of 2</td>
   <td class="num" data-v="0.670419">67¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/rhode-island-scratch-offs/ghostbusters-jumanji-1501/">GHOSTBUSTERS JUMANJI</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="25000">$25,000</td>
+  <td class="num" data-v="3.84">1 in 3.84</td>
+  <td class="num" data-v="2">2 of 4</td>
+  <td class="num" data-v="0.699572">70¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/rhode-island-scratch-offs/rhode-island-loteria-1484/">RHODE ISLAND LOTERIA</a></td>
@@ -585,7 +596,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="3.48">1 in 3.48</td>
-  <td class="num" data-v="48">48 of 64</td>
+  <td class="num" data-v="47">47 of 64</td>
   <td class="num" data-v="0.701025">70¢</td>
 </tr>
 <tr>
@@ -617,7 +628,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="400">$400</td>
   <td class="num" data-v="9.65">1 in 9.65</td>
-  <td class="num" data-v="997">997 of 1020</td>
+  <td class="num" data-v="994">994 of 1020</td>
   <td class="num" data-v="0.730683">73¢</td>
 </tr>
 <tr>
@@ -633,7 +644,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="40">$40</td>
   <td class="num" data-v="3.98">1 in 3.98</td>
-  <td class="num" data-v="913">913 of 2066</td>
+  <td class="num" data-v="903">903 of 2066</td>
   <td class="num" data-v="0.68122">68¢</td>
 </tr>
 </tbody>
@@ -666,14 +677,14 @@ Rhode Island Lottery's own prize counts — worth checking before you hand over 
 </div>
 
 <h2>What changed in Rhode Island this week</h2>
-<p>In the last seven days, 7 Rhode Island scratch-offs lost at least one top prize, and 1 lost its last one but is still on sale.</p>
+<p>In the last seven days, 8 Rhode Island scratch-offs lost at least one top prize, and 1 lost its last one but is still on sale.</p>
 <ul>
   <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/boston-celtics-1500/">BOSTON CELTICS</a> <span class="gnum">#1500</span>: 1 top prize claimed, 0 of 2 left</li>
-  <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/holiday-gold-1509/">HOLIDAY GOLD</a> <span class="gnum">#1509</span>: 2 top prizes claimed, 48 of 64 left</li>
+  <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/ghostbusters-jumanji-1501/">GHOSTBUSTERS JUMANJI</a> <span class="gnum">#1501</span>: 1 top prize claimed, 2 of 4 left</li>
+  <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/holiday-gold-1509/">HOLIDAY GOLD</a> <span class="gnum">#1509</span>: 3 top prizes claimed, 47 of 64 left</li>
   <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/holiday-wishes-1508/">HOLIDAY WISHES</a> <span class="gnum">#1508</span>: 2 top prizes claimed, 5 of 9 left</li>
   <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/holiday-bucks-1507/">HOLIDAY BUCKS</a> <span class="gnum">#1507</span>: 3 top prizes claimed, 20 of 36 left</li>
-  <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/100-200-or-400-1510/">$100, $200 or $400!</a> <span class="gnum">#1510</span>: 12 top prizes claimed, 997 of 1,020 left</li>
-</ul><p class="note">The 5 biggest top prizes of 7 Rhode Island games that lost one.</p>
+</ul><p class="note">The 5 biggest top prizes of 8 Rhode Island games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=RI" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="RI">
   <b>See which of these are actually worth buying</b>
@@ -695,7 +706,7 @@ Rhode Island Lottery's own prize counts — worth checking before you hand over 
 effect, though not the strongest signal. Pick a tier to see every Rhode Island game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/rhode-island-scratch-offs/2-dollar/">$2 <span>(7)</span></a><a href="https://scratchwolf.com/rhode-island-scratch-offs/5-dollar/">$5 <span>(15)</span></a><a href="https://scratchwolf.com/rhode-island-scratch-offs/10-dollar/">$10 <span>(11)</span></a><a href="https://scratchwolf.com/rhode-island-scratch-offs/20-dollar/">$20 <span>(6)</span></a><a href="https://scratchwolf.com/rhode-island-scratch-offs/30-dollar/">$30 <span>(3)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Rhode Island scratch-offs: top prizes remaining and odds. Data as of December 23, 2026. https://scratchwolf.com/rhode-island-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Rhode Island scratch-offs: top prizes remaining and odds. Data as of December 24, 2026. https://scratchwolf.com/rhode-island-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Frhode-island-scratch-offs%2F">Tell us →</a></p>
 
