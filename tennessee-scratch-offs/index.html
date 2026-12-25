@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"/>
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"/>
+<meta name="theme-color" content="#0F172A"/>
 <title>Tennessee Scratch-Offs: Top Prizes Remaining Today | ScratchWolf</title>
 <meta name="description" content="Top prizes remaining, overall odds and ticket price for every Tennessee scratch-off on sale, recounted every morning from official Tennessee Lottery data."/>
 <link rel="canonical" href="https://scratchwolf.com/tennessee-scratch-offs/"/>
@@ -24,89 +23,62 @@
 <link rel="icon" href="https://scratchwolf.com/favicon.ico" sizes="32x32"/>
 <link rel="icon" href="https://scratchwolf.com/favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="https://scratchwolf.com/apple-touch-icon.png"/>
-<link rel="preload" href="https://scratchwolf.com/assets/fonts/Fraunces-latin.460720442a.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2" as="font" type="font/woff2" crossorigin/>
-<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 800;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/Fraunces-latin.460720442a.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 800;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/Fraunces-latin-ext.bf67426d58.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin-ext.3a00a32f02.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}</style>
+<style>@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin-ext.3a00a32f02.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}</style>
 <style>
-/* Light is the base and its values are UNCHANGED — the dark block below only redefines tokens, so
-   the light rendering of all 3,400+ pages is byte-identical to before this was added.
-
-   🚨 --navy AND --brand ARE THE SAME COLOUR IN LIGHT AND MUST NOT BE MERGED. --navy is a TEXT role
-   (headings, links, table links) and INVERTS in dark; --brand is a FILL role (CTA, nav button,
-   appbar button) and stays dark so white text keeps working on it. Collapsing them gives either
-   navy-on-navy fills or invisible headings — exactly the fill-vs-text trap the app hit in four
-   separate places, where primary (text) and brand (background) had to be split for this reason. */
 :root{
   color-scheme:light;
-  --navy:#0F172A;        /* TEXT: headings, links */
-  --brand:#0F172A;       /* FILL: buttons, CTA panel */
-  --brand-hover:#1e293b;
-  --on-brand:#fff;       /* text ON --brand — never a page-background colour */
-  --on-brand-dim:#cbd5e1;
-  --green:#0e9f6e;
-  --paper:#faf9f6;       /* page background */
-  --surface:#fff;        /* cards, table cells, grid tiles */
-  --surface-2:#f1f5f9;   /* the appbar */
-  --ink:#1c2434;
-  --muted:#5b6472;
-  --appbar-fg:#334155;
-  --rule:#e4e1d8;
-  --bar:#0F172A;         /* the appbar's left accent rule */
-  --fresh-fg:#0b7a54;
-  --fresh-bg:#e7f5ef;
+  --navy:#0F172A;--panel:#0F172A;--on-panel:#fff;--on-panel-dim:#cbd5e1;
+  --brand:#10B981;--brand-hover:#34D399;--on-brand:#0F172A;
+  --green:#047857;--bar:#10B981;
+  --paper:#F8FAFC;--surface:#fff;--surface-2:#F1F5F9;
+  --ink:#1c2434;--muted:#475569;--appbar-fg:#334155;--rule:#E2E8F0;
+  --fresh-fg:#047857;--fresh-bg:#e7f5ef;
+  --radius:10px;--tabbar:0px;
 }
-/* The site had NO dark support at all — no prefers-color-scheme, no color-scheme, no theme-color —
-   while the app ships three theme modes. A visitor whose OS is dark got a full-white page from the
-   marketing site and a dark one from the product. Contrast ratios for every pair below were computed,
-   not eyeballed; all clear AA for text and 3:1 for the graphical marks. */
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme:dark;
-    --navy:#eef1f6;      /* the text role inverts */
-    --brand:#1b2740;     /* the fill role stays dark, lifted so it reads against --paper */
-    --brand-hover:#243252;
-    --on-brand:#fff;
-    --on-brand-dim:#c3cad6;
-    --green:#34d399;
-    --paper:#0f1115;
-    --surface:#171a20;
-    --surface-2:#181d26;
-    --ink:#e6e8ec;
-    --muted:#a0a8b4;
-    --appbar-fg:#c3cad6;
-    --rule:#2a2f3a;
-    --bar:#34d399;       /* a dark navy rule on a dark ground is invisible; the accent carries it */
-    --fresh-fg:#34d399;
-    --fresh-bg:#0f2a22;
-  }
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --navy:#F8FAFC;--panel:#334155;--on-panel-dim:#E2E8F0;
+  --green:#34d399;
+  --paper:#0F172A;--surface:#243044;--surface-2:#1E293B;
+  --ink:#E2E8F0;--muted:#CBD5E1;--appbar-fg:#E2E8F0;--rule:#334155;
+  --fresh-fg:#34d399;--fresh-bg:#0f2a22;
+}}
+.site-head{background:#0F172A;color:#fff;padding:6px 0;border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;flex-wrap:wrap;column-gap:18px}
+.site-head a{display:inline-flex;align-items:center;min-height:44px;color:#cbd5e1;font-size:14px;font-weight:600;text-decoration:none}
+.site-head a:hover{color:#fff}
+.site-head .logo{gap:9px;color:#fff;font-size:19px;font-weight:700}
+.site-head .logo svg{width:26px;height:26px}
+.site-head nav{display:flex;gap:0 18px;margin-left:auto}
+.site-head .open{padding:0 16px;color:#0F172A;background:#10B981;border-radius:99px;font-weight:700}
+.site-head .open:hover{color:#0F172A;background:#34D399}
+.tabbar{display:none}
+/* The app shows its own bottom menu under 900px and links across the top above that. On a phone the page links take one row
+   under the logo and the button. */
+@media (max-width:899px){
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:21;padding-bottom:env(safe-area-inset-bottom);
+    background:var(--surface);border-top:1px solid var(--rule)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;
+    color:var(--muted);font-size:12px;font-weight:600;text-decoration:none}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  body:has(.tabbar){--tabbar:calc(57px + env(safe-area-inset-bottom));padding-bottom:var(--tabbar)}
+}
+@media (max-width:640px){
+  .site-head .open{margin-left:auto}
+  .site-head nav{order:1;width:100%;margin:0;justify-content:space-between}
 }
 *{box-sizing:border-box}body{margin:0;font-family:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
 color:var(--ink);background:var(--paper);line-height:1.65}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.15}
+h1,h2,h3{color:var(--navy);line-height:1.15}
+a{color:var(--green)}
 .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--rule);padding:8px 0}
-header a{text-decoration:none;color:var(--navy);font-family:Fraunces,serif;font-weight:800;font-size:19px;
-  display:inline-flex;align-items:center;gap:9px;min-height:44px}
-header a svg{width:26px;height:26px;flex:0 0 26px}
-/* Site-wide nav. The category leaders all carry one and we had only a logo: a persistent bar puts
-   the hub links on all 3,465 pages instead of the homepage alone, which is the cheapest way to get
-   authority into pages that are otherwise reachable only from the sitemap. */
-header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header nav{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header nav a{font-family:'Public Sans',system-ui,sans-serif;font-size:14px;font-weight:600;
-  color:var(--muted);letter-spacing:.01em;min-height:44px}
-/* 44px targets everywhere (AGENTS.md); on a phone the nav is ONE row under the logo instead of
-   wrapping to two, which pushed every page's h1 ~290px down. */
-@media (max-width:640px){header nav{margin-left:0;width:100%;gap:0 14px;justify-content:space-between}}
-header nav a:hover{color:var(--navy)}
-header nav a.navcta{color:var(--on-brand);background:var(--brand);padding:7px 14px;border-radius:3px}
-header nav a.navcta:hover{color:var(--on-brand)}
 /* Freshness, above the fold. It already existed in the FOOTER, which is below everything on a
    3,400-row table — the one claim a visitor most wants before trusting a prize count was the last
    thing they could see. datetime= carries the machine-readable form. */
 .pricetiers{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
 .pricetiers a{display:inline-flex;align-items:baseline;gap:6px;padding:9px 15px;border:1px solid var(--rule);
-  border-radius:3px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:var(--surface)}
+  border-radius:var(--radius);text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:var(--surface)}
 .pricetiers a:hover{border-color:var(--navy)}
 .pricetiers a span{font-weight:400;font-size:13px;color:var(--muted)}
 .fresh{display:inline-block;margin:14px 0 4px;font-family:'Public Sans',system-ui,sans-serif;
@@ -122,8 +94,9 @@ header nav a.navcta:hover{color:var(--on-brand)}
 .gnum{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 footer .fmark{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 footer .fmark svg{width:20px;height:20px}
-footer .fmark b{font-family:Fraunces,serif;font-size:15px;color:var(--navy)}
+footer .fmark b{font-size:15px;color:var(--navy)}
 h1{font-size:38px;margin:32px 0 8px;letter-spacing:-.4px}
+@media (max-width:640px){h1{font-size:32px;margin-top:12px}}
 .sub{color:var(--muted);margin:0 0 28px;font-size:17px}
 .lead{font-size:18px;line-height:1.6;margin:0 0 20px}
 .related{list-style:none;padding:0;margin:16px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
@@ -153,16 +126,16 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
   border:1px solid var(--rule);color:var(--muted)}
 .verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
-.cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
-.cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
-.cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
+.cta{display:block;margin:34px 0;padding:22px 24px;background:var(--panel);color:var(--on-panel);text-decoration:none;border-radius:var(--radius)}
+.cta b{font-size:19px;display:block;margin-bottom:4px}
+.cta span{color:var(--on-panel-dim);font-size:15px}
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius)}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
-.signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:var(--radius);cursor:pointer}
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
@@ -170,27 +143,43 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
 @media (max-width:640px){
-  .track-dock:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;
-    padding:8px 8px calc(8px + env(safe-area-inset-bottom)) 16px;background:var(--surface);border-top:1px solid var(--rule);
+  .track-dock:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:var(--tabbar);z-index:20;
+    padding:8px 8px 8px 16px;background:var(--surface);border-top:1px solid var(--rule);
     box-shadow:0 -2px 10px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
   .track-dock span{flex:1;line-height:1.3}
-  .track-dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;color:var(--on-brand);background:var(--brand);border-radius:2px;text-decoration:none}
+  .track-dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;color:var(--on-brand);background:var(--brand);border-radius:var(--radius);text-decoration:none}
   .track-dock button{min-width:44px;min-height:44px;font-size:22px;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer}
-  body.has-dock{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.has-dock{padding-bottom:calc(64px + var(--tabbar))}
 }
 /* Above-the-fold bar. Compact on purpose: these pages must RANK, so the thing a visitor searched
    for has to stay visible. It orients someone who landed here from Google and gives them the one
    next step, without becoming an interstitial that buries the content. min-height 44px is the
    documented minimum tap target. */
 .appbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  margin:18px 0 26px;padding:14px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+  margin:18px 0 26px;padding:14px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:var(--radius)}
 .appbar p{font-size:14.5px;color:var(--appbar-fg);margin:0;flex:1 1 260px;line-height:1.45}
-.appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
-  color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
-.appbar a:hover{background:var(--brand-hover)}
-/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
-   because it is what the title promises. One button into the app, 44px tall. */
-.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.appbar a,.appbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
+  color:var(--on-brand);text-decoration:none;border-radius:var(--radius);font-weight:700;font-size:15px;padding-block:8px}
+.appbar a:hover,.appbtn:hover{background:var(--brand-hover)}
+/* The Buy Score on a game page and the ranked picks on a state page (assets/buy-score.js). */
+.appbar [hidden]{display:none}
+button.appbtn{border:0;font-family:inherit;cursor:pointer}
+button.appbtn:disabled{opacity:.6;cursor:wait}
+.score-result{flex:1 1 100%;color:var(--ink)}
+.score-result:empty{display:none}
+.score-result b{font-size:28px;margin-right:10px}
+.score-result p{margin-top:6px}
+.score-result ol{margin:0;padding-left:24px}
+.score-result li{margin:4px 0}
+.score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
+.score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
+.score-offer p{margin-bottom:12px}
+.score-offer .note{margin:8px 0 0}
+/* What to buy and what to skip (lib/pages/answer.mjs, and price.mjs bestTicketsSection): near the top, because it is what the
+   visitor came to ask. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:var(--radius)}
 .best h2{margin:0 0 8px;font-size:20px}
 .best .lead{margin:0 0 8px}
 .best-list{margin:8px 0;padding-left:22px}
@@ -198,6 +187,12 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .best-list a{font-weight:700}
 .best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .best .note{margin:8px 0 0}
+.prices{margin:12px 0;border-top:1px solid var(--rule)}
+.prices details{border-bottom:1px solid var(--rule)}
+.prices summary{padding:11px 4px;min-height:44px;box-sizing:border-box;cursor:pointer;line-height:1.45}
+.prices summary span{color:var(--appbar-fg);font-size:14.5px;white-space:nowrap}
+.prices .appbtn{margin:12px 0 16px}
+.best h3{margin:18px 0 6px;font-size:17px}
 .best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
@@ -210,9 +205,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .feedback .opt,.feedback .hint{font-weight:400;color:var(--muted);font-size:14px;margin:0}
 .feedback .choice{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
 .feedback .choice input{width:20px;height:20px;margin:0}
-.feedback textarea,.feedback input[type=email]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.feedback textarea,.feedback input[type=email]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius)}
 .feedback [aria-invalid=true]{border:2px solid var(--navy)}
-.feedback button{justify-self:start;min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.feedback button{justify-self:start;min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:var(--radius);cursor:pointer}
 .feedback button:disabled{opacity:.6;cursor:wait}
 .feedback-msg{margin:0;font-weight:700}
 .feedback-msg:empty{display:none}
@@ -220,14 +215,14 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:24px 0}
 .facts div{background:var(--surface);padding:16px}
 .facts dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.facts dd{margin:6px 0 0;font-size:22px;font-family:Fraunces,serif;color:var(--navy)}
+.facts dd{margin:6px 0 0;font-size:22px;color:var(--navy)}
 footer{border-top:1px solid var(--rule);margin-top:48px;padding:26px 0 60px;color:var(--muted);font-size:13px}
 footer a{color:var(--muted)}
 footer p{margin:0 0 10px}
 footer .legal{font-size:12px;line-height:1.6}
 footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
-.source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
+.source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Tennessee scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 108 active Tennessee Lottery scratch-off games.","url":"https://scratchwolf.com/tennessee-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-19","dateModified":"2026-12-19"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Tennessee scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"108 Tennessee Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Tennessee Lottery's own published data."}},{"@type":"Question","name":"Which Tennessee scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Mega Play Jumbo Bucks Crossword has the shortest published overall odds in Tennessee, at 1 in 2.57. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"How often are these Tennessee prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Tennessee Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Tennessee"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
@@ -242,25 +237,123 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 </head>
 <body data-page-type="state">
-<header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
-<nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
+<header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
+<nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
+<a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
 <main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-19">December 19, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Tennessee</p>
 <h1>Tennessee Scratch-Off Odds &amp; Prizes Remaining</h1>
+<p class="lead"><b>As of <time datetime="2026-12-19">December 19, 2026</time>:</b> 108 Tennessee Lottery scratch-offs are on sale, from $1 to $50. The Tennessee Lottery publishes how many top prizes are left for every one of them. The biggest top prize still unclaimed is $5,000,000, on $5,000,000 Jumbo Bucks.</p>
+<div class="appbar score-box" data-state="TN" data-name="Tennessee" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top Tennessee game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
+  <a href="https://scratchwolf.com/app/?state=TN" data-ga-event="app_cta" data-ga-placement="state_top" data-ga-state="TN">See Tennessee games ranked &rarr;</a>
+  <div class="score-offer" hidden>
+    <p><b>See the rest of the ranking.</b> Premium shows the top 10 Tennessee games and emails you about every game you track.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="state_picks_new" data-ga-state="TN">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="state_picks" data-ga-state="TN">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
+</div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+<section class="best" aria-labelledby="best">
+<h2 id="best">Which Tennessee scratch-off should I buy?</h2>
+<p>Tap your ticket price to see which games lead, then open that price in the free app.</p>
+<div class="prices">
+<details name="ticket-price">
+<summary><b>$1</b> 9 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/junior-jumbo-bucks-1951/">Junior Jumbo Bucks</a> <span class="gnum">#1951</span>
+  <span class="best-fig">$10,000, 15 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/1-dollar/">All 9 $1 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=1" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $1 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$2</b> 13 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-1825/">Jumbo Bucks</a> <span class="gnum">#1825</span>
+  <span class="best-fig">$50,000, 14 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/2-dollar/">All 13 $2 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=2" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $2 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$3</b> 9 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-seasons-1501/">Jumbo Bucks Seasons</a> <span class="gnum">#1501</span>
+  <span class="best-fig">$75,000, 14 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/3-dollar/">All 9 $3 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=3" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $3 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$5</b> 25 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/250-000-bonus-scratch-1305/">$250,000 Bonus Scratch</a> <span class="gnum">#1305</span> and <a href="https://scratchwolf.com/tennessee-scratch-offs/50x-1368/">50X</a> <span class="gnum">#1368</span>
+  <span class="best-fig">$250,000, 1 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/5-dollar/">All 25 $5 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=5" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $5 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$10</b> 26 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/monopoly-1362/">MONOPOLY®</a> <span class="gnum">#1362</span>
+  <span class="best-fig">$500,000, 3 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/10-dollar/">All 26 $10 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=10" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $10 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$20</b> 15 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/mega-play-jumbo-bucks-crossword-1355/">Mega Play Jumbo Bucks Crossword</a> <span class="gnum">#1355</span> and <a href="https://scratchwolf.com/tennessee-scratch-offs/millionaire-jumbo-bucks-1964/">Millionaire Jumbo Bucks</a> <span class="gnum">#1964</span>
+  <span class="best-fig">$1,000,000, 3 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/20-dollar/">All 15 $20 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=20" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $20 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$30</b> 5 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-300x-1802/">Jumbo Bucks 300X</a> <span class="gnum">#1802</span> and <a href="https://scratchwolf.com/tennessee-scratch-offs/gigantic-jumbo-bucks-1891/">Gigantic Jumbo Bucks</a> <span class="gnum">#1891</span>
+  <span class="best-fig">$4,000,000, 3 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/30-dollar/">All 5 $30 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=30" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $30 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$50</b> 4 games</summary>
+<ul class="best-list">
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/tennessee-scratch-offs/5-000-000-jumbo-bucks-1204/">$5,000,000 Jumbo Bucks</a> <span class="gnum">#1204</span> and <a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1405/">Jumbo Bucks Collectible</a> <span class="gnum">#1405</span>
+  <span class="best-fig">$5,000,000, 2 left</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/tennessee-scratch-offs/50-dollar/">All 4 $50 Tennessee games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=TN&amp;price=50" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="TN">See every $50 Tennessee ticket ranked in the free app &rarr;</a>
+</details>
+</div>
+<p class="note">We name no ticket on value: a value figure needs the odds, or the number printed, of every prize as well as how many are left, and the Tennessee Lottery does not publish that for enough games. We would rather say so than guess.</p>
+</section>
 <p class="sub">All 108 active Tennessee Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-19">December 19, 2026</time>:</b> 108 Tennessee Lottery scratch-offs are on sale, from $1 to $50. The Tennessee Lottery publishes how many top prizes are left for every one of them. The biggest top prize still unclaimed is $5,000,000, on $5,000,000 Jumbo Bucks.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 8 Tennessee games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="TN">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 8 Tennessee games likely to lose a top prize in the next two weeks. The app shows the top one free. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="TN">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=TN" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="TN">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 17, AI Watch flagged 10 Tennessee games; 0 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b>  Of the games AI Watch flagged between September 25 and December 11, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="TN" data-name="Tennessee" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>Know which Tennessee scratch-offs lost their top prizes before you buy.</b>
   <span>One short email each morning: the Tennessee games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
   <input type="hidden" name="state" value="tn"/>
+  <input type="hidden" name="intent" value="daily"/>
   <div class="signup-row">
     <label class="vh" for="signup-email">Email address</label>
     <input id="signup-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"/>
@@ -280,7 +373,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 <th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th><th class="num" data-sort="num" data-first="desc">Payout at launch</th></tr></thead>
 <tbody>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/5-000-000-jumbo-bucks-1204/">$5,000,000 Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/5-000-000-jumbo-bucks-1204/" data-game="1204">$5,000,000 Jumbo Bucks</a></td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="5000000">$5,000,000</td>
   <td class="num" data-v="2.64">1 in 2.64</td>
@@ -288,7 +381,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-extravaganza-1364/">Jumbo Bucks Extravaganza</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-extravaganza-1364/" data-game="1364">Jumbo Bucks Extravaganza</a></td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="5000000">$5,000,000</td>
   <td class="num" data-v="2.76">1 in 2.76</td>
@@ -296,7 +389,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1405/">Jumbo Bucks Collectible</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1405/" data-game="1405">Jumbo Bucks Collectible</a></td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="5000000">$5,000,000</td>
   <td class="num" data-v="2.83">1 in 2.83</td>
@@ -304,7 +397,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-300x-1802/">Jumbo Bucks 300X</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-300x-1802/" data-game="1802">Jumbo Bucks 300X</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="4000000">$4,000,000</td>
   <td class="num" data-v="2.86">1 in 2.86</td>
@@ -312,7 +405,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/gigantic-jumbo-bucks-1891/">Gigantic Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/gigantic-jumbo-bucks-1891/" data-game="1891">Gigantic Jumbo Bucks</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="4000000">$4,000,000</td>
   <td class="num" data-v="2.75">1 in 2.75</td>
@@ -320,7 +413,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/deluxe-gold-1247/">Deluxe Gold</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/deluxe-gold-1247/" data-game="1247">Deluxe Gold</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="3000000">$3,000,000</td>
   <td class="num" data-v="3.09">1 in 3.09</td>
@@ -328,7 +421,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-super-supreme-1350/">Jumbo Bucks Super Supreme</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-super-supreme-1350/" data-game="1350">Jumbo Bucks Super Supreme</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="3000000">$3,000,000</td>
   <td class="num" data-v="2.89">1 in 2.89</td>
@@ -336,7 +429,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/mega-millionaire-jumbo-bucks-1909/">Mega Millionaire Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/mega-millionaire-jumbo-bucks-1909/" data-game="1909">Mega Millionaire Jumbo Bucks</a></td>
   <td class="num" data-v="25">$25</td>
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.91">1 in 2.91</td>
@@ -344,7 +437,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/mega-millionaire-jumbo-bucks-1990/">Mega Millionaire Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/mega-millionaire-jumbo-bucks-1990/" data-game="1990">Mega Millionaire Jumbo Bucks</a></td>
   <td class="num" data-v="25">$25</td>
   <td class="num" data-v="2000000">$2,000,000</td>
   <td class="num" data-v="2.91">1 in 2.91</td>
@@ -352,7 +445,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1397/">Jumbo Bucks Collectible</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1397/" data-game="1397">Jumbo Bucks Collectible</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="2.97">1 in 2.97</td>
@@ -360,7 +453,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/all-the-money-1387/">All The Money $$$</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/all-the-money-1387/" data-game="1387">All The Money $$$</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.07">1 in 3.07</td>
@@ -368,7 +461,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/mega-play-jumbo-bucks-crossword-1355/">Mega Play Jumbo Bucks Crossword</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/mega-play-jumbo-bucks-crossword-1355/" data-game="1355">Mega Play Jumbo Bucks Crossword</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="2.57">1 in 2.57</td>
@@ -376,7 +469,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/millionaire-jumbo-bucks-1964/">Millionaire Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/millionaire-jumbo-bucks-1964/" data-game="1964">Millionaire Jumbo Bucks</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3">1 in 3.00</td>
@@ -384,7 +477,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/1-000-000-multiplier-jackpot-1323/">$1,000,000 Multiplier Jackpot</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/1-000-000-multiplier-jackpot-1323/" data-game="1323">$1,000,000 Multiplier Jackpot</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.12">1 in 3.12</td>
@@ -392,7 +485,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/200x-1370/">200X</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/200x-1370/" data-game="1370">200X</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.33">1 in 3.33</td>
@@ -400,7 +493,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/the-fastest-road-to-1-million-1310/">The Fastest Road To $1 Million</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/the-fastest-road-to-1-million-1310/" data-game="1310">The Fastest Road To $1 Million</a></td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="2.64">1 in 2.64</td>
@@ -408,7 +501,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/super-cash-bonanza-1331/">Super Cash Bonanza</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/super-cash-bonanza-1331/" data-game="1331">Super Cash Bonanza</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.06">1 in 3.06</td>
@@ -416,15 +509,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/maximum-millions-1378/">Maximum Millions</a></td>
-  <td class="num" data-v="20">$20</td>
-  <td class="num" data-v="1000000">$1,000,000</td>
-  <td class="num" data-v="3.26">1 in 3.26</td>
-  <td class="num" data-v="1">1</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/200x-the-win-1315/">200X THE WIN</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/200x-the-win-1315/" data-game="1315">200X THE WIN</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.34">1 in 3.34</td>
@@ -432,7 +517,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100x-1369/">100X</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/maximum-millions-1378/" data-game="1378">Maximum Millions</a></td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="3.26">1 in 3.26</td>
+  <td class="num" data-v="1">1</td>
+  <td class="num" data-v="">—</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100x-1369/" data-game="1369">100X</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.55">1 in 3.55</td>
@@ -440,7 +533,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/instant-cash-1382/">Instant Cash</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/instant-cash-1382/" data-game="1382">Instant Cash</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.33">1 in 3.33</td>
@@ -448,7 +541,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/holiday-bonus-1346/">Holiday Bonus</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/holiday-bonus-1346/" data-game="1346">Holiday Bonus</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="2.82">1 in 2.82</td>
@@ -456,7 +549,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/the-most-wonderful-time-of-the-year-1293/">The most Wonderful Time of the year!</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/the-most-wonderful-time-of-the-year-1293/" data-game="1293">The most Wonderful Time of the year!</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="2.82">1 in 2.82</td>
@@ -464,7 +557,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-bonus-scratch-1306/">$500,000 Bonus Scratch</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-bonus-scratch-1306/" data-game="1306">$500,000 Bonus Scratch</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.4">1 in 3.40</td>
@@ -472,15 +565,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/kings-ransom-1373/">King’s Ransom</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="500000">$500,000</td>
-  <td class="num" data-v="3.16">1 in 3.16</td>
-  <td class="num" data-v="2">2</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/monopoly-1362/">MONOPOLY®</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/monopoly-1362/" data-game="1362">MONOPOLY®</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.43">1 in 3.43</td>
@@ -488,7 +573,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/great-8s-1275/">Great 8’s</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/kings-ransom-1373/" data-game="1373">King’s Ransom</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.16">1 in 3.16</td>
+  <td class="num" data-v="2">2</td>
+  <td class="num" data-v="">—</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/great-8s-1275/" data-game="1275">Great 8’s</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.26">1 in 3.26</td>
@@ -496,7 +589,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-bonus-multiplier-1377/">$500,000 Bonus Multiplier</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-bonus-multiplier-1377/" data-game="1377">$500,000 Bonus Multiplier</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.52">1 in 3.52</td>
@@ -504,7 +597,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-richer-1335/">$500,000 Richer</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-richer-1335/" data-game="1335">$500,000 Richer</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.46">1 in 3.46</td>
@@ -512,7 +605,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-riches-1186/">$500,000 Riches</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-000-riches-1186/" data-game="1186">$500,000 Riches</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.47">1 in 3.47</td>
@@ -520,7 +613,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lady-luck-1330/">Lady Luck</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lady-luck-1330/" data-game="1330">Lady Luck</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.47">1 in 3.47</td>
@@ -528,7 +621,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/multiplier-mania-1322/">Multiplier Mania</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/multiplier-mania-1322/" data-game="1322">Multiplier Mania</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.47">1 in 3.47</td>
@@ -536,7 +629,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-games-1374/">Cash Games</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-games-1374/" data-game="1374">Cash Games</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.65">1 in 3.65</td>
@@ -544,7 +637,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/blazing-riches-1221/">Blazing Riches</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/blazing-riches-1221/" data-game="1221">Blazing Riches</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.82">1 in 3.82</td>
@@ -552,7 +645,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-times-10-1353/">Cash Times 10</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-times-10-1353/" data-game="1353">Cash Times 10</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="400000">$400,000</td>
   <td class="num" data-v="3.51">1 in 3.51</td>
@@ -560,7 +653,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1396/">Jumbo Bucks Collectible</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1396/" data-game="1396">Jumbo Bucks Collectible</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="300000">$300,000</td>
   <td class="num" data-v="3.15">1 in 3.15</td>
@@ -568,7 +661,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-jumbo-bucks-1949/">Jumbo Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-jumbo-bucks-1949/" data-game="1949">Jumbo Jumbo Bucks</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="300000">$300,000</td>
   <td class="num" data-v="3.15">1 in 3.15</td>
@@ -576,7 +669,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/black-diamond-dazzler-1412/">Black Diamond Dazzler</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/black-diamond-dazzler-1412/" data-game="1412">Black Diamond Dazzler</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="300000">$300,000</td>
   <td class="num" data-v="3.32">1 in 3.32</td>
@@ -584,7 +677,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/extra-play-jumbo-bucks-crossword-859/">Extra Play Jumbo Bucks Crossword</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/extra-play-jumbo-bucks-crossword-859/" data-game="859">Extra Play Jumbo Bucks Crossword</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="300000">$300,000</td>
   <td class="num" data-v="3.32">1 in 3.32</td>
@@ -592,7 +685,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/24k-gold-1386/">24K Gold</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/24k-gold-1386/" data-game="1386">24K Gold</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="300000">$300,000</td>
   <td class="num" data-v="3.85">1 in 3.85</td>
@@ -600,7 +693,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/grand-stacks-1407/">Grand Stacks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/grand-stacks-1407/" data-game="1407">Grand Stacks</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="3.41">1 in 3.41</td>
@@ -608,7 +701,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/big-cash-1411/">Big Ca$h</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/big-cash-1411/" data-game="1411">Big Ca$h</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="3.53">1 in 3.53</td>
@@ -616,7 +709,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/silver-7s-1349/">Silver 7s</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/silver-7s-1349/" data-game="1349">Silver 7s</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="3.57">1 in 3.57</td>
@@ -624,7 +717,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/250-000-bonus-scratch-1305/">$250,000 Bonus Scratch</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/250-000-bonus-scratch-1305/" data-game="1305">$250,000 Bonus Scratch</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="4.12">1 in 4.12</td>
@@ -632,7 +725,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50x-1368/">50X</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50x-1368/" data-game="1368">50X</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250000">$250,000</td>
   <td class="num" data-v="4.34">1 in 4.34</td>
@@ -640,7 +733,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/red-hot-slots-1318/">Red Hot Slots</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/red-hot-slots-1318/" data-game="1318">Red Hot Slots</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.96">1 in 3.96</td>
@@ -648,7 +741,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/bankroll-1390/">Bankroll</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/bankroll-1390/" data-game="1390">Bankroll</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.02">1 in 4.02</td>
@@ -656,7 +749,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/fiery-7s-1376/">Fiery 7s</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/fiery-7s-1376/" data-game="1376">Fiery 7s</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.98">1 in 3.98</td>
@@ -664,7 +757,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/high-voltage-cash-1381/">High Voltage Cash</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/high-voltage-cash-1381/" data-game="1381">High Voltage Cash</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
@@ -672,7 +765,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/power-play-1326/">Power Play™</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/power-play-1326/" data-game="1326">Power Play™</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.95">1 in 3.95</td>
@@ -680,7 +773,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-is-king-1334/">Cash Is King</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-is-king-1334/" data-game="1334">Cash Is King</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.22">1 in 4.22</td>
@@ -688,15 +781,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-in-a-flash-1211/">Ca$h In A Flash</a></td>
-  <td class="num" data-v="5">$5</td>
-  <td class="num" data-v="200000">$200,000</td>
-  <td class="num" data-v="4.02">1 in 4.02</td>
-  <td class="num" data-v="1">1</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-frenzy-1162/">Cash Frenzy</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-frenzy-1162/" data-game="1162">Cash Frenzy</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.97">1 in 3.97</td>
@@ -704,7 +789,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/find-the-9s-1278/">Find the 9’s</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/find-the-9s-1278/" data-game="1278">Find the 9’s</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
@@ -712,7 +797,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/monopoly-1361/">MONOPOLY®</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/monopoly-1361/" data-game="1361">MONOPOLY®</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
@@ -720,7 +805,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/serious-money-1177/">Serious Money</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/serious-money-1177/" data-game="1177">Serious Money</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.98">1 in 3.98</td>
@@ -728,7 +813,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/win-win-win-1171/">Win Win Win</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/win-win-win-1171/" data-game="1171">Win Win Win</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="3.98">1 in 3.98</td>
@@ -736,7 +821,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-payout-1216/">Cash Payout</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-in-a-flash-1211/" data-game="1211">Ca$h In A Flash</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="4.02">1 in 4.02</td>
+  <td class="num" data-v="1">1</td>
+  <td class="num" data-v="">—</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-payout-1216/" data-game="1216">Cash Payout</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="200000">$200,000</td>
   <td class="num" data-v="4.16">1 in 4.16</td>
@@ -744,7 +837,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/giant-jumbo-bucks-1996/">Giant Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/giant-jumbo-bucks-1996/" data-game="1996">Giant Jumbo Bucks</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.27">1 in 3.27</td>
@@ -752,7 +845,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1395/">Jumbo Bucks Collectible</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1395/" data-game="1395">Jumbo Bucks Collectible</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.62">1 in 3.62</td>
@@ -760,7 +853,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/giant-jumbo-bucks-crossword-1858/">Giant Jumbo Bucks Crossword</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/giant-jumbo-bucks-crossword-1858/" data-game="1858">Giant Jumbo Bucks Crossword</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.64">1 in 3.64</td>
@@ -768,7 +861,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cyber-cash-1307/">Cyber Cash</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cyber-cash-1307/" data-game="1307">Cyber Cash</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.93">1 in 3.93</td>
@@ -776,15 +869,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/vip-triple-bonus-1410/">VIP Triple Bonus</a></td>
-  <td class="num" data-v="5">$5</td>
-  <td class="num" data-v="150000">$150,000</td>
-  <td class="num" data-v="4.45">1 in 4.45</td>
-  <td class="num" data-v="2">2</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-triple-play-1372/">Jumbo Bucks Triple Play</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-triple-play-1372/" data-game="1372">Jumbo Bucks Triple Play</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="4.01">1 in 4.01</td>
@@ -792,7 +877,15 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/holiday-riches-1404/">Holiday Riches</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/vip-triple-bonus-1410/" data-game="1410">VIP Triple Bonus</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="150000">$150,000</td>
+  <td class="num" data-v="4.45">1 in 4.45</td>
+  <td class="num" data-v="2">2</td>
+  <td class="num" data-v="">—</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/holiday-riches-1404/" data-game="1404">Holiday Riches</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="2.98">1 in 2.98</td>
@@ -800,7 +893,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/game-show-experience-1385/">Game Show Experience</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/game-show-experience-1385/" data-game="1385">Game Show Experience</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="4.06">1 in 4.06</td>
@@ -808,7 +901,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/merry-money-tree-1402/">Merry Money Tree</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/merry-money-tree-1402/" data-game="1402">Merry Money Tree</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="100000">$100,000</td>
   <td class="num" data-v="3.91">1 in 3.91</td>
@@ -816,7 +909,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-seasons-1601/">Jumbo Bucks Seasons</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-seasons-1601/" data-game="1601">Jumbo Bucks Seasons</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.65">1 in 3.65</td>
@@ -824,7 +917,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-seasons-1501/">Jumbo Bucks Seasons</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-seasons-1501/" data-game="1501">Jumbo Bucks Seasons</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.65">1 in 3.65</td>
@@ -832,7 +925,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lady-jumbo-bucks-1853/">Lady Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lady-jumbo-bucks-1853/" data-game="1853">Lady Jumbo Bucks</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.83">1 in 3.83</td>
@@ -840,7 +933,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lady-jumbo-bucks-crossword-1394/">Lady Jumbo Bucks Crossword</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lady-jumbo-bucks-crossword-1394/" data-game="1394">Lady Jumbo Bucks Crossword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.84">1 in 3.84</td>
@@ -848,7 +941,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-bingo-854/">Jumbo Bucks Bingo</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-bingo-854/" data-game="854">Jumbo Bucks Bingo</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.91">1 in 3.91</td>
@@ -856,7 +949,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-crossword-1856/">Jumbo Bucks Crossword</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-crossword-1856/" data-game="1856">Jumbo Bucks Crossword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.9">1 in 3.90</td>
@@ -864,7 +957,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/30x-cashword-1367/">30X Cashword</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/30x-cashword-1367/" data-game="1367">30X Cashword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.89">1 in 3.89</td>
@@ -872,7 +965,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/treasure-hunt-1380/">Treasure Hunt</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/treasure-hunt-1380/" data-game="1380">Treasure Hunt</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.88">1 in 3.88</td>
@@ -880,7 +973,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/holiday-cash-30x-1400/">Holiday Cash 30X</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/holiday-cash-30x-1400/" data-game="1400">Holiday Cash 30X</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="60000">$60,000</td>
   <td class="num" data-v="3.85">1 in 3.85</td>
@@ -888,7 +981,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-1825/">Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-1825/" data-game="1825">Jumbo Bucks</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="4.21">1 in 4.21</td>
@@ -896,7 +989,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/20x-1366/">20X</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/20x-1366/" data-game="1366">20X</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="4.41">1 in 4.41</td>
@@ -904,7 +997,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1393/">Jumbo Bucks Collectible</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1393/" data-game="1393">Jumbo Bucks Collectible</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="4.5">1 in 4.50</td>
@@ -912,7 +1005,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-000-bonus-scratch-1304/">$50,000 Bonus Scratch</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-000-bonus-scratch-1304/" data-game="1304">$50,000 Bonus Scratch</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="4.34">1 in 4.34</td>
@@ -920,7 +1013,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/tic-tac-doubler-1406/">Tic Tac Doubler</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/tic-tac-doubler-1406/" data-game="1406">Tic Tac Doubler</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.4">1 in 4.40</td>
@@ -928,7 +1021,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/times-10-bonus-1384/">Times 10 Bonus</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/times-10-bonus-1384/" data-game="1384">Times 10 Bonus</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.14">1 in 4.14</td>
@@ -936,7 +1029,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/nutcracker-cash-1399/">Nutcracker Cash</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/nutcracker-cash-1399/" data-game="1399">Nutcracker Cash</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.29">1 in 4.29</td>
@@ -944,7 +1037,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/stacks-of-green-1371/">Stacks Of Green</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/stacks-of-green-1371/" data-game="1371">Stacks Of Green</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.41">1 in 4.41</td>
@@ -952,7 +1045,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-tripler-1389/">$100 Tripler</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-tripler-1389/" data-game="1389">$100 Tripler</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.64">1 in 4.64</td>
@@ -960,7 +1053,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-notes-1379/">Cash Notes</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/cash-notes-1379/" data-game="1379">Cash Notes</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.4">1 in 4.40</td>
@@ -968,7 +1061,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/hot-chicken-1375/">HOT Chicken</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/hot-chicken-1375/" data-game="1375">HOT Chicken</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.49">1 in 4.49</td>
@@ -976,7 +1069,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/double-deuces-1328/">Double Deuces</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/double-deuces-1328/" data-game="1328">Double Deuces</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.36">1 in 4.36</td>
@@ -984,7 +1077,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1392/">Jumbo Bucks Collectible</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/jumbo-bucks-collectible-1392/" data-game="1392">Jumbo Bucks Collectible</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.59">1 in 4.59</td>
@@ -992,7 +1085,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/junior-jumbo-bucks-1951/">Junior Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/junior-jumbo-bucks-1951/" data-game="1951">Junior Jumbo Bucks</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.69">1 in 4.69</td>
@@ -1000,7 +1093,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/junior-jumbo-bucks-1851/">Junior Jumbo Bucks</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/junior-jumbo-bucks-1851/" data-game="1851">Junior Jumbo Bucks</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.69">1 in 4.69</td>
@@ -1008,7 +1101,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/10-000-bonus-scratch-1303/">$10,000 Bonus Scratch</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/10-000-bonus-scratch-1303/" data-game="1303">$10,000 Bonus Scratch</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.59">1 in 4.59</td>
@@ -1016,7 +1109,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/super-7s-1409/">Super 7s</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/super-7s-1409/" data-game="1409">Super 7s</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="7777">$7,777</td>
   <td class="num" data-v="4.13">1 in 4.13</td>
@@ -1024,7 +1117,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lucky-7s-1762/">Lucky 7’s</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lucky-7s-1762/" data-game="1762">Lucky 7’s</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="7000">$7,000</td>
   <td class="num" data-v="4.96">1 in 4.96</td>
@@ -1032,7 +1125,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/pay-me-1388/">Pay Me!</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/pay-me-1388/" data-game="1388">Pay Me!</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="4.41">1 in 4.41</td>
@@ -1040,7 +1133,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/did-i-win-1332/">Did I Win?</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/did-i-win-1332/" data-game="1332">Did I Win?</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="4.8">1 in 4.80</td>
@@ -1048,7 +1141,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lucky-gems-1383/">Lucky Gems</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/lucky-gems-1383/" data-game="1383">Lucky Gems</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="4.86">1 in 4.86</td>
@@ -1056,7 +1149,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/3-000-loaded-1265/">$3,000 Loaded</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/3-000-loaded-1265/" data-game="1265">$3,000 Loaded</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="3000">$3,000</td>
   <td class="num" data-v="2.74">1 in 2.74</td>
@@ -1064,7 +1157,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/2-000-frenzy-1360/">$2,000 Frenzy</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/2-000-frenzy-1360/" data-game="1360">$2,000 Frenzy</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="3">1 in 3.00</td>
@@ -1072,7 +1165,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/1-000-frenzy-1359/">$1,000 Frenzy</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/1-000-frenzy-1359/" data-game="1359">$1,000 Frenzy</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="3.61">1 in 3.61</td>
@@ -1080,7 +1173,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/gift-tag-cash-1398/">Gift Tag Cash!</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/gift-tag-cash-1398/" data-game="1398">Gift Tag Cash!</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.93">1 in 3.93</td>
@@ -1088,7 +1181,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-fever-1391/">$500 Fever</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-fever-1391/" data-game="1391">$500 Fever</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.78">1 in 3.78</td>
@@ -1096,7 +1189,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-frenzy-1358/">$500 Frenzy</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-frenzy-1358/" data-game="1358">$500 Frenzy</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.19">1 in 4.19</td>
@@ -1104,7 +1197,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-100-500-1403/">$50, $100 &amp; $500</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-100-500-1403/" data-game="1403">$50, $100 &amp; $500</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="7.89">1 in 7.89</td>
@@ -1112,7 +1205,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-100-or-500-1363/">$50, $100 Or $500!</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-100-or-500-1363/" data-game="1363">$50, $100 Or $500!</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="7.89">1 in 7.89</td>
@@ -1120,7 +1213,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-250-and-500-1354/">$100, $250 AND $500!</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-250-and-500-1354/" data-game="1354">$100, $250 AND $500!</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="7.38">1 in 7.38</td>
@@ -1128,7 +1221,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-250-and-500-1408/">$100, $250 AND $500!</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-250-and-500-1408/" data-game="1408">$100, $250 AND $500!</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="7.38">1 in 7.38</td>
@@ -1136,7 +1229,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="">—</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/25-50-250-cash-out-1352/">$25, $50 &amp; $250 Cash Out</a></td>
+  <td><a href="https://scratchwolf.com/tennessee-scratch-offs/25-50-250-cash-out-1352/" data-game="1352">$25, $50 &amp; $250 Cash Out</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="5.05">1 in 5.05</td>
@@ -1180,6 +1273,7 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 <h3>How often are these Tennessee prize counts updated?</h3>
 <p>Every morning. ScratchWolf re-reads the Tennessee Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released.</p>
 <p class="more"><a href="https://scratchwolf.com/tennessee-scratch-offs/prizes-remaining/">See which Tennessee games still have their top prizes &rarr;</a><br>
+<a href="https://scratchwolf.com/do-scratch-offs-expire/">How long you have to claim a prize, by state &rarr;</a><br>
 <a href="https://scratchwolf.com/tennessee-scratch-offs/this-week/">What changed in Tennessee scratch-offs this week &rarr;</a></p>
 <h2>By ticket price</h2>
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
@@ -1203,5 +1297,6 @@ promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
 <p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
+<nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=TN" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=TN" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=TN" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=TN" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>
 </html>

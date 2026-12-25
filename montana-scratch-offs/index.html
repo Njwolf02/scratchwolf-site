@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"/>
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"/>
+<meta name="theme-color" content="#0F172A"/>
 <title>Montana Scratch-Offs: Top Prizes Remaining Today | ScratchWolf</title>
 <meta name="description" content="Top prizes remaining, overall odds and ticket price for every Montana scratch-off on sale, recounted every morning from official Montana Lottery data."/>
 <link rel="canonical" href="https://scratchwolf.com/montana-scratch-offs/"/>
@@ -24,89 +23,62 @@
 <link rel="icon" href="https://scratchwolf.com/favicon.ico" sizes="32x32"/>
 <link rel="icon" href="https://scratchwolf.com/favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="https://scratchwolf.com/apple-touch-icon.png"/>
-<link rel="preload" href="https://scratchwolf.com/assets/fonts/Fraunces-latin.460720442a.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2" as="font" type="font/woff2" crossorigin/>
-<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 800;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/Fraunces-latin.460720442a.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 800;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/Fraunces-latin-ext.bf67426d58.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin-ext.3a00a32f02.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}</style>
+<style>@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin.5ed4d31c98.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://scratchwolf.com/assets/fonts/PublicSans-latin-ext.3a00a32f02.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}</style>
 <style>
-/* Light is the base and its values are UNCHANGED — the dark block below only redefines tokens, so
-   the light rendering of all 3,400+ pages is byte-identical to before this was added.
-
-   🚨 --navy AND --brand ARE THE SAME COLOUR IN LIGHT AND MUST NOT BE MERGED. --navy is a TEXT role
-   (headings, links, table links) and INVERTS in dark; --brand is a FILL role (CTA, nav button,
-   appbar button) and stays dark so white text keeps working on it. Collapsing them gives either
-   navy-on-navy fills or invisible headings — exactly the fill-vs-text trap the app hit in four
-   separate places, where primary (text) and brand (background) had to be split for this reason. */
 :root{
   color-scheme:light;
-  --navy:#0F172A;        /* TEXT: headings, links */
-  --brand:#0F172A;       /* FILL: buttons, CTA panel */
-  --brand-hover:#1e293b;
-  --on-brand:#fff;       /* text ON --brand — never a page-background colour */
-  --on-brand-dim:#cbd5e1;
-  --green:#0e9f6e;
-  --paper:#faf9f6;       /* page background */
-  --surface:#fff;        /* cards, table cells, grid tiles */
-  --surface-2:#f1f5f9;   /* the appbar */
-  --ink:#1c2434;
-  --muted:#5b6472;
-  --appbar-fg:#334155;
-  --rule:#e4e1d8;
-  --bar:#0F172A;         /* the appbar's left accent rule */
-  --fresh-fg:#0b7a54;
-  --fresh-bg:#e7f5ef;
+  --navy:#0F172A;--panel:#0F172A;--on-panel:#fff;--on-panel-dim:#cbd5e1;
+  --brand:#10B981;--brand-hover:#34D399;--on-brand:#0F172A;
+  --green:#047857;--bar:#10B981;
+  --paper:#F8FAFC;--surface:#fff;--surface-2:#F1F5F9;
+  --ink:#1c2434;--muted:#475569;--appbar-fg:#334155;--rule:#E2E8F0;
+  --fresh-fg:#047857;--fresh-bg:#e7f5ef;
+  --radius:10px;--tabbar:0px;
 }
-/* The site had NO dark support at all — no prefers-color-scheme, no color-scheme, no theme-color —
-   while the app ships three theme modes. A visitor whose OS is dark got a full-white page from the
-   marketing site and a dark one from the product. Contrast ratios for every pair below were computed,
-   not eyeballed; all clear AA for text and 3:1 for the graphical marks. */
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme:dark;
-    --navy:#eef1f6;      /* the text role inverts */
-    --brand:#1b2740;     /* the fill role stays dark, lifted so it reads against --paper */
-    --brand-hover:#243252;
-    --on-brand:#fff;
-    --on-brand-dim:#c3cad6;
-    --green:#34d399;
-    --paper:#0f1115;
-    --surface:#171a20;
-    --surface-2:#181d26;
-    --ink:#e6e8ec;
-    --muted:#a0a8b4;
-    --appbar-fg:#c3cad6;
-    --rule:#2a2f3a;
-    --bar:#34d399;       /* a dark navy rule on a dark ground is invisible; the accent carries it */
-    --fresh-fg:#34d399;
-    --fresh-bg:#0f2a22;
-  }
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --navy:#F8FAFC;--panel:#334155;--on-panel-dim:#E2E8F0;
+  --green:#34d399;
+  --paper:#0F172A;--surface:#243044;--surface-2:#1E293B;
+  --ink:#E2E8F0;--muted:#CBD5E1;--appbar-fg:#E2E8F0;--rule:#334155;
+  --fresh-fg:#34d399;--fresh-bg:#0f2a22;
+}}
+.site-head{background:#0F172A;color:#fff;padding:6px 0;border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;flex-wrap:wrap;column-gap:18px}
+.site-head a{display:inline-flex;align-items:center;min-height:44px;color:#cbd5e1;font-size:14px;font-weight:600;text-decoration:none}
+.site-head a:hover{color:#fff}
+.site-head .logo{gap:9px;color:#fff;font-size:19px;font-weight:700}
+.site-head .logo svg{width:26px;height:26px}
+.site-head nav{display:flex;gap:0 18px;margin-left:auto}
+.site-head .open{padding:0 16px;color:#0F172A;background:#10B981;border-radius:99px;font-weight:700}
+.site-head .open:hover{color:#0F172A;background:#34D399}
+.tabbar{display:none}
+/* The app shows its own bottom menu under 900px and links across the top above that. On a phone the page links take one row
+   under the logo and the button. */
+@media (max-width:899px){
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:21;padding-bottom:env(safe-area-inset-bottom);
+    background:var(--surface);border-top:1px solid var(--rule)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;
+    color:var(--muted);font-size:12px;font-weight:600;text-decoration:none}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  body:has(.tabbar){--tabbar:calc(57px + env(safe-area-inset-bottom));padding-bottom:var(--tabbar)}
+}
+@media (max-width:640px){
+  .site-head .open{margin-left:auto}
+  .site-head nav{order:1;width:100%;margin:0;justify-content:space-between}
 }
 *{box-sizing:border-box}body{margin:0;font-family:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
 color:var(--ink);background:var(--paper);line-height:1.65}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.15}
+h1,h2,h3{color:var(--navy);line-height:1.15}
+a{color:var(--green)}
 .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--rule);padding:8px 0}
-header a{text-decoration:none;color:var(--navy);font-family:Fraunces,serif;font-weight:800;font-size:19px;
-  display:inline-flex;align-items:center;gap:9px;min-height:44px}
-header a svg{width:26px;height:26px;flex:0 0 26px}
-/* Site-wide nav. The category leaders all carry one and we had only a logo: a persistent bar puts
-   the hub links on all 3,465 pages instead of the homepage alone, which is the cheapest way to get
-   authority into pages that are otherwise reachable only from the sitemap. */
-header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header nav{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header nav a{font-family:'Public Sans',system-ui,sans-serif;font-size:14px;font-weight:600;
-  color:var(--muted);letter-spacing:.01em;min-height:44px}
-/* 44px targets everywhere (AGENTS.md); on a phone the nav is ONE row under the logo instead of
-   wrapping to two, which pushed every page's h1 ~290px down. */
-@media (max-width:640px){header nav{margin-left:0;width:100%;gap:0 14px;justify-content:space-between}}
-header nav a:hover{color:var(--navy)}
-header nav a.navcta{color:var(--on-brand);background:var(--brand);padding:7px 14px;border-radius:3px}
-header nav a.navcta:hover{color:var(--on-brand)}
 /* Freshness, above the fold. It already existed in the FOOTER, which is below everything on a
    3,400-row table — the one claim a visitor most wants before trusting a prize count was the last
    thing they could see. datetime= carries the machine-readable form. */
 .pricetiers{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
 .pricetiers a{display:inline-flex;align-items:baseline;gap:6px;padding:9px 15px;border:1px solid var(--rule);
-  border-radius:3px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:var(--surface)}
+  border-radius:var(--radius);text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:var(--surface)}
 .pricetiers a:hover{border-color:var(--navy)}
 .pricetiers a span{font-weight:400;font-size:13px;color:var(--muted)}
 .fresh{display:inline-block;margin:14px 0 4px;font-family:'Public Sans',system-ui,sans-serif;
@@ -122,8 +94,9 @@ header nav a.navcta:hover{color:var(--on-brand)}
 .gnum{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 footer .fmark{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 footer .fmark svg{width:20px;height:20px}
-footer .fmark b{font-family:Fraunces,serif;font-size:15px;color:var(--navy)}
+footer .fmark b{font-size:15px;color:var(--navy)}
 h1{font-size:38px;margin:32px 0 8px;letter-spacing:-.4px}
+@media (max-width:640px){h1{font-size:32px;margin-top:12px}}
 .sub{color:var(--muted);margin:0 0 28px;font-size:17px}
 .lead{font-size:18px;line-height:1.6;margin:0 0 20px}
 .related{list-style:none;padding:0;margin:16px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
@@ -153,16 +126,16 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
   border:1px solid var(--rule);color:var(--muted)}
 .verdict.held{color:var(--fresh-fg);background:var(--fresh-bg);border-color:transparent}
-.cta{display:block;margin:34px 0;padding:22px 24px;background:var(--brand);color:var(--on-brand);text-decoration:none;border-radius:2px}
-.cta b{font-family:Fraunces,serif;font-size:19px;display:block;margin-bottom:4px}
-.cta span{color:var(--on-brand-dim,var(--on-brand));font-size:15px}
+.cta{display:block;margin:34px 0;padding:22px 24px;background:var(--panel);color:var(--on-panel);text-decoration:none;border-radius:var(--radius)}
+.cta b{font-size:19px;display:block;margin-bottom:4px}
+.cta span{color:var(--on-panel-dim);font-size:15px}
 .cta-email{background:var(--surface,var(--paper));color:var(--navy);border:2px solid var(--navy)}
 .cta-email span{color:var(--ink)}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.signup-row input,.signup select{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius)}
 .signup-code{flex:1 1 160px;display:flex}
 .signup-code[hidden]{display:none}
-.signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.signup-row button{min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:var(--radius);cursor:pointer}
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
@@ -170,27 +143,43 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
 @media (max-width:640px){
-  .track-dock:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;
-    padding:8px 8px calc(8px + env(safe-area-inset-bottom)) 16px;background:var(--surface);border-top:1px solid var(--rule);
+  .track-dock:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:var(--tabbar);z-index:20;
+    padding:8px 8px 8px 16px;background:var(--surface);border-top:1px solid var(--rule);
     box-shadow:0 -2px 10px rgba(0,0,0,.08);font-size:14px;color:var(--ink)}
   .track-dock span{flex:1;line-height:1.3}
-  .track-dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;color:var(--on-brand);background:var(--brand);border-radius:2px;text-decoration:none}
+  .track-dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;color:var(--on-brand);background:var(--brand);border-radius:var(--radius);text-decoration:none}
   .track-dock button{min-width:44px;min-height:44px;font-size:22px;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer}
-  body.has-dock{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.has-dock{padding-bottom:calc(64px + var(--tabbar))}
 }
 /* Above-the-fold bar. Compact on purpose: these pages must RANK, so the thing a visitor searched
    for has to stay visible. It orients someone who landed here from Google and gives them the one
    next step, without becoming an interstitial that buries the content. min-height 44px is the
    documented minimum tap target. */
 .appbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  margin:18px 0 26px;padding:14px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+  margin:18px 0 26px;padding:14px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:var(--radius)}
 .appbar p{font-size:14.5px;color:var(--appbar-fg);margin:0;flex:1 1 260px;line-height:1.45}
-.appbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
-  color:var(--on-brand);text-decoration:none;border-radius:2px;font-weight:700;font-size:15px;padding-block:8px}
-.appbar a:hover{background:var(--brand-hover)}
-/* A price page's "Best $5 tickets" answer (lib/pages/price.mjs bestTicketsSection): the first thing under the title,
-   because it is what the title promises. One button into the app, 44px tall. */
-.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:2px}
+.appbar a,.appbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--brand);
+  color:var(--on-brand);text-decoration:none;border-radius:var(--radius);font-weight:700;font-size:15px;padding-block:8px}
+.appbar a:hover,.appbtn:hover{background:var(--brand-hover)}
+/* The Buy Score on a game page and the ranked picks on a state page (assets/buy-score.js). */
+.appbar [hidden]{display:none}
+button.appbtn{border:0;font-family:inherit;cursor:pointer}
+button.appbtn:disabled{opacity:.6;cursor:wait}
+.score-result{flex:1 1 100%;color:var(--ink)}
+.score-result:empty{display:none}
+.score-result b{font-size:28px;margin-right:10px}
+.score-result p{margin-top:6px}
+.score-result ol{margin:0;padding-left:24px}
+.score-result li{margin:4px 0}
+.score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
+.appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
+.score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
+.score-offer p{margin-bottom:12px}
+.score-offer .note{margin:8px 0 0}
+/* What to buy and what to skip (lib/pages/answer.mjs, and price.mjs bestTicketsSection): near the top, because it is what the
+   visitor came to ask. */
+.best{margin:18px 0 26px;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--bar);border-radius:var(--radius)}
 .best h2{margin:0 0 8px;font-size:20px}
 .best .lead{margin:0 0 8px}
 .best-list{margin:8px 0;padding-left:22px}
@@ -198,6 +187,12 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .best-list a{font-weight:700}
 .best-fig{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .best .note{margin:8px 0 0}
+.prices{margin:12px 0;border-top:1px solid var(--rule)}
+.prices details{border-bottom:1px solid var(--rule)}
+.prices summary{padding:11px 4px;min-height:44px;box-sizing:border-box;cursor:pointer;line-height:1.45}
+.prices summary span{color:var(--appbar-fg);font-size:14.5px;white-space:nowrap}
+.prices .appbtn{margin:12px 0 16px}
+.best h3{margin:18px 0 6px;font-size:17px}
 .best .appbar{margin:12px 0 0;padding:0;background:none;border:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:24px 0 36px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--rule);text-decoration:none;color:var(--navy);font-weight:600;background:var(--surface)}
@@ -210,9 +205,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .feedback .opt,.feedback .hint{font-weight:400;color:var(--muted);font-size:14px;margin:0}
 .feedback .choice{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
 .feedback .choice input{width:20px;height:20px;margin:0}
-.feedback textarea,.feedback input[type=email]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.feedback textarea,.feedback input[type=email]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius)}
 .feedback [aria-invalid=true]{border:2px solid var(--navy)}
-.feedback button{justify-self:start;min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:2px;cursor:pointer}
+.feedback button{justify-self:start;min-height:44px;padding:10px 18px;font:inherit;font-weight:700;color:var(--on-brand);background:var(--brand);border:0;border-radius:var(--radius);cursor:pointer}
 .feedback button:disabled{opacity:.6;cursor:wait}
 .feedback-msg{margin:0;font-weight:700}
 .feedback-msg:empty{display:none}
@@ -220,16 +215,16 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:24px 0}
 .facts div{background:var(--surface);padding:16px}
 .facts dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.facts dd{margin:6px 0 0;font-size:22px;font-family:Fraunces,serif;color:var(--navy)}
+.facts dd{margin:6px 0 0;font-size:22px;color:var(--navy)}
 footer{border-top:1px solid var(--rule);margin-top:48px;padding:26px 0 60px;color:var(--muted);font-size:13px}
 footer a{color:var(--muted)}
 footer p{margin:0 0 10px}
 footer .legal{font-size:12px;line-height:1.6}
 footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
-.source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:2px;font-size:14.5px;color:var(--ink);line-height:1.5}
+.source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Montana scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 65 active Montana Lottery scratch-off games.","url":"https://scratchwolf.com/montana-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Montana scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"65 Montana Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Montana Lottery's own published data."}},{"@type":"Question","name":"Which Montana scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"2nd Edition Millionaire Maker has the shortest published overall odds in Montana, at 1 in 3.06. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"How often are these Montana prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Montana Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Montana"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Montana scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 65 active Montana Lottery scratch-off games.","url":"https://scratchwolf.com/montana-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-17","dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Montana scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"65 Montana Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Montana Lottery's own published data."}},{"@type":"Question","name":"Which Montana scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"2nd Edition Millionaire Maker has the shortest published overall odds in Montana, at 1 in 3.06. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Do Montana scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 6 months after the announced end of the game, not from the day you bought the ticket. Check the last day for your game with the Montana Lottery."}},{"@type":"Question","name":"How often are these Montana prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Montana Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Montana"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -242,25 +237,102 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 </head>
 <body data-page-type="state">
-<header><div class="wrap"><a href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
-<nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a><a class="navcta" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></nav></div></header>
+<header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
+<nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
+<a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
 <main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-17">December 17, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Montana</p>
 <h1>Montana Scratch-Off Odds &amp; Prizes Remaining</h1>
+<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> 65 Montana Lottery scratch-offs are on sale, from $1 to $30. The Montana Lottery does not publish how many top prizes are left on its games.</p>
+<div class="appbar score-box" data-state="MT" data-name="Montana" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top Montana game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
+  <a href="https://scratchwolf.com/app/?state=MT" data-ga-event="app_cta" data-ga-placement="state_top" data-ga-state="MT">See Montana games ranked &rarr;</a>
+  <div class="score-offer" hidden>
+    <p><b>See the rest of the ranking.</b> Premium shows the top 10 Montana games and emails you about every game you track.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="state_picks_new" data-ga-state="MT">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="state_picks" data-ga-state="MT">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
+</div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+<section class="best" aria-labelledby="best">
+<h2 id="best">Which Montana scratch-off should I buy?</h2>
+<p>Tap your ticket price to see which games lead, then open that price in the free app.</p>
+<div class="prices">
+<details name="ticket-price">
+<summary><b>$1</b> 11 games</summary>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/montana-scratch-offs/lucky-duck-1383/">Lucky Duck</a> <span class="gnum">#1383</span>
+  <span class="best-fig">1 in 9.9</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/montana-scratch-offs/1-dollar/">All 11 $1 Montana games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=MT&amp;price=1" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="MT">See every $1 Montana ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$2</b> 13 games</summary>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/montana-scratch-offs/bullfrog-bingo-1420/">Bullfrog Bingo</a> <span class="gnum">#1420</span>
+  <span class="best-fig">1 in 8.4</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/montana-scratch-offs/2-dollar/">All 13 $2 Montana games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=MT&amp;price=2" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="MT">See every $2 Montana ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$3</b> 14 games</summary>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/montana-scratch-offs/treasure-hunt-1333/">Treasure Hunt</a> <span class="gnum">#1333</span>
+  <span class="best-fig">1 in 8.4</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/montana-scratch-offs/3-dollar/">All 14 $3 Montana games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=MT&amp;price=3" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="MT">See every $3 Montana ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$5</b> 12 games</summary>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/montana-scratch-offs/75-grand-multiplier-1339/">$75 Grand Multiplier</a> <span class="gnum">#1339</span>
+  <span class="best-fig">1 in 8.6</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/montana-scratch-offs/5-dollar/">All 12 $5 Montana games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=MT&amp;price=5" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="MT">See every $5 Montana ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$10</b> 8 games</summary>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/montana-scratch-offs/bonus-50x-multiplier-1360/">Bonus 50X Multiplier</a> <span class="gnum">#1360</span>
+  <span class="best-fig">1 in 7.0</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/montana-scratch-offs/10-dollar/">All 8 $10 Montana games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=MT&amp;price=10" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="MT">See every $10 Montana ticket ranked in the free app &rarr;</a>
+</details>
+<details name="ticket-price">
+<summary><b>$20</b> 5 games</summary>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/montana-scratch-offs/2-000-000-extreme-cash-blowout-1312/">$2,000,000 Extreme Cash Blowout!</a> <span class="gnum">#1312</span>
+  <span class="best-fig">1 in 7.9</span></li>
+</ul>
+<p class="note"><a href="https://scratchwolf.com/montana-scratch-offs/20-dollar/">All 5 $20 Montana games</a></p>
+<a class="appbtn" href="https://scratchwolf.com/app/browse?state=MT&amp;price=20" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="MT">See every $20 Montana ticket ranked in the free app &rarr;</a>
+</details>
+</div>
+<p class="note">We name no ticket on value: a value figure needs the odds, or the number printed, of every prize as well as how many are left, and the Montana Lottery does not publish that for enough games. We would rather say so than guess.</p>
+</section>
 <p class="sub">All 65 active Montana Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
-<p class="lead"><b>As of <time datetime="2026-12-17">December 17, 2026</time>:</b> 65 Montana Lottery scratch-offs are on sale, from $1 to $30. The Montana Lottery does not publish how many top prizes are left on its games.</p>
-<div class="appbar">
-  <p>This page lists what the Montana Lottery publishes. The app picks today’s best-value Montana ticket, the Wolf Pick, from expected value and how fast each game’s prizes are going.</p>
-  <a href="https://scratchwolf.com/app/?state=MT" data-ga-event="app_cta" data-ga-placement="state_top" data-ga-state="MT">See today’s best Montana ticket →</a>
-</div>
-<p class="sub"><b>AI Watch’s record.</b>  Of the games AI Watch flagged between September 25 and December 10, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+
+<p class="sub"><b>AI Watch’s record.</b>  Of the games AI Watch flagged between September 25 and December 11, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="MT" data-name="Montana" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>Know which Montana scratch-offs lost their top prizes before you buy.</b>
   <span>One short email each morning: the Montana games that just lost a top prize, today's top picks, and the game AI Watch says is likeliest to lose one next. Free, unsubscribe any time. New accounts get 14 days of Premium free, no card.</span>
   <input type="hidden" name="state" value="mt"/>
+  <input type="hidden" name="intent" value="daily"/>
   <div class="signup-row">
     <label class="vh" for="signup-email">Email address</label>
     <input id="signup-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"/>
@@ -280,7 +352,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 <th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th><th class="num" data-sort="num" data-first="desc">Payout at launch</th></tr></thead>
 <tbody>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/2nd-edition-millionaire-maker-1326/">2nd Edition Millionaire Maker</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/2nd-edition-millionaire-maker-1326/" data-game="1326">2nd Edition Millionaire Maker</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.06">1 in 3.06</td>
@@ -288,7 +360,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.824028">82¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/ultimate-cash-1379/">Ultimate Cash</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/ultimate-cash-1379/" data-game="1379">Ultimate Cash</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.11">1 in 3.11</td>
@@ -296,7 +368,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.78764">79¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/big-time-cash-1391/">Big Time Cash</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/big-time-cash-1391/" data-game="1391">Big Time Cash</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.13">1 in 3.13</td>
@@ -304,7 +376,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.773761">77¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/500k-cash-1327/">$500K Cash</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/500k-cash-1327/" data-game="1327">$500K Cash</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.38">1 in 3.38</td>
@@ -312,7 +384,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.786361">79¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/max-money-1289/">Max Money</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/max-money-1289/" data-game="1289">Max Money</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.38">1 in 3.38</td>
@@ -320,7 +392,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.788488">79¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/ultimate-super-hot-7s-1390/">Ultimate Super Hot 7's</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/ultimate-super-hot-7s-1390/" data-game="1390">Ultimate Super Hot 7's</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="177000">$177,000</td>
   <td class="num" data-v="3.68">1 in 3.68</td>
@@ -328,7 +400,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.735761">74¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bonus-50x-multiplier-1360/">Bonus 50X Multiplier</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bonus-50x-multiplier-1360/" data-game="1360">Bonus 50X Multiplier</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="175000">$175,000</td>
   <td class="num" data-v="3.74">1 in 3.74</td>
@@ -336,7 +408,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.748558">75¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/monopoly-secret-vault-1353/">Monopoly™ Secret Vault</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/monopoly-secret-vault-1353/" data-game="1353">Monopoly™ Secret Vault</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="175000">$175,000</td>
   <td class="num" data-v="3.63">1 in 3.63</td>
@@ -344,7 +416,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.755034">76¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/electric-cash-crossword-1392/">Electric Cash Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/electric-cash-crossword-1392/" data-game="1392">Electric Cash Crossword</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.38">1 in 3.38</td>
@@ -352,7 +424,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.765229">77¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/mega-super-hot-7s-1389/">Mega Super Hot 7's</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/mega-super-hot-7s-1389/" data-game="1389">Mega Super Hot 7's</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="77777">$77,777</td>
   <td class="num" data-v="3.61">1 in 3.61</td>
@@ -360,7 +432,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.654109">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/75-grand-multiplier-1339/">$75 Grand Multiplier</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/75-grand-multiplier-1339/" data-game="1339">$75 Grand Multiplier</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.66">1 in 3.66</td>
@@ -368,7 +440,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.693232">69¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/slingo-trio-wild-jacks-1368/">Slingo® Trio Wild Jacks</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/slingo-trio-wild-jacks-1368/" data-game="1368">Slingo® Trio Wild Jacks</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.75">1 in 3.75</td>
@@ -376,7 +448,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.689961">69¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bonus-20x-multiplier-1361/">Bonus 20X Multiplier</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bonus-20x-multiplier-1361/" data-game="1361">Bonus 20X Multiplier</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.72">1 in 3.72</td>
@@ -384,7 +456,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.691202">69¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/cash-plus-1340/">Ca$h Plu$</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/cash-plus-1340/" data-game="1340">Ca$h Plu$</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.7">1 in 3.70</td>
@@ -392,7 +464,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.689732">69¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/luxury-dollars-1356/">Luxury Dollars</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/luxury-dollars-1356/" data-game="1356">Luxury Dollars</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.69">1 in 3.69</td>
@@ -400,7 +472,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.68859">69¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/prime-time-slingo-trio-1398/">Prime Time Slingo Trio</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/prime-time-slingo-trio-1398/" data-game="1398">Prime Time Slingo Trio</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="75000">$75,000</td>
   <td class="num" data-v="3.35">1 in 3.35</td>
@@ -408,7 +480,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.649709">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bank-heist-1382/">Bank Heist</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bank-heist-1382/" data-game="1382">Bank Heist</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="60000">$60,000</td>
   <td class="num" data-v="3.59">1 in 3.59</td>
@@ -416,7 +488,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.649812">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/can-am-1407/">Can-AmⓇ</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/can-am-1407/" data-game="1407">Can-AmⓇ</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="53583">$53,583</td>
   <td class="num" data-v="3.63">1 in 3.63</td>
@@ -424,7 +496,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.706844">71¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/crossword-x-1408/">Crossword X</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/crossword-x-1408/" data-game="1408">Crossword X</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.61">1 in 3.61</td>
@@ -432,7 +504,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.667757">67¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/cold-hard-cash-1424/">Cold Hard Cash</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/cold-hard-cash-1424/" data-game="1424">Cold Hard Cash</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.24">1 in 3.24</td>
@@ -440,7 +512,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.651686">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/winter-riches-1374/">Winter Riches</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/winter-riches-1374/" data-game="1374">Winter Riches</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.24">1 in 3.24</td>
@@ -448,7 +520,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.651574">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/legendary-crossword-1366/">Legendary Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/legendary-crossword-1366/" data-game="1366">Legendary Crossword</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="3.61">1 in 3.61</td>
@@ -456,7 +528,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.678724">68¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/lucky-5x-bingo-1341/">Lucky 5X Bingo</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/lucky-5x-bingo-1341/" data-game="1341">Lucky 5X Bingo</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.17">1 in 4.17</td>
@@ -464,7 +536,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.655448">66¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/treasure-hunt-1333/">Treasure Hunt</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/treasure-hunt-1333/" data-game="1333">Treasure Hunt</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.96">1 in 3.96</td>
@@ -472,7 +544,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.654405">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/slingo-moolah-1334/">Slingo® Moolah</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/slingo-moolah-1334/" data-game="1334">Slingo® Moolah</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="3.79">1 in 3.79</td>
@@ -480,7 +552,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.649176">65¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/30-000-montana-crossword-1411/">$30,000 Montana Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/30-000-montana-crossword-1411/" data-game="1411">$30,000 Montana Crossword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.03">1 in 4.03</td>
@@ -488,7 +560,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.619251">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/gold-silver-30-000-montana-crossword-1395/">Gold &amp; Silver $30,000 Montana Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/gold-silver-30-000-montana-crossword-1395/" data-game="1395">Gold &amp; Silver $30,000 Montana Crossword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.03">1 in 4.03</td>
@@ -496,7 +568,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.617125">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/the-30-000-montana-crossword-1380/">The $30,000 Montana Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/the-30-000-montana-crossword-1380/" data-game="1380">The $30,000 Montana Crossword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
   <td class="num" data-v="4.03">1 in 4.03</td>
@@ -504,7 +576,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.614782">61¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/grab-n-go-slingo-1397/">Grab-N-Go Slingo</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/grab-n-go-slingo-1397/" data-game="1397">Grab-N-Go Slingo</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="3.56">1 in 3.56</td>
@@ -512,7 +584,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.618338">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/money-bag-slingo-1378/">Money Bag Slingo®</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/money-bag-slingo-1378/" data-game="1378">Money Bag Slingo®</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="3.56">1 in 3.56</td>
@@ -520,7 +592,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.618908">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/pizza-party-slingo-1418/">Pizza Party Slingo®</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/pizza-party-slingo-1418/" data-game="1418">Pizza Party Slingo®</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="3.56">1 in 3.56</td>
@@ -528,7 +600,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.618414">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/wild-card-poker-1381/">Wild Card Poker</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/wild-card-poker-1381/" data-game="1381">Wild Card Poker</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="3.78">1 in 3.78</td>
@@ -536,7 +608,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.618251">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/big-bucks-bingo-1414/">Big Bucks Bingo</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/big-bucks-bingo-1414/" data-game="1414">Big Bucks Bingo</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.12">1 in 4.12</td>
@@ -544,7 +616,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.611819">61¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/cosmic-paylines-multiplier-1396/">Cosmic Paylines Multiplier</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/cosmic-paylines-multiplier-1396/" data-game="1396">Cosmic Paylines Multiplier</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="3.79">1 in 3.79</td>
@@ -552,7 +624,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.616393">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/fat-wallet-mt-fatwalle/">Fat Wallet</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/fat-wallet-mt-fatwalle/" data-game="MT-FATWALLE">Fat Wallet</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.17">1 in 4.17</td>
@@ -560,7 +632,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.616222">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/golden-riches-bingo-1369/">Golden Riches Bingo</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/golden-riches-bingo-1369/" data-game="1369">Golden Riches Bingo</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="25000">$25,000</td>
   <td class="num" data-v="4.2">1 in 4.20</td>
@@ -568,7 +640,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.600302">60¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/deluxe-super-hot-7s-1388/">Deluxe Super Hot 7's</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/deluxe-super-hot-7s-1388/" data-game="1388">Deluxe Super Hot 7's</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="17777">$17,777</td>
   <td class="num" data-v="3.92">1 in 3.92</td>
@@ -576,7 +648,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.573805">57¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/the-14-000-montana-crossword-1410/">The $14,000 Montana Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/the-14-000-montana-crossword-1410/" data-game="1410">The $14,000 Montana Crossword</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="14000">$14,000</td>
   <td class="num" data-v="4.7">1 in 4.70</td>
@@ -584,7 +656,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.579407">58¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/the-14-000-montana-crossword-1386/">The $14,000 Montana Crossword</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/the-14-000-montana-crossword-1386/" data-game="1386">The $14,000 Montana Crossword</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="14000">$14,000</td>
   <td class="num" data-v="4.7">1 in 4.70</td>
@@ -592,7 +664,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.580326">58¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bingo-frenzy-1354/">Bingo Frenzy</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bingo-frenzy-1354/" data-game="1354">Bingo Frenzy</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.62">1 in 4.62</td>
@@ -600,7 +672,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.618888">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bullfrog-bingo-1420/">Bullfrog Bingo</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bullfrog-bingo-1420/" data-game="1420">Bullfrog Bingo</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.38">1 in 4.38</td>
@@ -608,7 +680,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.579976">58¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bring-on-the-bingo-1399/">Bring On The Bingo</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bring-on-the-bingo-1399/" data-game="1399">Bring On The Bingo</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.38">1 in 4.38</td>
@@ -616,7 +688,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.578755">58¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bingo-blitz-1409/">Bingo Blitz</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bingo-blitz-1409/" data-game="1409">Bingo Blitz</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.65">1 in 4.65</td>
@@ -624,7 +696,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.581386">58¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/bonus-10x-multiplier-1362/">Bonus 10X Multiplier</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/bonus-10x-multiplier-1362/" data-game="1362">Bonus 10X Multiplier</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.17">1 in 4.17</td>
@@ -632,7 +704,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.615488">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/add-it-up-1370/">Add It Up</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/add-it-up-1370/" data-game="1370">Add It Up</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.52">1 in 4.52</td>
@@ -640,7 +712,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.614381">61¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/circuit-bucks-1393/">Circuit Bucks</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/circuit-bucks-1393/" data-game="1393">Circuit Bucks</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="12000">$12,000</td>
   <td class="num" data-v="4.04">1 in 4.04</td>
@@ -648,7 +720,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.581022">58¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/tic-tac-bonus-1385/">Tic Tac Bonus</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/tic-tac-bonus-1385/" data-game="1385">Tic Tac Bonus</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.95">1 in 3.95</td>
@@ -656,7 +728,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.586302">59¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/holiday-money-drop-1423/">Holiday Money Drop</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/holiday-money-drop-1423/" data-game="1423">Holiday Money Drop</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="4.11">1 in 4.11</td>
@@ -664,7 +736,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.572027">57¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/super-hot-7s-1387/">Super Hot 7's</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/super-hot-7s-1387/" data-game="1387">Super Hot 7's</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="7777">$7,777</td>
   <td class="num" data-v="4.86">1 in 4.86</td>
@@ -672,7 +744,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.53538">54¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/50-frenzy-1367/">$50 Frenzy</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/50-frenzy-1367/" data-game="1367">$50 Frenzy</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="5000">$5,000</td>
   <td class="num" data-v="4.11">1 in 4.11</td>
@@ -680,7 +752,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.613893">61¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/honey-money-1346/">Honey Money</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/honey-money-1346/" data-game="1346">Honey Money</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.88">1 in 4.88</td>
@@ -688,7 +760,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.574513">57¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/i-love-to-win-1417/">I Love To Win</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/i-love-to-win-1417/" data-game="1417">I Love To Win</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.67">1 in 4.67</td>
@@ -696,7 +768,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.53869">54¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/rake-it-in-1373/">Rake It In</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/rake-it-in-1373/" data-game="1373">Rake It In</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.67">1 in 4.67</td>
@@ -704,7 +776,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.56006">56¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/stocking-stuffer-1421/">Stocking Stuffer</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/stocking-stuffer-1421/" data-game="1421">Stocking Stuffer</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.3">1 in 4.30</td>
@@ -712,7 +784,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.533513">53¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/win-it-all-1406/">Win It All</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/win-it-all-1406/" data-game="1406">Win It All</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.69">1 in 4.69</td>
@@ -720,7 +792,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.537288">54¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/cherry-rush-1384/">Cherry Rush</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/cherry-rush-1384/" data-game="1384">Cherry Rush</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="4.73">1 in 4.73</td>
@@ -728,7 +800,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.530622">53¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/tic-tac-tripler-1358/">Tic-Tac Tripler</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/tic-tac-tripler-1358/" data-game="1358">Tic-Tac Tripler</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.87">1 in 4.87</td>
@@ -736,7 +808,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.590989">59¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/lucky-duck-1383/">Lucky Duck</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/lucky-duck-1383/" data-game="1383">Lucky Duck</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.14">1 in 4.14</td>
@@ -744,7 +816,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.528525">53¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/snow-bank-1422/">Snow Bank</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/snow-bank-1422/" data-game="1422">Snow Bank</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
@@ -752,7 +824,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.532806">53¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/tic-tac-toad-1405/">Tic Tac Toad</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/tic-tac-toad-1405/" data-game="1405">Tic Tac Toad</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.75">1 in 4.75</td>
@@ -760,7 +832,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.529462">53¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/show-me-500-1415/">Show Me $500</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/show-me-500-1415/" data-game="1415">Show Me $500</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.6">1 in 3.60</td>
@@ -768,7 +840,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.742117">74¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/2-000-000-extreme-cash-blowout-1312/">$2,000,000 Extreme Cash Blowout!</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/2-000-000-extreme-cash-blowout-1312/" data-game="1312">$2,000,000 Extreme Cash Blowout!</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="200">$200</td>
   <td class="num" data-v="7.87">1 in 7.87</td>
@@ -776,7 +848,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.77049">77¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/2-000-000-extreme-cash-blowout-1413/">$2,000,000 Extreme Cash Blowout</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/2-000-000-extreme-cash-blowout-1413/" data-game="1413">$2,000,000 Extreme Cash Blowout</a></td>
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="200">$200</td>
   <td class="num" data-v="8.2">1 in 8.20</td>
@@ -784,7 +856,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.72007">72¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/1-000-000-cash-blowout-1365/">$1,000,000 Cash Blowout!</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/1-000-000-cash-blowout-1365/" data-game="1365">$1,000,000 Cash Blowout!</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="7.69">1 in 7.69</td>
@@ -792,7 +864,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.749855">75¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/montana-scratch-offs/1-000-000-cash-blowout-1412/">$1,000,000 Cash Blowout!</a></td>
+  <td><a href="https://scratchwolf.com/montana-scratch-offs/1-000-000-cash-blowout-1412/" data-game="1412">$1,000,000 Cash Blowout!</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="8">1 in 8.00</td>
@@ -823,9 +895,12 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 <p>65 Montana Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Montana Lottery's own published data.</p>
 <h3>Which Montana scratch-off has the shortest overall odds?</h3>
 <p>2nd Edition Millionaire Maker has the shortest published overall odds in Montana, at 1 in 3.06. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
+<h3>Do Montana scratch-offs expire?</h3>
+<p>Yes. A prize can be claimed for 6 months after the announced end of the game, not from the day you bought the ticket. Check the last day for your game with the Montana Lottery.</p>
 <h3>How often are these Montana prize counts updated?</h3>
 <p>Every morning. ScratchWolf re-reads the Montana Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released.</p>
-<p class="more"><a href="https://scratchwolf.com/montana-scratch-offs/prizes-remaining/">See which Montana games still have their top prizes &rarr;</a></p>
+<p class="more"><a href="https://scratchwolf.com/montana-scratch-offs/prizes-remaining/">See which Montana games still have their top prizes &rarr;</a><br>
+<a href="https://scratchwolf.com/do-scratch-offs-expire/">How long you have to claim a prize, by state &rarr;</a></p>
 <h2>By ticket price</h2>
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
 effect, though not the strongest signal. Pick a tier to see every Montana game at that
@@ -848,5 +923,6 @@ promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
 <p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
+<nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=MT" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="MT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=MT" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="MT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=MT" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="MT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=MT" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="MT"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>
 </html>

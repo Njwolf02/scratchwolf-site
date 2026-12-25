@@ -10,10 +10,11 @@
 // Without JavaScript the form submits as a plain GET to the app's sign-in (/app/login?state=xx).
 //
 // Events, each counted once for one thing (none is ever summed with another):
-//   email_signup_submit  the code was sent — state, page_type, and game_number on a game page
+//   email_signup_submit  the code was sent — state, page_type
+//   game_watch_submit    a game page's confirm email was sent — the same plus game_number
 //   email_signup_error   a failure the visitor saw, by step and reason
 //   login / sign_up      the code was confirmed (sign_up only for a new account)
-//   game_tracked         the game joined the account's tracked list — method signup or one_tap
+//   game_tracked         the game joined the account's tracked list — method one_tap (signup until 2026-12-24)
 //   track_limit_shown    a free account already tracking 3 was offered Premium for this one
 //   track_dock_click     the bar pinned to the bottom of a phone screen was tapped
 (function () {
@@ -22,8 +23,8 @@
 
   var state = form.getAttribute('data-state');
   var stateName = form.getAttribute('data-name');
-  // Set only on a GAME page: after sign-up the game joins the account's tracked list, and its alerts
-  // are emailed whatever the tier (free accounts track 3 — NotificationPolicy / TrackedGames).
+  // Set only on a GAME page. A new visitor gets emails about this one game, without an account: the server sends a
+  // confirm link and stores nothing until it is used. A signed-in one adds the game to their tracked list.
   var game = form.getAttribute('data-game');
   var gameName = form.getAttribute('data-game-name');
   var api = form.getAttribute('data-api');
@@ -149,7 +150,7 @@
         ? 'Your daily email stays set to ' + homeState + ' — you can change it in Settings.'
         : 'Your first ' + stateName + ' email arrives tomorrow morning, and new accounts have Premium free for 14 days. If it lands in Promotions, drag it to Primary so you see it.';
     form.appendChild(line((status === 'ok' || status === 'already'
-      ? 'We’ll email you the morning it loses a top prize or starts running low.' + premiumNote(me, result.count) + ' '
+      ? 'We’ll email you when its top prizes change or it starts running low.' + premiumNote(me, result.count) + ' '
       : status === 'failed'
         ? 'We could not add this game to your tracked list just now — tap the star on its page in the app. '
         : '') + daily));
@@ -158,12 +159,28 @@
       : appLink(app + '/?state=' + state.toLowerCase(), 'See today’s ' + stateName + ' picks now →', 'signup_done'));
   }
 
-  function requestCode() {
+  function readAddress() {
     address = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) { say('Enter a valid email address.'); failed('email', 'invalid_email'); email.focus(); return; }
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return true;
+    say('Enter a valid email address.');
+    failed('email', 'invalid_email');
+    email.focus();
+    return false;
+  }
+  function refused(r) {
+    say(r.data.message || 'Something went wrong. Please try again.');
+    failed('email', 'api_' + (r.data.code || 'error'));
+  }
+  function unreachable(stepName) {
+    say('Could not reach ScratchWolf. Check your connection and try again.');
+    failed(stepName, 'network');
+  }
+
+  function requestCode() {
+    if (!readAddress()) return;
     busy(true, 'Sending…');
     call('POST', '/v1/auth/request-link', { email: address, state: state }).then(function (r) {
-      if (!r.ok) { say(r.data.message || 'Something went wrong. Please try again.'); failed('email', 'api_' + (r.data.code || 'error')); return; }
+      if (!r.ok) return refused(r);
       track('email_signup_submit', about());
       step = 'code';
       email.readOnly = true;
@@ -172,16 +189,35 @@
       say('We emailed a 6-digit code to ' + address + '. Type it here, or tap the link in that email.');
       code.focus();
     }).catch(function () {
-      say('Could not reach ScratchWolf. Check your connection and try again.');
-      failed('email', 'network');
+      unreachable('email');
     }).then(function () { busy(false); });
+  }
+
+  function askAboutGame() {
+    if (!readAddress()) return;
+    busy(true, 'Sending…');
+    call('POST', '/v1/alerts/watch', { email: address, state: state, game: game }).then(function (r) {
+      busy(false);
+      if (!r.ok) return refused(r);
+      track('game_watch_submit', about());
+      finished = true;
+      syncDock();
+      while (form.firstChild) form.removeChild(form.firstChild);
+      var title = document.createElement('b');
+      title.textContent = 'One more step: check your inbox.';
+      form.appendChild(title);
+      form.appendChild(line('We sent ' + address + ' a link. Tap Confirm in that email and we’ll email you about ' + gameName + ', and nothing else. Not there? Look in spam or Promotions.'));
+      form.appendChild(appLink(gameUrl(), 'See ' + gameName + '’s Buy Score →', 'signup_done'));
+    }).catch(function () {
+      busy(false);
+      unreachable('email');
+    });
   }
 
   // Adds this page's game to the account's favorites, the list alerts are matched against. The app
   // writes favorites as "<STATE>-<row id>", so the row id is looked up by the state's game number.
   // Resolves to { status: ok | already | full | failed, count: games tracked afterwards }.
-  function trackGame(me, method) {
-    if (!game) return Promise.resolve(null);
+  function trackGame(me) {
     return call('GET', '/v1/games/' + state.toLowerCase() + '/' + encodeURIComponent(game)).then(function (g) {
       var row = g.ok ? (g.data.data || g.data) : null;
       if (!row || !row.id) return { status: 'failed' };
@@ -193,7 +229,7 @@
       if (!me.isPremium && favorites.length >= FREE_TRACKED) return { status: 'full', count: favorites.length };
       return call('PUT', '/v1/me/settings', { favorites: favorites.concat([key]) }).then(function (r) {
         if (!r.ok) return { status: 'failed' };
-        track('game_tracked', about({ method: method }));
+        track('game_tracked', about({ method: 'one_tap' }));
         return { status: 'ok', count: favorites.length + 1 };
       });
     }).catch(function () { return { status: 'failed' }; });
@@ -217,13 +253,11 @@
         return setHome.then(function (saved) {
           var stateNotSaved = !!saved && !saved.ok;
           if (stateNotSaved) failed('state', 'api_' + (saved.data.code || 'error'));
-          return (me.ok ? trackGame(data, 'signup') : Promise.resolve(game ? { status: 'failed' } : null))
-            .then(function (result) { done(result, data, true, home, stateNotSaved); });
+          done(null, data, true, home, stateNotSaved);
         });
-      }).catch(function () { done(game ? { status: 'failed' } : null, {}, true, null); });
+      }).catch(function () { done(null, {}, true, null); });
     }).catch(function () {
-      say('Could not reach ScratchWolf. Check your connection and try again.');
-      failed('code', 'network');
+      unreachable('code');
       busy(false);
     });
   }
@@ -239,18 +273,20 @@
     email.hidden = true;
     var label = form.querySelector('label[for=signup-email]');
     if (label) label.hidden = true;
+    button.textContent = 'Track this game';
     say('You’re signed in' + (me.email ? ' as ' + me.email : '') + '. One tap tracks this game.');
   }
 
   function trackSignedIn() {
     busy(true, 'Adding…');
-    trackGame(signedIn, 'one_tap').then(function (result) { done(result, signedIn, false, signedIn.favoriteState); });
+    trackGame(signedIn).then(function (result) { done(result, signedIn, false, signedIn.favoriteState); });
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (button.disabled) return;
     if (step === 'signed_in') trackSignedIn();
+    else if (game) askAboutGame();
     else if (step === 'email') requestCode();
     else confirmCode();
   });
@@ -264,16 +300,22 @@
   // The phone bar pinned to the bottom of a game page (trackDock in lib/layout.mjs). Shown only while
   // the box itself is off screen, and never again once the game is tracked or the bar is dismissed.
   var dock = document.querySelector('.track-dock');
-  var finished = false, boxVisible = true, dismissed = false;
+  var finished = false, boxVisible = true, scoreVisible = false, dismissed = false;
   function syncDock() {
     if (!dock) return;
-    var show = !dismissed && !finished && !boxVisible;
+    var show = !dismissed && !finished && !boxVisible && !scoreVisible;
     dock.hidden = !show;
     document.body.classList.toggle('has-dock', show);
   }
   if (dock && 'IntersectionObserver' in window) {
     try { dismissed = sessionStorage.getItem('sw-track-dock') === 'closed'; } catch (e) { dismissed = false; }
     new IntersectionObserver(function (entries) { boxVisible = entries[0].isIntersecting; syncDock(); }).observe(form);
+    // The bar would cover the Buy Score button at the bottom of a phone's first screen, so it waits until that is off screen.
+    var score = document.querySelector('.score-box');
+    if (score) {
+      scoreVisible = true;
+      new IntersectionObserver(function (entries) { scoreVisible = entries[0].isIntersecting; syncDock(); }).observe(score);
+    }
     dock.querySelector('[data-dock-go]').addEventListener('click', function (e) {
       e.preventDefault();
       track('track_dock_click', about());
