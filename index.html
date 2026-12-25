@@ -101,7 +101,7 @@
     .proofgrid b { font-size:27px; color:#34d399; line-height:1.1; }
     .proofgrid span { font-size:14px; color:#c3cede; line-height:1.45; }
     .proofnote { margin:24px 0 0; font-size:14px; color:#c3cede; max-width:64ch; }
-    .fresh { display:inline-block; margin:0 0 14px; font-size:13px; font-weight:600;
+    .fresh { display:inline-block; margin:14px 0; font-size:13px; font-weight:600;
       color:var(--fresh-fg); background:var(--fresh-bg); border-radius:99px; padding:5px 12px; }
     .fresh::before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%;
       background:var(--green); margin-right:7px; vertical-align:middle; }
@@ -127,7 +127,7 @@
     .states a:hover { color: var(--green); }
     .phone { flex: 0 0 280px; margin: 0 auto; }
     .phone .frame { border: 10px solid var(--navy); border-radius: 38px; overflow: hidden; box-shadow: 14px 14px 0 rgba(15,23,42,.08); }
-    .phone img { display: block; width: 100%; }
+    .phone img { display: block; width: 100%; height: auto; }
     .phone figcaption { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
     .rule { border: 0; border-top: 1px solid var(--rule); margin: 44px 0 0; }
     section { padding: 56px 0; }
@@ -249,7 +249,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <!-- The h1 says what the page IS, in the words people search ("top prizes left"); the hook is the
              kicker. #687's title freeze did not bring impressions back (verdict 2026-11-29), so the
              <title> now names what the site does: stable, no counts or dates. -->
-        <div class="kicker">Some games are still sold after their top prizes are gone. We check.</div>
+        <div class="kicker">Some games stay listed with no top prizes left. We check.</div>
         <h1>See which scratch-offs still have top prizes left.</h1>
         <p class="sub">Prizes remaining and ticket value for 43 states and D.C., updated every morning.</p>
         <p class="sub">That is every state that sells scratch-offs. Each game gets a Buy
@@ -271,11 +271,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
             if(g&&g.state){for(var i=0;i<s.options.length;i++)if(s.options[i].value===g.state){s.selectedIndex=i;break;}}
           }).catch(function(){});})();
         </script>
-        <span class="badge-note">Or <a href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="home_hero">open the free app</a> for today’s Wolf Pick and AI Watch &middot; <a href="https://scratchwolf.com/mobile-app/">iOS &amp; Android coming soon</a></span>
+        <span class="badge-note">Or <a href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="home_hero">open the free app</a> for today’s Wolf Pick and AI Watch &middot; <a href="https://scratchwolf.com/mobile-app/">Put it on your home screen</a></span>
       </div>
       <figure class="phone">
-        <div class="frame"><img src="/assets/app-screen.png" alt="ScratchWolf game analysis screen showing a value score of 79 for a Kentucky scratch-off" /></div>
-        <figcaption>Actual app: a $5 Kentucky game, scored 79/100.</figcaption>
+        <div class="frame"><img src="/assets/app-game-page.webp" width="585" height="1266" alt="A game’s page in the ScratchWolf app: Mega Cash, a $20 Kentucky scratch-off, with a Buy Score of 99" /></div>
+        <figcaption>The app on December 24, 2026: a $20 Kentucky game, scored 99 out of 100.</figcaption>
       </figure>
     </div>
     <div class="wrap"><hr class="rule" /></div>
