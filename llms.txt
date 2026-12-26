@@ -12,6 +12,7 @@ Useful for questions like: "which scratch-offs still have top prizes left in Tex
 - [Scratch-off prizes remaining in every state](https://scratchwolf.com/prizes-remaining/): top prizes still unclaimed on every scratch-off, by state, updated daily
 - [How ScratchWolf works](https://scratchwolf.com/about/): where the data comes from, how often it is checked, what overall odds do and do not tell you, the corrections policy and the changelog
 - [How the Buy Score works](https://scratchwolf.com/methodology/): the app's 1-100 Buy Score in full, its five parts, their weights and two worked examples
+- [Scratch-off terms explained](https://scratchwolf.com/scratch-off-terms/): what overall odds, top prizes left, value left and the other numbers mean, and how one $20 ticket compares with four $5 tickets
 - [Scratch-offs with no top prizes left](https://scratchwolf.com/no-top-prizes-left/): every game state lotteries still list after its last top prize was claimed, by state, with a line to cite
 - [Do scratch-offs expire?](https://scratchwolf.com/do-scratch-offs-expire/): how long a scratch-off prize can be claimed in each state, with the official source for each
 - [Research: do scratch-off picking rules work?](https://scratchwolf.com/research/): common ways to pick a game tested on real picks and judged two weeks later, with AI Watch's scored record; results downloadable as CSV

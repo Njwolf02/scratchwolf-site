@@ -174,6 +174,7 @@ button.appbtn:disabled{opacity:.6;cursor:wait}
 .score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
 .score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.appbar .plain:hover,.appbar .score-result a:hover{background:none}   /* text links, not buttons */
 .score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
 .score-offer p{margin-bottom:12px}
 .score-offer .note{margin:8px 0 0}
@@ -272,8 +273,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div><dt>Payout at launch</dt><dd>69¢ per $1</dd></div>
   <div><dt>On sale since</dt><dd>December 9, 2024</dd></div>
   <div><dt>Last day to claim a prize</dt><dd>February 4, 2027</dd></div>
+  <div><dt>Tickets printed</dt><dd>about 2,500,000</dd></div>
 </dl>
-<p class="note">Odds to beat the ticket price come from the printed odds of each prize above the ticket price. Payout at launch is the prize money the whole print run pays per $1 of tickets, from the Colorado Lottery’s printed prize table. It describes the game as printed, not what is left today.</p>
+<p class="note">Odds to beat the ticket price come from the printed odds of each prize above the ticket price. Payout at launch is the prize money the whole print run pays per $1 of tickets, from the Colorado Lottery’s printed prize table. It describes the game as printed, not what is left today. The Colorado Lottery does not publish how many tickets it printed here, so we work out about how many from its prize counts and odds.</p>
 
 <form id="track" class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="CO" data-name="Colorado" data-api="/api" data-app="https://scratchwolf.com/app" data-game="2859" data-game-name="Denver Nuggets">
   <b>Email me when Denver Nuggets’s top prizes change</b>
@@ -291,7 +293,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <p class="signup-msg" role="status" aria-live="polite"></p>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
-<p class="note"><a href="https://scratchwolf.com/methodology/">How the Buy Score is worked out</a>: what goes into it, how much each part counts, and a worked example.</p>
+<p class="note"><a href="https://scratchwolf.com/scratch-off-terms/">What do these numbers mean?</a> &middot; <a href="https://scratchwolf.com/methodology/">How the Buy Score is worked out</a></p>
 <h2>Prizes remaining by tier</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Prizes by tier"><table><thead><tr><th>Prize</th><th class="num">Remaining</th><th class="num">Originally printed</th></tr></thead>
 <tbody><tr>
@@ -386,7 +388,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/scratch-off-terms/">Scratch-off terms</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 <nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=CO" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="CO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=CO" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="CO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=CO" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="CO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=CO" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="CO"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>

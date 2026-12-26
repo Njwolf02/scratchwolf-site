@@ -174,6 +174,7 @@ button.appbtn:disabled{opacity:.6;cursor:wait}
 .score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
 .score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.appbar .plain:hover,.appbar .score-result a:hover{background:none}   /* text links, not buttons */
 .score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
 .score-offer p{margin-bottom:12px}
 .score-offer .note{margin:8px 0 0}
@@ -224,7 +225,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Wisconsin scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 64 active Wisconsin Lottery scratch-off games.","url":"https://scratchwolf.com/wisconsin-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Wisconsin scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"64 Wisconsin Lottery scratch-off games are currently active, at 10 different ticket prices. ScratchWolf recounts every one of them each morning from the Wisconsin Lottery's own published data."}},{"@type":"Question","name":"Which Wisconsin scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"REINDEER COUNTDOWN has the shortest published overall odds in Wisconsin, at 1 in 2.8. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Wisconsin scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"17 Wisconsin games are still listed with every advertised top prize already claimed: OPAL, $1,000,000 CROSSWORD, MYSTERY PRIZE CROSSWORD, CASHTASTIC, CROSSWORD TIME, and 12 more. They are listed in full above."}},{"@type":"Question","name":"Do Wisconsin scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 180 days after the game’s end date, not from the day you bought the ticket. Check the last day for your game with the Wisconsin Lottery."}},{"@type":"Question","name":"How often are these Wisconsin prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Wisconsin Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Wisconsin"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Wisconsin scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 64 active Wisconsin Lottery scratch-off games.","url":"https://scratchwolf.com/wisconsin-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-26","dateModified":"2026-12-26"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Wisconsin scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"64 Wisconsin Lottery scratch-off games are currently active, at 10 different ticket prices. ScratchWolf recounts every one of them each morning from the Wisconsin Lottery's own published data."}},{"@type":"Question","name":"Which Wisconsin scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"REINDEER COUNTDOWN has the shortest published overall odds in Wisconsin, at 1 in 2.8. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Wisconsin scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"17 Wisconsin games are still listed with every advertised top prize already claimed: OPAL, $1,000,000 CROSSWORD, MYSTERY PRIZE CROSSWORD, CASHTASTIC, CROSSWORD TIME, and 12 more. They are listed in full above."}},{"@type":"Question","name":"Do Wisconsin scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 180 days after the game’s end date, not from the day you bought the ticket. Check the last day for your game with the Wisconsin Lottery."}},{"@type":"Question","name":"How often are these Wisconsin prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Wisconsin Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Wisconsin"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -240,11 +241,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-25">December 25, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-26">December 26, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Wisconsin</p>
 <h1>Wisconsin Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-25">December 25, 2026</time>:</b> 64 Wisconsin Lottery scratch-offs are on sale, from $0.5 to $50. The Wisconsin Lottery publishes how many top prizes are left for 63 of them, and 17 are still listed with every top prize gone. The biggest top prize still unclaimed is $2,000,000, on MILLIONAIRE MAKER.</p>
+<p class="lead"><b>As of <time datetime="2026-12-26">December 26, 2026</time>:</b> 64 Wisconsin Lottery scratch-offs are on sale, from $0.5 to $50. The Wisconsin Lottery publishes how many top prizes are left for 63 of them, and 17 are still listed with every top prize gone. The biggest top prize still unclaimed is $2,000,000, on MILLIONAIRE MAKER.</p>
 <div class="appbar score-box" data-state="WI" data-name="Wisconsin" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Wisconsin game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -335,7 +336,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <details name="ticket-price">
 <summary><b>$30</b> 4 games</summary>
 <ul class="best-list">
-  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/wisconsin-scratch-offs/500-000-crossword-2812/">$500,000 Crossword</a> <span class="gnum">#2812</span> and <a href="https://scratchwolf.com/wisconsin-scratch-offs/mystery-prize-crossword-2782/">MYSTERY PRIZE CROSSWORD</a> <span class="gnum">#2782</span>
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/wisconsin-scratch-offs/500-000-crossword-2812/">$500,000 CROSSWORD</a> <span class="gnum">#2812</span> and <a href="https://scratchwolf.com/wisconsin-scratch-offs/mystery-prize-crossword-2782/">MYSTERY PRIZE CROSSWORD</a> <span class="gnum">#2782</span>
   <span class="best-fig">1 in 8.0</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/wisconsin-scratch-offs/mega-fortune-2788/">MEGA FORTUNE</a> <span class="gnum">#2788</span>
   <span class="best-fig">$1,000,000, 1 of 2 left</span></li>
@@ -371,10 +372,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="sub">All 64 active Wisconsin Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 3 Wisconsin games likely to lose a top prize in the next two weeks. The app shows the top one free. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="WI">Premium shows all 3 →</a></p>
+  <p><b>AI Watch</b> is flagging 5 Wisconsin games likely to lose a top prize in the next two weeks. The app shows the top one free. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="WI">Premium shows all 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=WI" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="WI">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 18, AI Watch flagged 5 Wisconsin games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 26 and December 11, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 19, AI Watch flagged 7 Wisconsin games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 27 and December 12, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="WI" data-name="Wisconsin" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>17 Wisconsin scratch-offs are still listed with every top prize gone. Know which before you buy.</b>
@@ -448,7 +449,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.765418">77¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/500-000-crossword-2812/" data-game="2812">$500,000 Crossword</a></td>
+  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/500-000-crossword-2812/" data-game="2812">$500,000 CROSSWORD</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.1">1 in 3.1</td>
@@ -568,7 +569,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.745911">75¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/holiday-777s-2804/" data-game="2804">HOLIDAY 777S</a></td>
+  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/holiday-777s-2804/" data-game="2804">HOLIDAY 777'S</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="77000">$77,000</td>
   <td class="num" data-v="3.8">1 in 3.8</td>
@@ -888,7 +889,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.617284">62¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/50s-100s-explosion-2757/" data-game="2757">$50'S &amp; $100's EXPLOSION</a></td>
+  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/50s-100s-explosion-2757/" data-game="2757">$50S &amp; $100S EXPLOSION</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="9.4">1 in 9.4</td>
@@ -896,7 +897,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.690476">69¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/gone-fishin-2752/" data-game="2752">GONE FISHIN'</a></td>
+  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/gone-fishin-2752/" data-game="2752">GONE FISHIN</a></td>
   <td class="num" data-v="0.5">$0.50</td>
   <td class="num" data-v="75">$75</td>
   <td class="num" data-v="4.4">1 in 4.4</td>
@@ -904,7 +905,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.625">63¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/frosty-50s-2801/" data-game="2801">FROSTY 50S</a></td>
+  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/frosty-50s-2801/" data-game="2801">FROSTY $50'S</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="4.2">1 in 4.2</td>
@@ -1027,7 +1028,7 @@ Wisconsin Lottery's own prize counts — worth checking before you hand over the
   <td class="num">0 of 4</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/gone-fishin-2752/">GONE FISHIN'</a> <span class="gnum">#2752</span></td>
+  <td><a href="https://scratchwolf.com/wisconsin-scratch-offs/gone-fishin-2752/">GONE FISHIN</a> <span class="gnum">#2752</span></td>
   <td class="num">$0.50</td>
   <td class="num">$75</td>
   <td class="num">0 of 1</td>
@@ -1037,7 +1038,7 @@ Wisconsin Lottery's own prize counts — worth checking before you hand over the
 </div>
 
 <h2>What changed in Wisconsin this week</h2>
-<p>In the last seven days, 10 Wisconsin scratch-offs lost at least one top prize, and 2 lost their last one but are still listed. 3 new games went on sale.</p>
+<p>In the last seven days, 10 Wisconsin scratch-offs lost at least one top prize, and 2 lost their last one but are still listed.</p>
 <ul>
   <li><a href="https://scratchwolf.com/wisconsin-scratch-offs/fast-doubler-2786/">FAST DOUBLER</a> <span class="gnum">#2786</span>: 1 top prize claimed, 0 of 3 left</li>
   <li><a href="https://scratchwolf.com/wisconsin-scratch-offs/chilly-bills-2799/">CHILLY BILLS</a> <span class="gnum">#2799</span>: 1 top prize claimed, 1 of 2 left</li>
@@ -1069,7 +1070,7 @@ Wisconsin Lottery's own prize counts — worth checking before you hand over the
 effect, though not the strongest signal. Pick a tier to see every Wisconsin game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/wisconsin-scratch-offs/1-dollar/">$1 <span>(7)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/2-dollar/">$2 <span>(8)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/3-dollar/">$3 <span>(6)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/5-dollar/">$5 <span>(15)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/10-dollar/">$10 <span>(8)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/20-dollar/">$20 <span>(10)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/30-dollar/">$30 <span>(4)</span></a><a href="https://scratchwolf.com/wisconsin-scratch-offs/50-dollar/">$50 <span>(4)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Wisconsin scratch-offs: top prizes remaining and odds. Data as of December 25, 2026. https://scratchwolf.com/wisconsin-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Wisconsin scratch-offs: top prizes remaining and odds. Data as of December 26, 2026. https://scratchwolf.com/wisconsin-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fwisconsin-scratch-offs%2F">Tell us →</a></p>
 
@@ -1084,7 +1085,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/scratch-off-terms/">Scratch-off terms</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 <nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=WI" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="WI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=WI" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="WI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=WI" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="WI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=WI" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="WI"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>

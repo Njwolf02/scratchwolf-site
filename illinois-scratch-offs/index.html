@@ -174,6 +174,7 @@ button.appbtn:disabled{opacity:.6;cursor:wait}
 .score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
 .score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.appbar .plain:hover,.appbar .score-result a:hover{background:none}   /* text links, not buttons */
 .score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
 .score-offer p{margin-bottom:12px}
 .score-offer .note{margin:8px 0 0}
@@ -224,7 +225,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Illinois scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 55 active Illinois Lottery scratch-off games.","url":"https://scratchwolf.com/illinois-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Illinois scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"55 Illinois Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Illinois Lottery's own published data."}},{"@type":"Question","name":"Which Illinois scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$1,000,000 Crossword 50X has the shortest published overall odds in Illinois, at 1 in 2.96. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Illinois scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"1 Illinois game is still listed with every advertised top prize already claimed: Loteria™. They are listed in full above."}},{"@type":"Question","name":"How often are these Illinois prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Illinois Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Illinois"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Illinois scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 53 active Illinois Lottery scratch-off games.","url":"https://scratchwolf.com/illinois-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-26","dateModified":"2026-12-26"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Illinois scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"53 Illinois Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Illinois Lottery's own published data."}},{"@type":"Question","name":"Which Illinois scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"$1,000,000 Crossword 50X has the shortest published overall odds in Illinois, at 1 in 2.96. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Illinois scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"1 Illinois game is still listed with every advertised top prize already claimed: Loteria™. They are listed in full above."}},{"@type":"Question","name":"How often are these Illinois prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Illinois Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Illinois"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -240,11 +241,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-25">December 25, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-26">December 26, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Illinois</p>
 <h1>Illinois Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-25">December 25, 2026</time>:</b> Of the 49 Illinois games with a firm value-left figure, $3 Million Vault ($20) has the most value left per $1, at 88¢. 55 Illinois Lottery scratch-offs are on sale, from $1 to $50. The Illinois Lottery publishes how many top prizes are left for every one of them, and 1 is still listed with every top prize gone. The biggest top prize still unclaimed is $6,000,000, on $10,000,000 Bankroll.</p>
+<p class="lead"><b>As of <time datetime="2026-12-26">December 26, 2026</time>:</b> Of the 49 Illinois games with a firm value-left figure, $3 Million Vault ($20) has the most value left per $1, at 88¢. 53 Illinois Lottery scratch-offs are on sale, from $1 to $50. The Illinois Lottery publishes how many top prizes are left for every one of them, and 1 is still listed with every top prize gone. The biggest top prize still unclaimed is $6,000,000, on $10,000,000 Bankroll.</p>
 <div class="appbar score-box" data-state="IL" data-name="Illinois" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Illinois game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -319,14 +320,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=IL&amp;price=5" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="IL">See every $5 Illinois ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$10</b> Treemendous Cash <span>80¢ left per $1</span></summary>
+<summary><b>$10</b> Treemendous Cash <span>81¢ left per $1</span></summary>
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/illinois-scratch-offs/treemendous-cash-7678/">Treemendous Cash</a> <span class="gnum">#7678</span>
-  <span class="best-fig">80¢ of prizes left per $1</span></li>
+  <span class="best-fig">81¢ of prizes left per $1</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/illinois-scratch-offs/diamonds-7650/">Diamonds</a> <span class="gnum">#7650</span>
   <span class="best-fig">$1,200,000, 1 of 3 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/illinois-scratch-offs/10-dollar/">All 13 $10 Illinois games</a></p>
+<p class="note"><a href="https://scratchwolf.com/illinois-scratch-offs/10-dollar/">All 12 $10 Illinois games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=IL&amp;price=10" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="IL">See every $10 Illinois ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
@@ -348,7 +349,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <li>Biggest top prize left: <a href="https://scratchwolf.com/illinois-scratch-offs/5-000-000-jackpot-7670/">$5,000,000 Jackpot</a> <span class="gnum">#7670</span>
   <span class="best-fig">$3,000,000, 3 of 3 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/illinois-scratch-offs/30-dollar/">All 5 $30 Illinois games</a></p>
+<p class="note"><a href="https://scratchwolf.com/illinois-scratch-offs/30-dollar/">All 4 $30 Illinois games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=IL&amp;price=30" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="IL">See every $30 Illinois ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
@@ -371,13 +372,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <span class="best-fig">$3 · its $80,000 top prize is gone</span></li>
 </ul>
 </section>
-<p class="sub">All 55 active Illinois Lottery scratch-off games, with top prizes still
+<p class="sub">All 53 active Illinois Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 7 Illinois games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="IL">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 9 Illinois games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="IL">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=IL" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="IL">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 18, AI Watch flagged 8 Illinois games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 26 and December 11, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 19, AI Watch flagged 6 Illinois games; 0 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 27 and December 12, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="IL" data-name="Illinois" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>1 Illinois scratch-off is still listed with every top prize gone. Know which before you buy.</b>
@@ -397,7 +398,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 <p class="note">Sort by price, top prize, overall odds, top prizes left or payout at launch with the column headings. Payout at launch is the prize money each game's whole print run pays per $1, from the Illinois Lottery's printed prize table. A dash is a figure the Illinois Lottery does not publish, or one its table cannot prove; it always sorts last.</p>
-<div class="table-wrap later" style="contain-intrinsic-size:auto 4016px">
+<div class="table-wrap later" style="contain-intrinsic-size:auto 3872px">
 <table data-sortable>
 <thead><tr><th data-sort="text">Game</th><th class="num" data-sort="num">Price</th><th class="num" data-sort="num" data-first="desc">Top prize</th>
 <th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th><th class="num" data-sort="num" data-first="desc">Payout at launch</th></tr></thead>
@@ -547,20 +548,20 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.750646">75¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/illinois-scratch-offs/money-match-7659/" data-game="7659">Money Match</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="600000">$600,000</td>
-  <td class="num" data-v="3.65">1 in 3.65</td>
-  <td class="num" data-v="1">1 of 3</td>
-  <td class="num" data-v="0.749224">75¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/illinois-scratch-offs/liquid-assets-7672/" data-game="7672">Liquid Assets</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="600000">$600,000</td>
   <td class="num" data-v="3.85">1 in 3.85</td>
   <td class="num" data-v="1">1 of 3</td>
   <td class="num" data-v="0.749916">75¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/illinois-scratch-offs/money-match-7659/" data-game="7659">Money Match</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="600000">$600,000</td>
+  <td class="num" data-v="3.65">1 in 3.65</td>
+  <td class="num" data-v="1">1 of 3</td>
+  <td class="num" data-v="0.749224">75¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/illinois-scratch-offs/sapphire-10s-7654/" data-game="7654">Sapphire 10s</a></td>
@@ -641,14 +642,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3.86">1 in 3.86</td>
   <td class="num" data-v="1">1 of 3</td>
   <td class="num" data-v="0.722075">72¢</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/illinois-scratch-offs/250-000-crossword-7587/" data-game="7587">$250,000 CROSSWORD</a></td>
-  <td class="num" data-v="10">$10</td>
-  <td class="num" data-v="250000">$250,000</td>
-  <td class="num" data-v="">—</td>
-  <td class="num" data-v="6">6 of 32</td>
-  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/illinois-scratch-offs/7x-bingo-multiplier-7658/" data-game="7658">7X Bingo Multiplier</a></td>
@@ -795,14 +788,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.790826">79¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/illinois-scratch-offs/blowout-x-7599/" data-game="7599">BLOWOUT X</a></td>
-  <td class="num" data-v="30">$30</td>
-  <td class="num" data-v="3000">$3,000</td>
-  <td class="num" data-v="6.61">1 in 6.61</td>
-  <td class="num" data-v="296">296 of 1707</td>
-  <td class="num" data-v="">—</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/illinois-scratch-offs/7-11-21-7643/" data-game="7643">7-11-21</a></td>
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="3000">$3,000</td>
@@ -831,7 +816,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="9.49">1 in 9.49</td>
-  <td class="num" data-v="3516">3516 of 13160</td>
+  <td class="num" data-v="3507">3507 of 13160</td>
   <td class="num" data-v="0.750263">75¢</td>
 </tr>
 <tr>
@@ -839,7 +824,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.4">1 in 4.40</td>
-  <td class="num" data-v="57">57 of 175</td>
+  <td class="num" data-v="53">53 of 175</td>
   <td class="num" data-v="0.663271">66¢</td>
 </tr>
 </tbody>
@@ -872,14 +857,14 @@ Illinois Lottery's own prize counts — worth checking before you hand over the 
 </div>
 
 <h2>What changed in Illinois this week</h2>
-<p>In the last seven days, 10 Illinois scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 8 Illinois scratch-offs lost at least one top prize.</p>
 <ul>
   <li><a href="https://scratchwolf.com/illinois-scratch-offs/1-000-000-crossword-50x-7665/">$1,000,000 Crossword 50X</a> <span class="gnum">#7665</span>: 1 top prize claimed, 3 of 5 left</li>
   <li><a href="https://scratchwolf.com/illinois-scratch-offs/galaxy-blast-7669/">Galaxy Blast</a> <span class="gnum">#7669</span>: 1 top prize claimed, 2 of 3 left</li>
-  <li><a href="https://scratchwolf.com/illinois-scratch-offs/2027-7684/">2027</a> <span class="gnum">#7684</span>: 1 top prize claimed, 2 of 4 left</li>
-  <li><a href="https://scratchwolf.com/illinois-scratch-offs/ultimate-blowout-7683/">Ultimate Blowout</a> <span class="gnum">#7683</span>: 11 top prizes claimed, 406 of 540 left</li>
-  <li><a href="https://scratchwolf.com/illinois-scratch-offs/7-11-21-7643/">7-11-21</a> <span class="gnum">#7643</span>: 2 top prizes claimed, 6 of 75 left</li>
-</ul><p class="note">The 5 biggest top prizes of 10 Illinois games that lost one.</p>
+  <li><a href="https://scratchwolf.com/illinois-scratch-offs/ultimate-blowout-7683/">Ultimate Blowout</a> <span class="gnum">#7683</span>: 9 top prizes claimed, 406 of 540 left</li>
+  <li><a href="https://scratchwolf.com/illinois-scratch-offs/blowout-x-7653/">Blowout X</a> <span class="gnum">#7653</span>: 15 top prizes claimed, 646 of 1,513 left</li>
+  <li><a href="https://scratchwolf.com/illinois-scratch-offs/7-11-21-7682/">7-11-21®</a> <span class="gnum">#7682</span>: 1 top prize claimed, 73 of 75 left</li>
+</ul><p class="note">The 5 biggest top prizes of 8 Illinois games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=IL" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="IL">
   <b>See which of these are actually worth buying</b>
@@ -888,7 +873,7 @@ Illinois Lottery's own prize counts — worth checking before you hand over the 
 </a>
 <h2>Illinois scratch-offs — common questions</h2>
 <h3>How many Illinois scratch-off games are on sale right now?</h3>
-<p>55 Illinois Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Illinois Lottery's own published data.</p>
+<p>53 Illinois Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Illinois Lottery's own published data.</p>
 <h3>Which Illinois scratch-off has the shortest overall odds?</h3>
 <p>$1,000,000 Crossword 50X has the shortest published overall odds in Illinois, at 1 in 2.96. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
 <h3>Which Illinois scratch-offs have no top prizes left?</h3>
@@ -901,8 +886,8 @@ Illinois Lottery's own prize counts — worth checking before you hand over the 
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
 effect, though not the strongest signal. Pick a tier to see every Illinois game at that
 price, ranked.</p>
-<div class="pricetiers"><a href="https://scratchwolf.com/illinois-scratch-offs/1-dollar/">$1 <span>(6)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/2-dollar/">$2 <span>(6)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/3-dollar/">$3 <span>(3)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/5-dollar/">$5 <span>(10)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/10-dollar/">$10 <span>(13)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/20-dollar/">$20 <span>(7)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/30-dollar/">$30 <span>(5)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/50-dollar/">$50 <span>(3)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Illinois scratch-offs: top prizes remaining and odds. Data as of December 25, 2026. https://scratchwolf.com/illinois-scratch-offs/</p>
+<div class="pricetiers"><a href="https://scratchwolf.com/illinois-scratch-offs/1-dollar/">$1 <span>(6)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/2-dollar/">$2 <span>(6)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/3-dollar/">$3 <span>(3)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/5-dollar/">$5 <span>(10)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/10-dollar/">$10 <span>(12)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/20-dollar/">$20 <span>(7)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/30-dollar/">$30 <span>(4)</span></a><a href="https://scratchwolf.com/illinois-scratch-offs/50-dollar/">$50 <span>(3)</span></a></div>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Illinois scratch-offs: top prizes remaining and odds. Data as of December 26, 2026. https://scratchwolf.com/illinois-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fillinois-scratch-offs%2F">Tell us →</a></p>
 
@@ -917,7 +902,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/scratch-off-terms/">Scratch-off terms</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 <nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=IL" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="IL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=IL" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="IL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=IL" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="IL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=IL" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="IL"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>

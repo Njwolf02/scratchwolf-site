@@ -174,6 +174,7 @@ button.appbtn:disabled{opacity:.6;cursor:wait}
 .score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
 .score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.appbar .plain:hover,.appbar .score-result a:hover{background:none}   /* text links, not buttons */
 .score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
 .score-offer p{margin-bottom:12px}
 .score-offer .note{margin:8px 0 0}
@@ -224,7 +225,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Scratch-Offs With No Top Prizes Left: Every Game, by State","url":"https://scratchwolf.com/no-top-prizes-left/","description":"Scratch-off games still listed by US state lotteries after every top prize was claimed, with price, top prize and number printed, from the lotteries’ published counts.","dateModified":"2026-12-25","temporalCoverage":"2026-12-25","license":"https://scratchwolf.com/terms","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/no-top-prizes-left/scratch-offs-no-top-prizes-left.csv"}],"creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a lottery sell a scratch-off after the top prizes are gone?","acceptedAnswer":{"@type":"Answer","text":"Rules differ by state. Some lotteries start closing a game once its last top prize is claimed; others keep it on the list until the tickets run out. Smaller prizes can still be won, so check your state lottery’s own rules."}},{"@type":"Question","name":"Does this mean the game is a scam?","acceptedAnswer":{"@type":"Answer","text":"No. The lottery publishes the count, and the remaining tickets can still win its other prizes. It means the prize on the front of the ticket is no longer there to win."}},{"@type":"Question","name":"How do I check a ticket before I buy it?","acceptedAnswer":{"@type":"Answer","text":"Find the game number on the ticket, then look for it on this page or on your state lottery’s prizes-remaining page. Counts change daily, so check on the day you buy."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Prizes remaining","item":"https://scratchwolf.com/prizes-remaining/"},{"@type":"ListItem","position":3,"name":"No top prizes left"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Scratch-Offs With No Top Prizes Left: Every Game, by State","url":"https://scratchwolf.com/no-top-prizes-left/","description":"Scratch-off games still listed by US state lotteries after every top prize was claimed, with price, top prize and number printed, from the lotteries’ published counts.","dateModified":"2026-12-26","temporalCoverage":"2026-12-26","license":"https://scratchwolf.com/terms","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scratchwolf.com/no-top-prizes-left/scratch-offs-no-top-prizes-left.csv"}],"creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a lottery sell a scratch-off after the top prizes are gone?","acceptedAnswer":{"@type":"Answer","text":"Rules differ by state. Some lotteries start closing a game once its last top prize is claimed; others keep it on the list until the tickets run out. Smaller prizes can still be won, so check your state lottery’s own rules."}},{"@type":"Question","name":"Does this mean the game is a scam?","acceptedAnswer":{"@type":"Answer","text":"No. The lottery publishes the count, and the remaining tickets can still win its other prizes. It means the prize on the front of the ticket is no longer there to win."}},{"@type":"Question","name":"How do I check a ticket before I buy it?","acceptedAnswer":{"@type":"Answer","text":"Find the game number on the ticket, then look for it on this page or on your state lottery’s prizes-remaining page. Counts change daily, so check on the day you buy."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Prizes remaining","item":"https://scratchwolf.com/prizes-remaining/"},{"@type":"ListItem","position":3,"name":"No top prizes left"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -240,24 +241,24 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-25">December 25, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-26">December 26, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/prizes-remaining/">Prizes remaining</a> › No top prizes left</p>
 <h1>Scratch-offs with no top prizes left</h1>
-<p class="lead"><b>As of <time datetime="2026-12-25">December 25, 2026</time>:</b> 237 of the 2,618 scratch-offs we can count in 40 states and D.C. are still listed by their state lottery with every top prize already claimed.</p>
+<p class="lead"><b>As of <time datetime="2026-12-26">December 26, 2026</time>:</b> 220 of the 2,576 scratch-offs we can count in 40 states and D.C. are still listed by their state lottery with every top prize already claimed.</p>
 <ul>
   <li><b>Oregon</b> lists the most: 41 of its 90 games.</li>
-  <li><b>35 games</b> on the list had a top prize of $1 million or more.</li>
-  <li>In <b>18</b> of the places we checked, every listed game still has at least one top prize to win.</li>
+  <li><b>26 games</b> on the list had a top prize of $1 million or more.</li>
+  <li>In <b>19</b> of the places we checked, every listed game still has at least one top prize to win.</li>
 </ul>
 
 <h2 id="new">New on this list this week</h2>
 <p>6 games lost their last top prize in the past seven days and are still listed.</p>
 <ul>
   <li><a href="https://scratchwolf.com/ohio-scratch-offs/2-000-000-cashword-1051/">$2,000,000 Cashword</a> <span class="gnum">#1051</span>, Ohio: top prize $80K/YR FOR 25 YRS, $30 ticket</li>
+  <li><a href="https://scratchwolf.com/ohio-scratch-offs/1-000-000-cashword-1056/">$1,000,000 Cashword</a> <span class="gnum">#1056</span>, Ohio: top prize $40K/YR FOR 25 YRS, $20 ticket</li>
   <li><a href="https://scratchwolf.com/oregon-scratch-offs/mega-20x-multiplier-1655/">Mega 20X Multiplier</a> <span class="gnum">#1655</span>, Oregon: top prize $60,000, $10 ticket</li>
   <li><a href="https://scratchwolf.com/rhode-island-scratch-offs/boston-celtics-1500/">BOSTON CELTICS</a> <span class="gnum">#1500</span>, Rhode Island: top prize $35,000, $5 ticket</li>
-  <li><a href="https://scratchwolf.com/colorado-scratch-offs/20x-2920/">20X</a> <span class="gnum">#2920</span>, Colorado: top prize $20,000, $2 ticket</li>
   <li><a href="https://scratchwolf.com/wisconsin-scratch-offs/fast-doubler-2786/">FAST DOUBLER</a> <span class="gnum">#2786</span>, Wisconsin: top prize $10,000, $2 ticket</li>
   <li><a href="https://scratchwolf.com/wisconsin-scratch-offs/go-packers-2779/">GO PACKERS</a> <span class="gnum">#2779</span>, Wisconsin: top prize $700, $1 ticket</li>
 </ul>
@@ -274,14 +275,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <tr><td>Delaware</td><td>0</td><td>37</td><td>0%</td></tr>
 <tr><td><a href="#florida">Florida</a></td><td>4</td><td>70</td><td>6%</td></tr>
 <tr><td><a href="#georgia">Georgia</a></td><td>28</td><td>139</td><td>20%</td></tr>
-<tr><td><a href="#illinois">Illinois</a></td><td>1</td><td>55</td><td>2%</td></tr>
+<tr><td><a href="#illinois">Illinois</a></td><td>1</td><td>53</td><td>2%</td></tr>
 <tr><td><a href="#indiana">Indiana</a></td><td>1</td><td>65</td><td>2%</td></tr>
 <tr><td>Kansas</td><td>0</td><td>46</td><td>0%</td></tr>
 <tr><td><a href="#kentucky">Kentucky</a></td><td>16</td><td>87</td><td>18%</td></tr>
 <tr><td>Louisiana</td><td>0</td><td>30</td><td>0%</td></tr>
 <tr><td>Maine</td><td>0</td><td>28</td><td>0%</td></tr>
 <tr><td><a href="#maryland">Maryland</a></td><td>3</td><td>93</td><td>3%</td></tr>
-<tr><td><a href="#massachusetts">Massachusetts</a></td><td>24</td><td>128</td><td>19%</td></tr>
+<tr><td><a href="#massachusetts">Massachusetts</a></td><td>7</td><td>99</td><td>7%</td></tr>
 <tr><td><a href="#michigan">Michigan</a></td><td>3</td><td>105</td><td>3%</td></tr>
 <tr><td>Minnesota</td><td>0</td><td>42</td><td>0%</td></tr>
 <tr><td><a href="#mississippi">Mississippi</a></td><td>31</td><td>75</td><td>41%</td></tr>
@@ -292,7 +293,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <tr><td>New Mexico</td><td>0</td><td>48</td><td>0%</td></tr>
 <tr><td>New York</td><td>0</td><td>68</td><td>0%</td></tr>
 <tr><td>North Carolina</td><td>0</td><td>60</td><td>0%</td></tr>
-<tr><td><a href="#ohio">Ohio</a></td><td>13</td><td>85</td><td>15%</td></tr>
+<tr><td><a href="#ohio">Ohio</a></td><td>14</td><td>85</td><td>16%</td></tr>
 <tr><td><a href="#oklahoma">Oklahoma</a></td><td>9</td><td>62</td><td>15%</td></tr>
 <tr><td><a href="#oregon">Oregon</a></td><td>41</td><td>90</td><td>46%</td></tr>
 <tr><td>Pennsylvania</td><td>0</td><td>68</td><td>0%</td></tr>
@@ -301,10 +302,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <tr><td><a href="#south-dakota">South Dakota</a></td><td>3</td><td>30</td><td>10%</td></tr>
 <tr><td>Tennessee</td><td>0</td><td>108</td><td>0%</td></tr>
 <tr><td><a href="#texas">Texas</a></td><td>1</td><td>74</td><td>1%</td></tr>
-<tr><td>Vermont</td><td>0</td><td>52</td><td>0%</td></tr>
+<tr><td>Vermont</td><td>0</td><td>42</td><td>0%</td></tr>
 <tr><td>Virginia</td><td>0</td><td>65</td><td>0%</td></tr>
 <tr><td><a href="#washington">Washington</a></td><td>8</td><td>64</td><td>13%</td></tr>
-<tr><td><a href="#washington-dc">Washington DC</a></td><td>1</td><td>20</td><td>5%</td></tr>
+<tr><td>Washington DC</td><td>0</td><td>19</td><td>0%</td></tr>
 <tr><td>West Virginia</td><td>0</td><td>37</td><td>0%</td></tr>
 <tr><td><a href="#wisconsin">Wisconsin</a></td><td>17</td><td>63</td><td>27%</td></tr>
 </tbody></table></div>
@@ -320,7 +321,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>Every game, state by state</h2>
 
 <h3 id="arkansas">Arkansas: 2 of 57 games</h3>
-<p>As of December 25, 2026, 2 of the 57 Arkansas scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 2 of the 57 Arkansas scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -334,7 +335,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/arkansas-scratch-offs/prizes-remaining/">Arkansas games that still have top prizes &rarr;</a></p>
 
 <h3 id="colorado">Colorado: 12 of 86 games</h3>
-<p>As of December 25, 2026, 12 of the 86 Colorado scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 12 of the 86 Colorado scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -378,7 +379,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/colorado-scratch-offs/prizes-remaining/">Colorado games that still have top prizes &rarr;</a></p>
 
 <h3 id="florida">Florida: 4 of 70 games</h3>
-<p>As of December 25, 2026, 4 of the 70 Florida scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 4 of the 70 Florida scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -398,7 +399,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/florida-scratch-offs/prizes-remaining/">Florida games that still have top prizes &rarr;</a></p>
 
 <h3 id="georgia">Georgia: 28 of 139 games</h3>
-<p>As of December 25, 2026, 28 of the 139 Georgia scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 28 of the 139 Georgia scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -489,8 +490,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tbody></table></div>
 <p><a href="https://scratchwolf.com/georgia-scratch-offs/prizes-remaining/">Georgia games that still have top prizes &rarr;</a></p>
 
-<h3 id="illinois">Illinois: 1 of 55 games</h3>
-<p>As of December 25, 2026, 1 of the 55 Illinois scratch-offs with a published count is still listed with every top prize claimed.</p>
+<h3 id="illinois">Illinois: 1 of 53 games</h3>
+<p>As of December 26, 2026, 1 of the 53 Illinois scratch-offs with a published count is still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -501,7 +502,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/illinois-scratch-offs/prizes-remaining/">Illinois games that still have top prizes &rarr;</a></p>
 
 <h3 id="indiana">Indiana: 1 of 65 games</h3>
-<p>As of December 25, 2026, 1 of the 65 Indiana scratch-offs with a published count is still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 1 of the 65 Indiana scratch-offs with a published count is still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -512,7 +513,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/indiana-scratch-offs/prizes-remaining/">Indiana games that still have top prizes &rarr;</a></p>
 
 <h3 id="kentucky">Kentucky: 16 of 87 games</h3>
-<p>As of December 25, 2026, 16 of the 87 Kentucky scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 16 of the 87 Kentucky scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -568,7 +569,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/kentucky-scratch-offs/prizes-remaining/">Kentucky games that still have top prizes &rarr;</a></p>
 
 <h3 id="maryland">Maryland: 3 of 93 games</h3>
-<p>As of December 25, 2026, 3 of the 93 Maryland scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 3 of the 93 Maryland scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -584,8 +585,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tbody></table></div>
 <p><a href="https://scratchwolf.com/maryland-scratch-offs/prizes-remaining/">Maryland games that still have top prizes &rarr;</a></p>
 
-<h3 id="massachusetts">Massachusetts: 24 of 128 games</h3>
-<p>As of December 25, 2026, 24 of the 128 Massachusetts scratch-offs with a published count are still listed with every top prize claimed.</p>
+<h3 id="massachusetts">Massachusetts: 7 of 99 games</h3>
+<p>As of December 26, 2026, 7 of the 99 Massachusetts scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -598,74 +599,23 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/10-000-000-bonanza-452/">$10,000,000 BONANZA</a> <span class="gnum">#452</span></td>
 <td>$20</td><td>$10,000,000</td>
 <td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/5-000-000-100x-cashword-2024-438/">$5,000,000 100X CASHWORD 2024</a> <span class="gnum">#438</span></td>
-<td>$20</td><td>$5,000,000</td>
-<td>2</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/2-000-000-50x-cashword-2024-437/">$2,000,000 50X CASHWORD 2024</a> <span class="gnum">#437</span></td>
-<td>$10</td><td>$2,000,000</td>
-<td>5</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/2-500-000-merry-bright-462/">$2,500,000 MERRY &amp; BRIGHT</a> <span class="gnum">#462</span></td>
-<td>$10</td><td>$2,500,000</td>
-<td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/4-000-000-diamonds-392/">$4,000,000 DIAMONDS</a> <span class="gnum">#392</span></td>
-<td>$10</td><td>$4,000,000</td>
-<td>4</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/4-000-000-gold-50x-469/">$4,000,000 GOLD 50X</a> <span class="gnum">#469</span></td>
-<td>$10</td><td>$4,000,000</td>
-<td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/4-000-000-monopoly-doubler-431/">$4,000,000 Monopoly Doubler</a> <span class="gnum">#431</span></td>
-<td>$10</td><td>$4,000,000</td>
-<td>4</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/4-000-000-platinum-jackpot-368/">$4,000,000 PLATINUM JACKPOT</a> <span class="gnum">#368</span></td>
-<td>$10</td><td>$4,000,000</td>
-<td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/bonus-100x-445/">BONUS 100X</a> <span class="gnum">#445</span></td>
-<td>$10</td><td>$4,000,000</td>
-<td>3</td><td>—</td></tr>
 <tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/1-000-000-bonus-wins-497/">$1,000,000 BONUS WINS</a> <span class="gnum">#497</span></td>
 <td>$5</td><td>$1,000,000</td>
 <td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/1-000-000-ultimate-7-456/">$1,000,000 ULTIMATE 7</a> <span class="gnum">#456</span></td>
-<td>$5</td><td>$1,000,000</td>
-<td>5</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/200-000-elf-cashword-517/">$200,000 ELF CASHWORD</a> <span class="gnum">#517</span></td>
-<td>$5</td><td>$200,000</td>
-<td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/200-000-halloween-512/">$200,000 HALLOWEEN</a> <span class="gnum">#512</span></td>
-<td>$5</td><td>$200,000</td>
-<td>4</td><td>—</td></tr>
 <tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/50x-487/">50X</a> <span class="gnum">#487</span></td>
 <td>$5</td><td>$1,000,000</td>
 <td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/big-blue-bonus-cashword-2025-472/">BIG BLUE BONUS CASHWORD 2025</a> <span class="gnum">#472</span></td>
-<td>$5</td><td>$500,000</td>
-<td>4</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/emerald-mine-50x-467/">EMERALD MINE 50X</a> <span class="gnum">#467</span></td>
-<td>$5</td><td>$1,000,000</td>
-<td>3</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-double-match-481/">$100,000 DOUBLE MATCH</a> <span class="gnum">#481</span></td>
-<td>$2</td><td>$100,000</td>
-<td>4</td><td>—</td></tr>
 <tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-000-multiplier-mania-527/">$100,000 MULTIPLIER MANIA</a> <span class="gnum">#527</span></td>
 <td>$2</td><td>$100,000</td>
 <td>4</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/winner-winner-chicken-dinner-505/">WINNER WINNER CHICKEN DINNER</a> <span class="gnum">#505</span></td>
-<td>$2</td><td>$50,000</td>
-<td>5</td><td>—</td></tr>
 <tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/100-a-week-for-life-478/">$100 A WEEK FOR LIFE</a> <span class="gnum">#478</span></td>
 <td>$1</td><td>$100/WK/LF</td>
 <td>10</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/50-in-a-flash-453/">$50 in a Flash</a> <span class="gnum">#453</span></td>
-<td>$1</td><td>$10,000</td>
-<td>12</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/10x-485/">10X</a> <span class="gnum">#485</span></td>
-<td>$1</td><td>$10,000</td>
-<td>6</td><td>—</td></tr>
 </tbody></table></div>
 <p><a href="https://scratchwolf.com/massachusetts-scratch-offs/prizes-remaining/">Massachusetts games that still have top prizes &rarr;</a></p>
 
 <h3 id="michigan">Michigan: 3 of 105 games</h3>
-<p>As of December 25, 2026, 3 of the 105 Michigan scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 3 of the 105 Michigan scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -682,7 +632,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/michigan-scratch-offs/prizes-remaining/">Michigan games that still have top prizes &rarr;</a></p>
 
 <h3 id="mississippi">Mississippi: 31 of 75 games</h3>
-<p>As of December 25, 2026, 31 of the 75 Mississippi scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 31 of the 75 Mississippi scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -783,7 +733,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/mississippi-scratch-offs/prizes-remaining/">Mississippi games that still have top prizes &rarr;</a></p>
 
 <h3 id="missouri">Missouri: 3 of 51 games</h3>
-<p>As of December 25, 2026, 3 of the 51 Missouri scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 3 of the 51 Missouri scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -800,7 +750,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/missouri-scratch-offs/prizes-remaining/">Missouri games that still have top prizes &rarr;</a></p>
 
 <h3 id="new-hampshire">New Hampshire: 8 of 64 games</h3>
-<p>As of December 25, 2026, 8 of the 64 New Hampshire scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 8 of the 64 New Hampshire scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -832,7 +782,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/new-hampshire-scratch-offs/prizes-remaining/">New Hampshire games that still have top prizes &rarr;</a></p>
 
 <h3 id="new-jersey">New Jersey: 7 of 72 games</h3>
-<p>As of December 25, 2026, 7 of the 72 New Jersey scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 7 of the 72 New Jersey scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -860,13 +810,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tbody></table></div>
 <p><a href="https://scratchwolf.com/new-jersey-scratch-offs/prizes-remaining/">New Jersey games that still have top prizes &rarr;</a></p>
 
-<h3 id="ohio">Ohio: 13 of 85 games</h3>
-<p>As of December 25, 2026, 13 of the 85 Ohio scratch-offs with a published count are still listed with every top prize claimed.</p>
+<h3 id="ohio">Ohio: 14 of 85 games</h3>
+<p>As of December 26, 2026, 14 of the 85 Ohio scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
 <tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/2-000-000-cashword-1051/">$2,000,000 Cashword</a> <span class="gnum">#1051</span></td>
 <td>$30</td><td>$80K/YR FOR 25 YRS</td>
+<td>4</td><td>—</td></tr>
+<tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/1-000-000-cashword-1056/">$1,000,000 Cashword</a> <span class="gnum">#1056</span></td>
+<td>$20</td><td>$40K/YR FOR 25 YRS</td>
 <td>4</td><td>—</td></tr>
 <tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/ohio-millionaires-club-1043/">Ohio Millionaire's Club</a> <span class="gnum">#1043</span></td>
 <td>$20</td><td>$40K/YR FOR 25 YRS</td>
@@ -908,7 +861,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/ohio-scratch-offs/prizes-remaining/">Ohio games that still have top prizes &rarr;</a></p>
 
 <h3 id="oklahoma">Oklahoma: 9 of 62 games</h3>
-<p>As of December 25, 2026, 9 of the 62 Oklahoma scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 9 of the 62 Oklahoma scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -943,7 +896,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/oklahoma-scratch-offs/prizes-remaining/">Oklahoma games that still have top prizes &rarr;</a></p>
 
 <h3 id="oregon">Oregon: 41 of 90 games</h3>
-<p>As of December 25, 2026, 41 of the 90 Oregon scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 41 of the 90 Oregon scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -1074,7 +1027,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/oregon-scratch-offs/prizes-remaining/">Oregon games that still have top prizes &rarr;</a></p>
 
 <h3 id="rhode-island">Rhode Island: 1 of 46 games</h3>
-<p>As of December 25, 2026, 1 of the 46 Rhode Island scratch-offs with a published count is still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 1 of the 46 Rhode Island scratch-offs with a published count is still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -1085,7 +1038,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/rhode-island-scratch-offs/prizes-remaining/">Rhode Island games that still have top prizes &rarr;</a></p>
 
 <h3 id="south-dakota">South Dakota: 3 of 30 games</h3>
-<p>As of December 25, 2026, 3 of the 30 South Dakota scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 3 of the 30 South Dakota scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -1102,7 +1055,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/south-dakota-scratch-offs/prizes-remaining/">South Dakota games that still have top prizes &rarr;</a></p>
 
 <h3 id="texas">Texas: 1 of 74 games</h3>
-<p>As of December 25, 2026, 1 of the 74 Texas scratch-offs with a published count is still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 1 of the 74 Texas scratch-offs with a published count is still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -1113,7 +1066,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p><a href="https://scratchwolf.com/texas-scratch-offs/prizes-remaining/">Texas games that still have top prizes &rarr;</a></p>
 
 <h3 id="washington">Washington: 8 of 64 games</h3>
-<p>As of December 25, 2026, 8 of the 64 Washington scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 8 of the 64 Washington scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -1144,19 +1097,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tbody></table></div>
 <p><a href="https://scratchwolf.com/washington-scratch-offs/prizes-remaining/">Washington games that still have top prizes &rarr;</a></p>
 
-<h3 id="washington-dc">Washington DC: 1 of 20 games</h3>
-<p>As of December 25, 2026, 1 of the 20 Washington DC scratch-offs with a published count is still listed with every top prize claimed.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
-<tbody>
-<tr><td><a href="https://scratchwolf.com/washington-dc-scratch-offs/50-loaded-1665/">$50 Loaded!</a> <span class="gnum">#1665</span></td>
-<td>$1</td><td>$1,000</td>
-<td>2</td><td>—</td></tr>
-</tbody></table></div>
-<p><a href="https://scratchwolf.com/washington-dc-scratch-offs/prizes-remaining/">Washington DC games that still have top prizes &rarr;</a></p>
-
 <h3 id="wisconsin">Wisconsin: 17 of 63 games</h3>
-<p>As of December 25, 2026, 17 of the 63 Wisconsin scratch-offs with a published count are still listed with every top prize claimed.</p>
+<p>As of December 26, 2026, 17 of the 63 Wisconsin scratch-offs with a published count are still listed with every top prize claimed.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Printed</th><th>Last day of sale</th></tr></thead>
 <tbody>
@@ -1208,7 +1150,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <tr><td><a href="https://scratchwolf.com/wisconsin-scratch-offs/lucky-7s-blackjack-2738/">LUCKY 7S BLACKJACK</a> <span class="gnum">#2738</span></td>
 <td>$1</td><td>$700</td>
 <td>4</td><td>—</td></tr>
-<tr><td><a href="https://scratchwolf.com/wisconsin-scratch-offs/gone-fishin-2752/">GONE FISHIN'</a> <span class="gnum">#2752</span></td>
+<tr><td><a href="https://scratchwolf.com/wisconsin-scratch-offs/gone-fishin-2752/">GONE FISHIN</a> <span class="gnum">#2752</span></td>
 <td>$0.50</td><td>$75</td>
 <td>1</td><td>—</td></tr>
 </tbody></table></div>
@@ -1225,7 +1167,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>Using these figures</h2>
 <p>Reporters and site owners are welcome to quote this page. Please link to it and give the date, because the counts change daily. Each state’s section opens with a sentence ready to quote.
 <a href="https://scratchwolf.com/no-top-prizes-left/scratch-offs-no-top-prizes-left.csv" download>Download the whole list as a spreadsheet (CSV)</a>. To link to one state, use its heading, for example <code>https://scratchwolf.com/no-top-prizes-left/#arkansas</code>.</p>
-<p class="note">ScratchWolf (2026). Scratch-Offs With No Top Prizes Left: Every Game, by State. Data as of December 25, 2026. https://scratchwolf.com/no-top-prizes-left/</p>
+<p class="note">ScratchWolf (2026). Scratch-Offs With No Top Prizes Left: Every Game, by State. Data as of December 26, 2026. https://scratchwolf.com/no-top-prizes-left/</p>
 <p>Questions, or a figure that looks wrong? <a href="https://scratchwolf.com/feedback/?from=/no-top-prizes-left/">Tell us</a>.</p></main>
 <footer><div class="wrap">
 <div class="fmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg><b>ScratchWolf</b></div>
@@ -1236,7 +1178,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/scratch-off-terms/">Scratch-off terms</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 <nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/" data-ga-event="app_cta" data-ga-placement="tab_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse" data-ga-event="app_cta" data-ga-placement="tab_browse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance" data-ga-event="app_cta" data-ga-placement="tab_ending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings" data-ga-event="app_cta" data-ga-placement="tab_settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>

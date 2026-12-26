@@ -174,6 +174,7 @@ button.appbtn:disabled{opacity:.6;cursor:wait}
 .score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
 .score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.appbar .plain:hover,.appbar .score-result a:hover{background:none}   /* text links, not buttons */
 .score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
 .score-offer p{margin-bottom:12px}
 .score-offer .note{margin:8px 0 0}
@@ -224,7 +225,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Tennessee scratch-offs lost a top prize this week?","acceptedAnswer":{"@type":"Answer","text":"$3,000 Loaded, $2,000 Frenzy, $1,000 Frenzy, $100, $250 AND $500!, $50, $100 Or $500!, and 4 more. The table on this page lists them from the biggest top prize down, with how many are left now."}},{"@type":"Question","name":"Which Tennessee scratch-off has the biggest top prize still out there?","acceptedAnswer":{"@type":"Answer","text":"$5,000,000 Jumbo Bucks: 2 top prizes of $5,000,000 are still unclaimed."}},{"@type":"Question","name":"How is \"this week\" counted?","acceptedAnswer":{"@type":"Answer","text":"We compare each game's top prizes remaining today with the same count from seven days earlier, both read from the Tennessee Lottery's own published prize tables. A game we have no count for from a week ago is left out of the weekly figures rather than guessed at."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Tennessee","item":"https://scratchwolf.com/tennessee-scratch-offs/"},{"@type":"ListItem","position":3,"name":"This week"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Tennessee scratch-offs lost a top prize this week?","acceptedAnswer":{"@type":"Answer","text":"None of the Tennessee scratch-offs we track lost a top prize in the last seven days."}},{"@type":"Question","name":"Which Tennessee scratch-off has the biggest top prize still out there?","acceptedAnswer":{"@type":"Answer","text":"$5,000,000 Jumbo Bucks: 2 top prizes of $5,000,000 are still unclaimed."}},{"@type":"Question","name":"How is \"this week\" counted?","acceptedAnswer":{"@type":"Answer","text":"We compare each game's top prizes remaining today with the same count from seven days earlier, both read from the Tennessee Lottery's own published prize tables. A game we have no count for from a week ago is left out of the weekly figures rather than guessed at."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Tennessee","item":"https://scratchwolf.com/tennessee-scratch-offs/"},{"@type":"ListItem","position":3,"name":"This week"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -246,9 +247,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h1>Tennessee Scratch-Offs This Week</h1>
 <p class="sub">The last seven days in Tennessee’s top prizes: what was claimed, what is still out there,
 and what is still listed with nothing left at the top.</p>
-<p class="lead"><b>As of <time datetime="2026-12-19">December 19, 2026</time>:</b> In the last seven days, 9 Tennessee scratch-offs lost at least one top prize.</p>
+<p class="lead"><b>As of <time datetime="2026-12-19">December 19, 2026</time>:</b> None of the 108 Tennessee scratch-offs we track lost a top prize in the last seven days.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 7 Tennessee games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="this_week_top_aiwatch" data-ga-state="TN">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 8 Tennessee games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="this_week_top_aiwatch" data-ga-state="TN">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=TN" data-ga-event="app_cta" data-ga-placement="this_week_top_aiwatch" data-ga-state="TN">See the AI Watch list →</a>
 </div>
 
@@ -274,23 +275,7 @@ and what is still listed with nothing left at the top.</p>
 <p class="note">"Share left" is what remains of the game's original top prizes, where the lottery publishes how many were printed.</p>
 
 <h2>Top prizes claimed this week</h2>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Game</th><th>Price</th><th>Top prize</th><th>Claimed this week</th><th>Left now</th></tr></thead>
-  <tbody>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/3-000-loaded-1265/">$3,000 Loaded</a> <span class="gnum">#1265</span></td><td>$30</td><td>$3,000</td><td>1</td><td>45</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/2-000-frenzy-1360/">$2,000 Frenzy</a> <span class="gnum">#1360</span></td><td>$20</td><td>$2,000</td><td>5</td><td>154</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/1-000-frenzy-1359/">$1,000 Frenzy</a> <span class="gnum">#1359</span></td><td>$10</td><td>$1,000</td><td>8</td><td>326</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-250-and-500-1354/">$100, $250 AND $500!</a> <span class="gnum">#1354</span></td><td>$20</td><td>$500</td><td>2</td><td>24</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-100-or-500-1363/">$50, $100 Or $500!</a> <span class="gnum">#1363</span></td><td>$10</td><td>$500</td><td>8</td><td>93</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/500-fever-1391/">$500 Fever</a> <span class="gnum">#1391</span></td><td>$10</td><td>$500</td><td>63</td><td>1,827</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/gift-tag-cash-1398/">Gift Tag Cash!</a> <span class="gnum">#1398</span></td><td>$1</td><td>$500</td><td>3</td><td>43</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/50-100-500-1403/">$50, $100 &amp; $500</a> <span class="gnum">#1403</span></td><td>$10</td><td>$500</td><td>32</td><td>1,492</td></tr>
-  <tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/100-250-and-500-1408/">$100, $250 AND $500!</a> <span class="gnum">#1408</span></td><td>$20</td><td>$500</td><td>15</td><td>337</td></tr>
-  </tbody>
-</table>
-</div>
+<p>No Tennessee game we track lost a top prize in the last seven days.</p>
 
 
 
@@ -314,7 +299,7 @@ and what is still listed with nothing left at the top.</p>
 
 <h2>Tennessee this-week questions</h2>
 <h3>Which Tennessee scratch-offs lost a top prize this week?</h3>
-<p>$3,000 Loaded, $2,000 Frenzy, $1,000 Frenzy, $100, $250 AND $500!, $50, $100 Or $500!, and 4 more. The table on this page lists them from the biggest top prize down, with how many are left now.</p>
+<p>None of the Tennessee scratch-offs we track lost a top prize in the last seven days.</p>
 <h3>Which Tennessee scratch-off has the biggest top prize still out there?</h3>
 <p>$5,000,000 Jumbo Bucks: 2 top prizes of $5,000,000 are still unclaimed.</p>
 <h3>How is &quot;this week&quot; counted?</h3>
@@ -331,7 +316,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/scratch-off-terms/">Scratch-off terms</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 <nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=TN" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=TN" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=TN" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=TN" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="TN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>

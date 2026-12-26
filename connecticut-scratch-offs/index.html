@@ -174,6 +174,7 @@ button.appbtn:disabled{opacity:.6;cursor:wait}
 .score-result li span{display:block;font-size:14.5px;color:var(--appbar-fg)}
 .appbar .plain,.score-result li a{display:inline;padding:0;background:none;color:var(--navy);text-decoration:underline;font-weight:600}
 .score-result li a{display:inline-flex;font-weight:700;font-size:17px}
+.appbar .plain:hover,.appbar .score-result a:hover{background:none}   /* text links, not buttons */
 .score-offer{flex:1 1 100%;padding-top:14px;border-top:1px solid var(--rule)}
 .score-offer p{margin-bottom:12px}
 .score-offer .note{margin:8px 0 0}
@@ -224,7 +225,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Connecticut scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 57 active Connecticut Lottery scratch-off games.","url":"https://scratchwolf.com/connecticut-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Connecticut scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"57 Connecticut Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Connecticut Lottery's own published data."}},{"@type":"Question","name":"Which Connecticut scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"MILLIONAIRE MAKER has the shortest published overall odds in Connecticut, at 1 in 2.72. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Do Connecticut scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 180 days after the announced end of the game, not from the day you bought the ticket. Check the last day for your game with the Connecticut Lottery."}},{"@type":"Question","name":"How often are these Connecticut prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Connecticut Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Connecticut"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Connecticut scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 57 active Connecticut Lottery scratch-off games.","url":"https://scratchwolf.com/connecticut-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-26","dateModified":"2026-12-26"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Connecticut scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"57 Connecticut Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Connecticut Lottery's own published data."}},{"@type":"Question","name":"Which Connecticut scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"MILLIONAIRE MAKER has the shortest published overall odds in Connecticut, at 1 in 2.72. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Do Connecticut scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 180 days after the announced end of the game, not from the day you bought the ticket. Check the last day for your game with the Connecticut Lottery."}},{"@type":"Question","name":"How often are these Connecticut prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Connecticut Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Connecticut"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -240,11 +241,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-25">December 25, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-26">December 26, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Connecticut</p>
 <h1>Connecticut Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-25">December 25, 2026</time>:</b> Of the 50 Connecticut games with a firm value-left figure, WIN BIG ($30) has the most value left per $1, at 78¢. 57 Connecticut Lottery scratch-offs are on sale, from $1 to $50. The Connecticut Lottery publishes how many top prizes are left for every one of them. The biggest top prize still unclaimed is $2,400,000, on WIN BIG.</p>
+<p class="lead"><b>As of <time datetime="2026-12-26">December 26, 2026</time>:</b> Of the 50 Connecticut games with a firm value-left figure, WIN BIG ($30) has the most value left per $1, at 78¢. 57 Connecticut Lottery scratch-offs are on sale, from $1 to $50. The Connecticut Lottery publishes how many top prizes are left for every one of them. The biggest top prize still unclaimed is $2,400,000, on WIN BIG.</p>
 <div class="appbar score-box" data-state="CT" data-name="Connecticut" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Connecticut game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -363,10 +364,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="sub">All 57 active Connecticut Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 9 Connecticut games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="CT">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 11 Connecticut games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="CT">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=CT" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="CT">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 18, AI Watch flagged 11 Connecticut games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 26 and December 11, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 19, AI Watch flagged 12 Connecticut games; 2 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 27 and December 12, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="CT" data-name="Connecticut" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>Know which Connecticut scratch-offs lost their top prizes before you buy.</b>
@@ -788,7 +789,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="9.19">1 in 9.19</td>
-  <td class="num" data-v="6099">6099 of 7491</td>
+  <td class="num" data-v="6080">6080 of 7491</td>
   <td class="num" data-v="0.759658">76¢</td>
 </tr>
 <tr>
@@ -796,7 +797,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="9.3">1 in 9.30</td>
-  <td class="num" data-v="693">693 of 1958</td>
+  <td class="num" data-v="690">690 of 1958</td>
   <td class="num" data-v="0.72571">73¢</td>
 </tr>
 <tr>
@@ -804,7 +805,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="4.41">1 in 4.41</td>
-  <td class="num" data-v="2414">2414 of 11326</td>
+  <td class="num" data-v="2402">2402 of 11326</td>
   <td class="num" data-v="0.690845">69¢</td>
 </tr>
 <tr>
@@ -820,7 +821,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="4.8">1 in 4.80</td>
-  <td class="num" data-v="5744">5744 of 14381</td>
+  <td class="num" data-v="5726">5726 of 14381</td>
   <td class="num" data-v="0.682235">68¢</td>
 </tr>
 <tr>
@@ -828,7 +829,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="5.31">1 in 5.31</td>
-  <td class="num" data-v="3838">3838 of 9621</td>
+  <td class="num" data-v="3820">3820 of 9621</td>
   <td class="num" data-v="0.639713">64¢</td>
 </tr>
 <tr>
@@ -836,7 +837,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="5.51">1 in 5.51</td>
-  <td class="num" data-v="4325">4325 of 8290</td>
+  <td class="num" data-v="4303">4303 of 8290</td>
   <td class="num" data-v="0.627387">63¢</td>
 </tr>
 <tr>
@@ -844,7 +845,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="5.51">1 in 5.51</td>
-  <td class="num" data-v="4286">4286 of 12732</td>
+  <td class="num" data-v="4269">4269 of 12732</td>
   <td class="num" data-v="0.626965">63¢</td>
 </tr>
 </tbody>
@@ -861,14 +862,14 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 
 
 <h2>What changed in Connecticut this week</h2>
-<p>In the last seven days, 13 Connecticut scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 12 Connecticut scratch-offs lost at least one top prize.</p>
 <ul>
-  <li><a href="https://scratchwolf.com/connecticut-scratch-offs/lucky-7-bonus-1912/">LUCKY 7 BONUS</a> <span class="gnum">#1912</span>: 2 top prizes claimed, 2 of 4 left</li>
+  <li><a href="https://scratchwolf.com/connecticut-scratch-offs/lucky-7-bonus-1912/">LUCKY 7 BONUS</a> <span class="gnum">#1912</span>: 1 top prize claimed, 2 of 4 left</li>
   <li><a href="https://scratchwolf.com/connecticut-scratch-offs/20x-cash-10th-edition-1813/">20X CASH 10TH EDITION</a> <span class="gnum">#1813</span>: 1 top prize claimed, 97 of 147 left</li>
-  <li><a href="https://scratchwolf.com/connecticut-scratch-offs/10x-cash-18th-edition-1805/">10X CASH 18TH EDITION</a> <span class="gnum">#1805</span>: 1 top prize claimed, 63 of 225 left</li>
   <li><a href="https://scratchwolf.com/connecticut-scratch-offs/its-gold-outside-1908/">ITS GOLD OUTSIDE</a> <span class="gnum">#1908</span>: 1 top prize claimed, 3 of 4 left</li>
   <li><a href="https://scratchwolf.com/connecticut-scratch-offs/1-monopoly-1888/">$1 MONOPOLY</a> <span class="gnum">#1888</span>: 1 top prize claimed, 2 of 4 left</li>
-</ul><p class="note">The 5 biggest top prizes of 13 Connecticut games that lost one.</p>
+  <li><a href="https://scratchwolf.com/connecticut-scratch-offs/100-200-or-500-1858/">$100, $200 OR $500</a> <span class="gnum">#1858</span>: 3 top prizes claimed, 58 of 7,505 left</li>
+</ul><p class="note">The 5 biggest top prizes of 12 Connecticut games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=CT" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="CT">
   <b>See which of these are actually worth buying</b>
@@ -891,7 +892,7 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 effect, though not the strongest signal. Pick a tier to see every Connecticut game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/connecticut-scratch-offs/1-dollar/">$1 <span>(6)</span></a><a href="https://scratchwolf.com/connecticut-scratch-offs/2-dollar/">$2 <span>(8)</span></a><a href="https://scratchwolf.com/connecticut-scratch-offs/3-dollar/">$3 <span>(8)</span></a><a href="https://scratchwolf.com/connecticut-scratch-offs/5-dollar/">$5 <span>(10)</span></a><a href="https://scratchwolf.com/connecticut-scratch-offs/10-dollar/">$10 <span>(11)</span></a><a href="https://scratchwolf.com/connecticut-scratch-offs/20-dollar/">$20 <span>(5)</span></a><a href="https://scratchwolf.com/connecticut-scratch-offs/30-dollar/">$30 <span>(8)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Connecticut scratch-offs: top prizes remaining and odds. Data as of December 25, 2026. https://scratchwolf.com/connecticut-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Connecticut scratch-offs: top prizes remaining and odds. Data as of December 26, 2026. https://scratchwolf.com/connecticut-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fconnecticut-scratch-offs%2F">Tell us →</a></p>
 
@@ -906,7 +907,7 @@ collected from official public sources and may be delayed; all lottery games hav
 expected return over time and results are never guaranteed. Nothing here is a prediction or a
 promise of winning. For adults 18+ (19/21 where required).</p>
 <p class="legal help">If gambling is causing you harm, call or text the National Problem Gambling Helpline at <a href="tel:+18006973738">1-800-MY-RESET</a> (1-800-697-3738) — free, confidential and available 24/7.</p>
-<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
+<p class="legal"><a href="https://scratchwolf.com/about/">How it works</a> · <a href="https://scratchwolf.com/methodology/">How the Buy Score works</a> · <a href="https://scratchwolf.com/scratch-off-terms/">Scratch-off terms</a> · <a href="https://scratchwolf.com/research/">Research</a> · <a href="https://scratchwolf.com/strategies/">Strategies tested</a> · <a href="https://scratchwolf.com/about/#corrections">Corrections</a> · <a href="https://scratchwolf.com/responsible-gambling/">Responsible gambling</a> · <a href="https://scratchwolf.com/ai-scratch-offs/">AI and scratch-offs</a> · <a href="https://scratchwolf.com/ai-watch/">AI Watch scorecard</a> · <a href="https://scratchwolf.com/feedback/">Feedback</a> · <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="footer">Premium</a> · <a href="https://scratchwolf.com/privacy">Privacy</a> · <a href="https://scratchwolf.com/terms">Terms</a></p>
 </div></footer>
 <nav class="tabbar" aria-label="App"><a href="https://scratchwolf.com/app/?state=CT" data-ga-event="app_cta" data-ga-placement="tab_home" data-ga-state="CT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a><a href="https://scratchwolf.com/app/browse?state=CT" data-ga-event="app_cta" data-ga-placement="tab_browse" data-ga-state="CT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Browse</a><a href="https://scratchwolf.com/app/last-chance?state=CT" data-ga-event="app_cta" data-ga-placement="tab_ending" data-ga-state="CT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Ending Soon</a><a href="https://scratchwolf.com/app/settings?state=CT" data-ga-event="app_cta" data-ga-placement="tab_settings" data-ga-state="CT"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>Settings</a></nav>
 </body>
