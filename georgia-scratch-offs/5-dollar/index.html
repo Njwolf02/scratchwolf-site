@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -241,13 +247,37 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a> › $5 tickets</p>
 <h1>Best $5 Scratch-Offs in Georgia</h1>
 <section class="best" aria-labelledby="best">
-<h2 id="best">Best $5 tickets in Georgia</h2>
-<p>This page names no best $5 ticket: only 16 of the 35 $5 Georgia games have a firm value-left figure, which needs the odds, or the number printed, of every prize as well as how many are left. The table below lists all 35 by the odds printed on the ticket.</p>
+<h2 id="best">Which $5 Georgia tickets lead</h2>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> 35 $5 Georgia scratch-offs are listed by the Georgia Lottery, and 25 still have at least one top prize unclaimed.</p>
+<ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/lucky-7s-1899/">LUCKY 7s</a> <span class="gnum">#1899</span>
+  <span class="best-fig">1 in 2.94</span></li>
+</ul>
+<p class="note">We call no $5 ticket the best value: only 16 of the 35 $5 Georgia games have a firm value-left figure, which needs the odds, or the number printed, of every prize as well as how many are left.</p>
+<p class="note"><a href="#all-games">Jump to all 35 $5 Georgia games &darr;</a></p>
+<div class="appbar score-box" data-state="GA" data-name="$5 Georgia" data-tier="$5" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top $5 Georgia pick</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
+  <a href="https://scratchwolf.com/app/browse?state=GA&amp;price=5" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="GA">See all 35 $5 Georgia tickets ranked →</a>
+  <div class="score-offer" hidden>
+    <p><b>Get an email when a top prize goes.</b> Premium does that for every game you track (free: 3), and shows the 5 Georgia games AI Watch says are likeliest to lose a top prize next.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="price_picks_new" data-ga-state="GA">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="price_picks" data-ga-state="GA">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
+</div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+
 <h3>Skip if you want the top prize</h3>
 <p>10 $5 Georgia games are still listed with every top prize already claimed. The most expensive:</p>
 <ul class="best-list">
@@ -258,12 +288,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <li><a href="https://scratchwolf.com/georgia-scratch-offs/jackpots-galore-1885/">JACKPOTS GALORE</a> <span class="gnum">#1885</span>
   <span class="best-fig">$5 · its $500,000 top prize is gone</span></li>
 </ul>
-<div class="appbar">
-  <p>The app gives all 35 a Buy Score, worked out again every morning.</p>
-  <a href="https://scratchwolf.com/app/browse?state=GA&amp;price=5" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="GA">See all 35 $5 Georgia tickets ranked →</a>
-</div>
 </section>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> 35 $5 Georgia scratch-offs are listed by the Georgia Lottery, and 25 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 2.94, on LUCKY 7s.</p>
 
 <p class="more">Other Georgia ticket prices: <a href="https://scratchwolf.com/georgia-scratch-offs/1-dollar/">$1</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/2-dollar/">$2</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/3-dollar/">$3</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/10-dollar/">$10</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/20-dollar/">$20</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/25-dollar/">$25</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/30-dollar/">$30</a> · <a href="https://scratchwolf.com/georgia-scratch-offs/50-dollar/">$50</a></p>
 
@@ -282,266 +307,234 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
-<h2>$5 Georgia scratch-offs, ranked</h2>
-<p class="sub">All 35 $5 Georgia Lottery scratch-off games, ranked by the overall
-odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
+<h2 id="all-games">All 35 $5 Georgia scratch-offs</h2>
+<p class="note">Shortest printed odds first; tap a heading to sort.</p>
 <div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Game</th><th>Overall odds</th><th>Top prize</th><th>Top prizes left</th></tr></thead>
+<table class="fit" data-sortable>
+  <thead><tr><th data-sort="text">Game</th><th data-sort="num" data-first="desc">Top prizes left</th><th data-sort="num" data-first="desc">Top prize</th><th data-sort="num">Overall odds</th></tr></thead>
   <tbody>
   <tr>
-  <td>1</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-7s-1899/">LUCKY 7s</a> <span class="gnum">#1899</span></td>
-  <td>1 in 2.94</td>
-  <td>$477,777</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-7s-1899/" data-game="1899">LUCKY 7s</a> <span class="gnum">#1899</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="477777">$477,777</td>
+  <td data-v="2.94">1 in 2.94</td>
   </tr>
   <tr>
-  <td>2</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/silver-7s-1815/">SILVER 7s</a> <span class="gnum">#1815</span></td>
-  <td>1 in 2.97</td>
-  <td>$477,777</td>
-  <td>0 of 4</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/silver-7s-1815/" data-game="1815">SILVER 7s</a> <span class="gnum">#1815</span></td>
+  <td data-v="0">0 of 4</td>
+  <td data-v="477777">$477,777</td>
+  <td data-v="2.97">1 in 2.97</td>
   </tr>
   <tr>
-  <td>3</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-000-jumbo-cash-1795/">$500,000 JUMBO CASH</a> <span class="gnum">#1795</span></td>
-  <td>1 in 3.24</td>
-  <td>$500,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-000-jumbo-cash-1795/" data-game="1795">$500,000 JUMBO CASH</a> <span class="gnum">#1795</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.24">1 in 3.24</td>
   </tr>
   <tr>
-  <td>4</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-pik-1825/">LUCKY PiK</a> <span class="gnum">#1825</span></td>
-  <td>1 in 3.24</td>
-  <td>$300,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-pik-1825/" data-game="1825">LUCKY PiK</a> <span class="gnum">#1825</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="300000">$300,000</td>
+  <td data-v="3.24">1 in 3.24</td>
   </tr>
   <tr>
-  <td>5</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/5x-wild-1760/">5X WILD</a> <span class="gnum">#1760</span></td>
-  <td>1 in 3.25</td>
-  <td>$500,000</td>
-  <td>0 of 4</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/5x-wild-1760/" data-game="1760">5X WILD</a> <span class="gnum">#1760</span></td>
+  <td data-v="0">0 of 4</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.25">1 in 3.25</td>
   </tr>
   <tr>
-  <td>6</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/fiery-4s-1803/">FIERY 4s</a> <span class="gnum">#1803</span></td>
-  <td>1 in 3.27</td>
-  <td>$100,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/fiery-4s-1803/" data-game="1803">FIERY 4s</a> <span class="gnum">#1803</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="3.27">1 in 3.27</td>
   </tr>
   <tr>
-  <td>7</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/giant-jumbo-bucks-1414/">GIANT JUMBO BUCKS</a> <span class="gnum">#1414</span></td>
-  <td>1 in 3.27</td>
-  <td>$150,000</td>
-  <td>18 of 160</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/giant-jumbo-bucks-1414/" data-game="1414">GIANT JUMBO BUCKS</a> <span class="gnum">#1414</span></td>
+  <td data-v="18">18 of 160</td>
+  <td data-v="150000">$150,000</td>
+  <td data-v="3.27">1 in 3.27</td>
   </tr>
   <tr>
-  <td>8</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/the-big-5-ticket-1866/">THE BIG $5 TICKET</a> <span class="gnum">#1866</span></td>
-  <td>1 in 3.33</td>
-  <td>$400,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/the-big-5-ticket-1866/" data-game="1866">THE BIG $5 TICKET</a> <span class="gnum">#1866</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="3.33">1 in 3.33</td>
   </tr>
   <tr>
-  <td>9</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/money-grab-1930/">MONEY GRAB</a> <span class="gnum">#1930</span></td>
-  <td>1 in 3.37</td>
-  <td>$300,000</td>
-  <td>3 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/money-grab-1930/" data-game="1930">MONEY GRAB</a> <span class="gnum">#1930</span></td>
+  <td data-v="3">3 of 3</td>
+  <td data-v="300000">$300,000</td>
+  <td data-v="3.37">1 in 3.37</td>
   </tr>
   <tr>
-  <td>10</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/25xtra-1905/">25Xtra</a> <span class="gnum">#1905</span></td>
-  <td>1 in 3.40</td>
-  <td>$500,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/25xtra-1905/" data-game="1905">25Xtra</a> <span class="gnum">#1905</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.4">1 in 3.40</td>
   </tr>
   <tr>
-  <td>11</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/gold-premium-play-1870/">GOLD Premium Play</a> <span class="gnum">#1870</span></td>
-  <td>1 in 3.41</td>
-  <td>$500,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/gold-premium-play-1870/" data-game="1870">GOLD Premium Play</a> <span class="gnum">#1870</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.41">1 in 3.41</td>
   </tr>
   <tr>
-  <td>12</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-roll-1841/">Lucky ROLL</a> <span class="gnum">#1841</span></td>
-  <td>1 in 3.42</td>
-  <td>$400,000</td>
-  <td>2 of 4</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-roll-1841/" data-game="1841">Lucky ROLL</a> <span class="gnum">#1841</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="3.42">1 in 3.42</td>
   </tr>
   <tr>
-  <td>13</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/merry-money-1748/">MERRY MONEY</a> <span class="gnum">#1748</span></td>
-  <td>1 in 3.44</td>
-  <td>$300,000</td>
-  <td>1 of 4</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/merry-money-1748/" data-game="1748">MERRY MONEY</a> <span class="gnum">#1748</span></td>
+  <td data-v="1">1 of 4</td>
+  <td data-v="300000">$300,000</td>
+  <td data-v="3.44">1 in 3.44</td>
   </tr>
   <tr>
-  <td>14</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/power-5s-1820/">POWER 5s</a> <span class="gnum">#1820</span></td>
-  <td>1 in 3.47</td>
-  <td>$500,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/power-5s-1820/" data-game="1820">POWER 5s</a> <span class="gnum">#1820</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.47">1 in 3.47</td>
   </tr>
   <tr>
-  <td>15</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/bulldog-bucks-1908/">BULLDOG BUCKS</a> <span class="gnum">#1908</span></td>
-  <td>1 in 3.49</td>
-  <td>$300,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/bulldog-bucks-1908/" data-game="1908">BULLDOG BUCKS</a> <span class="gnum">#1908</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="300000">$300,000</td>
+  <td data-v="3.49">1 in 3.49</td>
   </tr>
   <tr>
-  <td>16</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/cash-scratch-fever-1927/">CASH SCRATCH FEVER</a> <span class="gnum">#1927</span></td>
-  <td>1 in 3.51</td>
-  <td>$400,000</td>
-  <td>3 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/cash-scratch-fever-1927/" data-game="1927">CASH SCRATCH FEVER</a> <span class="gnum">#1927</span></td>
+  <td data-v="3">3 of 3</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="3.51">1 in 3.51</td>
   </tr>
   <tr>
-  <td>17</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/big-money-1878/">BIG MONEY</a> <span class="gnum">#1878</span></td>
-  <td>1 in 3.55</td>
-  <td>$300,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/big-money-1878/" data-game="1878">BIG MONEY</a> <span class="gnum">#1878</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="300000">$300,000</td>
+  <td data-v="3.55">1 in 3.55</td>
   </tr>
   <tr>
-  <td>18</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/double-sided-dollars-1768/">DOUBLE SIDED DOLLARS</a> <span class="gnum">#1768</span></td>
-  <td>1 in 3.57</td>
-  <td>$250,000</td>
-  <td>1 of 4</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/double-sided-dollars-1768/" data-game="1768">DOUBLE SIDED DOLLARS</a> <span class="gnum">#1768</span></td>
+  <td data-v="1">1 of 4</td>
+  <td data-v="250000">$250,000</td>
+  <td data-v="3.57">1 in 3.57</td>
   </tr>
   <tr>
-  <td>19</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/georgia-lottery-celebrating-1732/">GEORGIA LOTTERY - CELEBRATING</a> <span class="gnum">#1732</span></td>
-  <td>1 in 3.57</td>
-  <td>$30,000</td>
-  <td>9 of 43</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/georgia-lottery-celebrating-1732/" data-game="1732">GEORGIA LOTTERY - CELEBRATING</a> <span class="gnum">#1732</span></td>
+  <td data-v="9">9 of 43</td>
+  <td data-v="30000">$30,000</td>
+  <td data-v="3.57">1 in 3.57</td>
   </tr>
   <tr>
-  <td>20</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/5-big-georgia-raffle-1707/">$5 BIG GEORGIA RAFFLE</a> <span class="gnum">#1707</span></td>
-  <td>1 in 3.59</td>
-  <td>$400,000</td>
-  <td>2 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/5-big-georgia-raffle-1707/" data-game="1707">$5 BIG GEORGIA RAFFLE</a> <span class="gnum">#1707</span></td>
+  <td data-v="2">2 of 3</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="3.59">1 in 3.59</td>
   </tr>
   <tr>
-  <td>21</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/single-double-triple-1690/">Single, DOUBLE, Triple</a> <span class="gnum">#1690</span></td>
-  <td>1 in 3.62</td>
-  <td>$500,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/single-double-triple-1690/" data-game="1690">Single, DOUBLE, Triple</a> <span class="gnum">#1690</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.62">1 in 3.62</td>
   </tr>
   <tr>
-  <td>22</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/cold-hard-cash-1882/">COLD HARD CASH</a> <span class="gnum">#1882</span></td>
-  <td>1 in 3.63</td>
-  <td>$300,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/cold-hard-cash-1882/" data-game="1882">COLD HARD CASH</a> <span class="gnum">#1882</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="300000">$300,000</td>
+  <td data-v="3.63">1 in 3.63</td>
   </tr>
   <tr>
-  <td>23</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/400-000-fortune-1875/">$400,000 FORTUNE</a> <span class="gnum">#1875</span></td>
-  <td>1 in 3.64</td>
-  <td>$400,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/400-000-fortune-1875/" data-game="1875">$400,000 FORTUNE</a> <span class="gnum">#1875</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="3.64">1 in 3.64</td>
   </tr>
   <tr>
-  <td>24</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/frogger-1833/">FROGGER</a> <span class="gnum">#1833</span></td>
-  <td>1 in 3.64</td>
-  <td>$400,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/frogger-1833/" data-game="1833">FROGGER</a> <span class="gnum">#1833</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="3.64">1 in 3.64</td>
   </tr>
   <tr>
-  <td>25</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/5-spot-1787/">5 SPOT</a> <span class="gnum">#1787</span></td>
-  <td>1 in 3.67</td>
-  <td>$500,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/5-spot-1787/" data-game="1787">5 SPOT</a> <span class="gnum">#1787</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.67">1 in 3.67</td>
   </tr>
   <tr>
-  <td>26</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/hit-250-1892/">Hit $250</a> <span class="gnum">#1892</span></td>
-  <td>1 in 3.67</td>
-  <td>$250</td>
-  <td>383 of 10001</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/hit-250-1892/" data-game="1892">Hit $250</a> <span class="gnum">#1892</span></td>
+  <td data-v="381">381 of 10001</td>
+  <td data-v="250">$250</td>
+  <td data-v="3.67">1 in 3.67</td>
   </tr>
   <tr>
-  <td>27</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/1-000-overload-1837/">$1,000 OVERLOAD</a> <span class="gnum">#1837</span></td>
-  <td>1 in 3.69</td>
-  <td>$100,000</td>
-  <td>0 of 5</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/1-000-overload-1837/" data-game="1837">$1,000 OVERLOAD</a> <span class="gnum">#1837</span></td>
+  <td data-v="0">0 of 5</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="3.69">1 in 3.69</td>
   </tr>
   <tr>
-  <td>28</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-7-doubler-1848/">LUCKY 7 DOUBLER</a> <span class="gnum">#1848</span></td>
-  <td>1 in 3.69</td>
-  <td>$500,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/lucky-7-doubler-1848/" data-game="1848">LUCKY 7 DOUBLER</a> <span class="gnum">#1848</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.69">1 in 3.69</td>
   </tr>
   <tr>
-  <td>29</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-festive-frenzy-1809/">$500 Festive FRENZY</a> <span class="gnum">#1809</span></td>
-  <td>1 in 3.70</td>
-  <td>$500</td>
-  <td>354 of 11842</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-festive-frenzy-1809/" data-game="1809">$500 Festive FRENZY</a> <span class="gnum">#1809</span></td>
+  <td data-v="354">354 of 11842</td>
+  <td data-v="500">$500</td>
+  <td data-v="3.7">1 in 3.70</td>
   </tr>
   <tr>
-  <td>30</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/holiday-500s-1916/">Holiday $500s</a> <span class="gnum">#1916</span></td>
-  <td>1 in 3.75</td>
-  <td>$500</td>
-  <td>3408 of 8692</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/holiday-500s-1916/" data-game="1916">Holiday $500s</a> <span class="gnum">#1916</span></td>
+  <td data-v="3334">3334 of 8692</td>
+  <td data-v="500">$500</td>
+  <td data-v="3.75">1 in 3.75</td>
   </tr>
   <tr>
-  <td>31</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/jackpots-galore-1885/">JACKPOTS GALORE</a> <span class="gnum">#1885</span></td>
-  <td>1 in 3.75</td>
-  <td>$500,000</td>
-  <td>0 of 3</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/jackpots-galore-1885/" data-game="1885">JACKPOTS GALORE</a> <span class="gnum">#1885</span></td>
+  <td data-v="0">0 of 3</td>
+  <td data-v="500000">$500,000</td>
+  <td data-v="3.75">1 in 3.75</td>
   </tr>
   <tr>
-  <td>32</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-jingle-jumbo-bucks-1863/">$500 Jingle JUMBO BUCKS</a> <span class="gnum">#1863</span></td>
-  <td>1 in 3.80</td>
-  <td>$500</td>
-  <td>518 of 12428</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-jingle-jumbo-bucks-1863/" data-game="1863">$500 Jingle JUMBO BUCKS</a> <span class="gnum">#1863</span></td>
+  <td data-v="518">518 of 12428</td>
+  <td data-v="500">$500</td>
+  <td data-v="3.8">1 in 3.80</td>
   </tr>
   <tr>
-  <td>33</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/20x-the-money-1421/">20X THE MONEY</a> <span class="gnum">#1421</span></td>
-  <td>1 in 4.05</td>
-  <td>$400,000</td>
-  <td>8 of 70</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/20x-the-money-1421/" data-game="1421">20X THE MONEY</a> <span class="gnum">#1421</span></td>
+  <td data-v="8">8 of 70</td>
+  <td data-v="400000">$400,000</td>
+  <td data-v="4.05">1 in 4.05</td>
   </tr>
   <tr>
-  <td>34</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/money-bag-1791/">MONEY BAG</a> <span class="gnum">#1791</span></td>
-  <td>1 in 4.35</td>
-  <td>$500</td>
-  <td>384 of 5101</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/money-bag-1791/" data-game="1791">MONEY BAG</a> <span class="gnum">#1791</span></td>
+  <td data-v="384">384 of 5101</td>
+  <td data-v="500">$500</td>
+  <td data-v="4.35">1 in 4.35</td>
   </tr>
   <tr>
-  <td>35</td>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/fast-50s-1773/">FAST $50'S</a> <span class="gnum">#1773</span></td>
-  <td>1 in 5.45</td>
-  <td>$50</td>
-  <td>5738 of 146868</td>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/fast-50s-1773/" data-game="1773">FAST $50'S</a> <span class="gnum">#1773</span></td>
+  <td data-v="5738">5738 of 146868</td>
+  <td data-v="50">$50</td>
+  <td data-v="5.45">1 in 5.45</td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note">Ordered by the overall odds printed on each ticket, shortest first. Odds and prize
-counts come from the Georgia Lottery.</p>
+<p class="note">Odds and prize counts come from the Georgia Lottery. We recount them every morning.</p>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
 
 <h2>A shorter-odds ticket is not automatically the better buy</h2>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize &mdash; very often a

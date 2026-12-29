@@ -14,3 +14,7 @@
 /assets/fonts/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+# Every page: no other site may frame it, and markup injected into it could not post the sign-up box elsewhere, move
+# its links with <base>, or load a plugin. Not a script policy: pages carry inline scripts, which would need a hash each.
+/*
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'

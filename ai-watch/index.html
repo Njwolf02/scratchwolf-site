@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -225,7 +231,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"AI Watch Scorecard: How Often Its Flags Came True | ScratchWolf","description":"AI Watch flags scratch-offs likely to lose a top prize within two weeks. Its live record, scored every day against the state lotteries’ own prize counts, nationally and state by state.","url":"https://scratchwolf.com/ai-watch/","dateModified":"2026-12-28","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"AI Watch scorecard"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"AI Watch Scorecard: How Often Its Flags Came True | ScratchWolf","description":"AI Watch flags scratch-offs likely to lose a top prize within two weeks. Its live record, scored every day against the state lotteries’ own prize counts, nationally and state by state.","url":"https://scratchwolf.com/ai-watch/","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"AI Watch scorecard"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -250,9 +256,9 @@ shows how often it has been right, scored every day against the state lotteries�
 <dl class="facts">
   <div><dt>Flagged games that lost a top prize</dt><dd>28.2%</dd></div>
   <div><dt>Comparable games it did not flag</dt><dd>6.1%</dd></div>
-  <div><dt>Predictions scored</dt><dd>160,735</dd></div>
+  <div><dt>Predictions scored</dt><dd>160,715</dd></div>
 </dl>
-<p>Of the games AI Watch flagged between September 29 and December 14, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time.</p>
+<p>Of the games AI Watch flagged between September 30 and December 15, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. It is not perfect: its most confident calls run high — games it scored 30% or more averaged a 45% prediction and lost a top prize 41% of the time.</p>
 
 <h2>What AI Watch is</h2>
 <p>Every night, after the morning’s prize counts are in, a machine-learning model on ScratchWolf’s own server
@@ -274,61 +280,61 @@ the ticket reaches the store, and nobody can predict a winner.</p>
       not flagged — not with every game.</li>
   <li><b>Left out, on both sides:</b> predictions less than 14 days old, and games whose count went up
       (a corrected or reprinted table, where the outcome cannot be read).</li>
-  <li><b>A rolling record.</b> It covers predictions from September 29 to December 14, updated every
+  <li><b>A rolling record.</b> It covers predictions from September 30 to December 15, updated every
       day; the oldest days drop off as new ones are scored.</li>
 </ul>
 
 <h2>State by state</h2>
-<p>Last week’s column counts the games flagged on December 21 and how many have
+<p>Last week’s column counts the games flagged on December 22 and how many have
 lost a top prize since; AI Watch looks two weeks ahead, so those still have a week to run. The last column is the
-September 29–December 14 record, shown once a state has at least 100 predictions on each side.</p>
+September 30–December 15 record, shown once a state has at least 100 predictions on each side.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>State</th><th class="num">Flagged last week</th><th class="num">Lost a top prize since</th>
 <th class="num">Lost one within 14 days: flagged vs not</th></tr></thead>
 <tbody>
-<tr><td><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></td><td class="num">15</td><td class="num">1</td><td class="num">29.8% vs 4.0%</td></tr>
-<tr><td><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></td><td class="num">6</td><td class="num">0</td><td class="num">33.0% vs 2.7%</td></tr>
-<tr><td><a href="https://scratchwolf.com/california-scratch-offs/">California</a></td><td class="num">16</td><td class="num">3</td><td class="num">36.5% vs 9.0%</td></tr>
-<tr><td><a href="https://scratchwolf.com/colorado-scratch-offs/">Colorado</a></td><td class="num">8</td><td class="num">1</td><td class="num">14.2% vs 4.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></td><td class="num">10</td><td class="num">1</td><td class="num">20.1% vs 4.7%</td></tr>
-<tr><td><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></td><td class="num">1</td><td class="num">0</td><td class="num">Too few to say</td></tr>
-<tr><td><a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a></td><td class="num">6</td><td class="num">2</td><td class="num">33.9% vs 10.5%</td></tr>
-<tr><td><a href="https://scratchwolf.com/florida-scratch-offs/">Florida</a></td><td class="num">4</td><td class="num">0</td><td class="num">35.4% vs 5.1%</td></tr>
-<tr><td><a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a></td><td class="num">9</td><td class="num">1</td><td class="num">40.9% vs 3.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></td><td class="num">23</td><td class="num">5</td><td class="num">24.8% vs 8.5%</td></tr>
+<tr><td><a href="https://scratchwolf.com/arizona-scratch-offs/">Arizona</a></td><td class="num">13</td><td class="num">1</td><td class="num">29.9% vs 4.1%</td></tr>
+<tr><td><a href="https://scratchwolf.com/arkansas-scratch-offs/">Arkansas</a></td><td class="num">7</td><td class="num">3</td><td class="num">33.5% vs 2.6%</td></tr>
+<tr><td><a href="https://scratchwolf.com/california-scratch-offs/">California</a></td><td class="num">17</td><td class="num">3</td><td class="num">36.3% vs 9.1%</td></tr>
+<tr><td><a href="https://scratchwolf.com/colorado-scratch-offs/">Colorado</a></td><td class="num">6</td><td class="num">0</td><td class="num">14.7% vs 4.6%</td></tr>
+<tr><td><a href="https://scratchwolf.com/connecticut-scratch-offs/">Connecticut</a></td><td class="num">10</td><td class="num">1</td><td class="num">20.0% vs 4.7%</td></tr>
+<tr><td><a href="https://scratchwolf.com/washington-dc-scratch-offs/">Washington DC</a></td><td class="num">2</td><td class="num">0</td><td class="num">Too few to say</td></tr>
+<tr><td><a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a></td><td class="num">6</td><td class="num">2</td><td class="num">34.2% vs 10.3%</td></tr>
+<tr><td><a href="https://scratchwolf.com/florida-scratch-offs/">Florida</a></td><td class="num">6</td><td class="num">1</td><td class="num">35.2% vs 5.0%</td></tr>
+<tr><td><a href="https://scratchwolf.com/georgia-scratch-offs/">Georgia</a></td><td class="num">9</td><td class="num">0</td><td class="num">41.0% vs 3.6%</td></tr>
+<tr><td><a href="https://scratchwolf.com/iowa-scratch-offs/">Iowa</a></td><td class="num">21</td><td class="num">0</td><td class="num">24.8% vs 8.5%</td></tr>
 <tr><td><a href="https://scratchwolf.com/idaho-scratch-offs/">Idaho</a></td><td class="num">—</td><td class="num">—</td><td class="num">0.0% vs 0.0%</td></tr>
-<tr><td><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></td><td class="num">6</td><td class="num">0</td><td class="num">34.9% vs 5.9%</td></tr>
-<tr><td><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></td><td class="num">10</td><td class="num">0</td><td class="num">30.5% vs 4.4%</td></tr>
-<tr><td><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></td><td class="num">6</td><td class="num">0</td><td class="num">18.1% vs 3.3%</td></tr>
-<tr><td><a href="https://scratchwolf.com/kentucky-scratch-offs/">Kentucky</a></td><td class="num">6</td><td class="num">1</td><td class="num">17.0% vs 6.3%</td></tr>
-<tr><td><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></td><td class="num">12</td><td class="num">4</td><td class="num">39.9% vs 12.8%</td></tr>
-<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></td><td class="num">10</td><td class="num">0</td><td class="num">25.8% vs 3.4%</td></tr>
-<tr><td><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></td><td class="num">18</td><td class="num">3</td><td class="num">26.4% vs 4.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></td><td class="num">6</td><td class="num">0</td><td class="num">25.4% vs 7.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/michigan-scratch-offs/">Michigan</a></td><td class="num">7</td><td class="num">0</td><td class="num">20.1% vs 2.0%</td></tr>
-<tr><td><a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a></td><td class="num">10</td><td class="num">0</td><td class="num">11.3% vs 6.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/missouri-scratch-offs/">Missouri</a></td><td class="num">5</td><td class="num">0</td><td class="num">37.5% vs 7.0%</td></tr>
-<tr><td><a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a></td><td class="num">5</td><td class="num">0</td><td class="num">22.7% vs 17.5%</td></tr>
-<tr><td><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></td><td class="num">7</td><td class="num">0</td><td class="num">18.9% vs 2.9%</td></tr>
-<tr><td><a href="https://scratchwolf.com/nebraska-scratch-offs/">Nebraska</a></td><td class="num">8</td><td class="num">0</td><td class="num">23.5% vs 8.9%</td></tr>
-<tr><td><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></td><td class="num">13</td><td class="num">5</td><td class="num">46.2% vs 13.4%</td></tr>
-<tr><td><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></td><td class="num">9</td><td class="num">2</td><td class="num">28.4% vs 6.3%</td></tr>
-<tr><td><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></td><td class="num">8</td><td class="num">1</td><td class="num">23.3% vs 5.9%</td></tr>
-<tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></td><td class="num">17</td><td class="num">9</td><td class="num">38.8% vs 6.4%</td></tr>
-<tr><td><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></td><td class="num">4</td><td class="num">2</td><td class="num">22.1% vs 4.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></td><td class="num">2</td><td class="num">0</td><td class="num">22.8% vs 7.2%</td></tr>
-<tr><td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/">Pennsylvania</a></td><td class="num">15</td><td class="num">0</td><td class="num">25.5% vs 7.5%</td></tr>
-<tr><td><a href="https://scratchwolf.com/rhode-island-scratch-offs/">Rhode Island</a></td><td class="num">6</td><td class="num">3</td><td class="num">22.3% vs 4.5%</td></tr>
-<tr><td><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></td><td class="num">11</td><td class="num">2</td><td class="num">34.3% vs 17.6%</td></tr>
-<tr><td><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></td><td class="num">5</td><td class="num">1</td><td class="num">26.5% vs 4.5%</td></tr>
-<tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></td><td class="num">10</td><td class="num">0</td><td class="num">16.1% vs 6.5%</td></tr>
-<tr><td><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></td><td class="num">21</td><td class="num">2</td><td class="num">23.4% vs 9.8%</td></tr>
-<tr><td><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></td><td class="num">5</td><td class="num">1</td><td class="num">24.0% vs 3.2%</td></tr>
-<tr><td><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></td><td class="num">10</td><td class="num">2</td><td class="num">40.9% vs 9.4%</td></tr>
-<tr><td><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></td><td class="num">6</td><td class="num">0</td><td class="num">27.8% vs 10.1%</td></tr>
-<tr><td><a href="https://scratchwolf.com/wisconsin-scratch-offs/">Wisconsin</a></td><td class="num">5</td><td class="num">1</td><td class="num">35.2% vs 12.1%</td></tr>
-<tr><td><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></td><td class="num">12</td><td class="num">3</td><td class="num">24.3% vs 8.5%</td></tr>
+<tr><td><a href="https://scratchwolf.com/illinois-scratch-offs/">Illinois</a></td><td class="num">9</td><td class="num">3</td><td class="num">35.1% vs 6.0%</td></tr>
+<tr><td><a href="https://scratchwolf.com/indiana-scratch-offs/">Indiana</a></td><td class="num">8</td><td class="num">3</td><td class="num">30.4% vs 4.4%</td></tr>
+<tr><td><a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a></td><td class="num">8</td><td class="num">0</td><td class="num">17.6% vs 3.3%</td></tr>
+<tr><td><a href="https://scratchwolf.com/kentucky-scratch-offs/">Kentucky</a></td><td class="num">6</td><td class="num">1</td><td class="num">16.7% vs 6.3%</td></tr>
+<tr><td><a href="https://scratchwolf.com/louisiana-scratch-offs/">Louisiana</a></td><td class="num">15</td><td class="num">8</td><td class="num">40.6% vs 12.8%</td></tr>
+<tr><td><a href="https://scratchwolf.com/massachusetts-scratch-offs/">Massachusetts</a></td><td class="num">9</td><td class="num">2</td><td class="num">26.2% vs 3.4%</td></tr>
+<tr><td><a href="https://scratchwolf.com/maryland-scratch-offs/">Maryland</a></td><td class="num">16</td><td class="num">2</td><td class="num">26.5% vs 4.6%</td></tr>
+<tr><td><a href="https://scratchwolf.com/maine-scratch-offs/">Maine</a></td><td class="num">5</td><td class="num">0</td><td class="num">25.5% vs 7.7%</td></tr>
+<tr><td><a href="https://scratchwolf.com/michigan-scratch-offs/">Michigan</a></td><td class="num">7</td><td class="num">0</td><td class="num">20.2% vs 2.0%</td></tr>
+<tr><td><a href="https://scratchwolf.com/minnesota-scratch-offs/">Minnesota</a></td><td class="num">8</td><td class="num">0</td><td class="num">10.9% vs 6.4%</td></tr>
+<tr><td><a href="https://scratchwolf.com/missouri-scratch-offs/">Missouri</a></td><td class="num">4</td><td class="num">0</td><td class="num">37.9% vs 7.1%</td></tr>
+<tr><td><a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a></td><td class="num">6</td><td class="num">3</td><td class="num">23.1% vs 17.7%</td></tr>
+<tr><td><a href="https://scratchwolf.com/north-carolina-scratch-offs/">North Carolina</a></td><td class="num">6</td><td class="num">0</td><td class="num">18.5% vs 2.9%</td></tr>
+<tr><td><a href="https://scratchwolf.com/nebraska-scratch-offs/">Nebraska</a></td><td class="num">9</td><td class="num">0</td><td class="num">23.3% vs 8.8%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-jersey-scratch-offs/">New Jersey</a></td><td class="num">14</td><td class="num">5</td><td class="num">45.2% vs 13.0%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-mexico-scratch-offs/">New Mexico</a></td><td class="num">8</td><td class="num">2</td><td class="num">28.6% vs 6.3%</td></tr>
+<tr><td><a href="https://scratchwolf.com/new-york-scratch-offs/">New York</a></td><td class="num">10</td><td class="num">0</td><td class="num">23.3% vs 6.0%</td></tr>
+<tr><td><a href="https://scratchwolf.com/ohio-scratch-offs/">Ohio</a></td><td class="num">15</td><td class="num">10</td><td class="num">39.0% vs 6.5%</td></tr>
+<tr><td><a href="https://scratchwolf.com/oklahoma-scratch-offs/">Oklahoma</a></td><td class="num">4</td><td class="num">1</td><td class="num">22.0% vs 4.7%</td></tr>
+<tr><td><a href="https://scratchwolf.com/oregon-scratch-offs/">Oregon</a></td><td class="num">1</td><td class="num">0</td><td class="num">22.7% vs 7.2%</td></tr>
+<tr><td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/">Pennsylvania</a></td><td class="num">15</td><td class="num">0</td><td class="num">25.4% vs 7.5%</td></tr>
+<tr><td><a href="https://scratchwolf.com/rhode-island-scratch-offs/">Rhode Island</a></td><td class="num">5</td><td class="num">2</td><td class="num">23.3% vs 4.5%</td></tr>
+<tr><td><a href="https://scratchwolf.com/south-carolina-scratch-offs/">South Carolina</a></td><td class="num">12</td><td class="num">3</td><td class="num">33.4% vs 17.7%</td></tr>
+<tr><td><a href="https://scratchwolf.com/south-dakota-scratch-offs/">South Dakota</a></td><td class="num">5</td><td class="num">2</td><td class="num">26.6% vs 4.6%</td></tr>
+<tr><td><a href="https://scratchwolf.com/tennessee-scratch-offs/">Tennessee</a></td><td class="num">8</td><td class="num">2</td><td class="num">16.1% vs 6.5%</td></tr>
+<tr><td><a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a></td><td class="num">22</td><td class="num">5</td><td class="num">23.8% vs 9.8%</td></tr>
+<tr><td><a href="https://scratchwolf.com/virginia-scratch-offs/">Virginia</a></td><td class="num">7</td><td class="num">1</td><td class="num">24.1% vs 3.3%</td></tr>
+<tr><td><a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a></td><td class="num">9</td><td class="num">1</td><td class="num">40.8% vs 9.4%</td></tr>
+<tr><td><a href="https://scratchwolf.com/washington-scratch-offs/">Washington</a></td><td class="num">7</td><td class="num">4</td><td class="num">27.8% vs 10.3%</td></tr>
+<tr><td><a href="https://scratchwolf.com/wisconsin-scratch-offs/">Wisconsin</a></td><td class="num">5</td><td class="num">0</td><td class="num">35.3% vs 12.1%</td></tr>
+<tr><td><a href="https://scratchwolf.com/west-virginia-scratch-offs/">West Virginia</a></td><td class="num">12</td><td class="num">2</td><td class="num">24.4% vs 8.6%</td></tr>
 </tbody>
 </table>
 </div>

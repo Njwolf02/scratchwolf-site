@@ -1,13 +1,13 @@
-// The Buy Score on a game page (scoreBox in lib/pages/game.mjs) and the ranked picks on a state page (picksBox in
-// lib/pages/state.mjs), fetched only when the visitor asks. Neither is ever in the page itself, so the ranking cannot be read off the HTML (docs/context/website.md, the data rule).
+// The Buy Score on a game page (scoreBox in lib/pages/game.mjs) and the ranked picks on a state or price page (picksBox in
+// lib/pages/picks.mjs), fetched only when the visitor asks. Neither is ever in the page itself, so the ranking cannot be read off the HTML (docs/context/website.md, the data rule).
 //
 // Without JavaScript, or if the request fails, the button is a plain link to the same thing in the app.
 //
 // Events:
 //   buy_score_show   the score was shown (state, game_number)
 //   buy_score_error  it could not be loaded, so the button stays usable and the app's link appears beside it
-//   ranked_picks_show, ranked_picks_error  the same two for a state page's picks (state)
-//   premium_cta      the offer under it was tapped (placement game_score or state_picks, with _new when signed out; counted by the page's own click listener)
+//   ranked_picks_show, ranked_picks_error  the same two for the picks (state, and price on a price page)
+//   premium_cta      the offer under it was tapped (placement game_score, state_picks or price_picks, with _new when signed out; counted by the page's own click listener)
 (function () {
   var box = document.querySelector('.score-box');
   if (!box || !window.fetch) return;
@@ -35,7 +35,9 @@
   var api = box.getAttribute('data-api');
   var picks = !box.hasAttribute('data-game');
   var about = { state: box.getAttribute('data-state') };
+  var tier = box.getAttribute('data-tier');   // "$20" on a price page: rank only those tickets
   if (!picks) about.game_number = box.getAttribute('data-game');
+  if (tier) about.price = tier;
 
   var button = document.createElement('button');
   button.type = 'button';
@@ -106,14 +108,14 @@
     if (!picks) return Promise.all([get('/v1/games/' + state + '/' + encodeURIComponent(about.game_number)), me()]);
     return me().then(function (user) {
       var limit = box.getAttribute(user && user.isPremium ? 'data-premium' : 'data-free');
-      return get('/v1/best/' + state + '?limit=' + limit).then(function (body) { return [body, user]; });
+      return get('/v1/best/' + state + '?limit=' + limit + (tier ? '&priceTier=' + encodeURIComponent(tier) : '')).then(function (body) { return [body, user]; });
     });
   }
 
   function finish(user) {
     button.hidden = true;
     link.hidden = false;
-    link.textContent = picks ? 'Open ' + box.getAttribute('data-name') + ' in the app →' : 'See what makes up the score →';
+    if (!tier) link.textContent = picks ? 'Open ' + box.getAttribute('data-name') + ' in the app →' : 'See what makes up the score →';
     offer.hidden = !!(user && user.isPremium);
     offer.querySelector('[data-for=signed-out]').hidden = !!user;
     offer.querySelector('[data-for=signed-in]').hidden = !user;

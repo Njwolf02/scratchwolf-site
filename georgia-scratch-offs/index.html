@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -225,7 +231,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Georgia scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 139 active Georgia Lottery scratch-off games.","url":"https://scratchwolf.com/georgia-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-28","dateModified":"2026-12-28"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Georgia scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"139 Georgia Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Georgia Lottery's own published data."}},{"@type":"Question","name":"Which Georgia scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"SUPER-SIZED BUCKS POWER 25X has the shortest published overall odds in Georgia, at 1 in 2.34. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Georgia scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"28 Georgia games are still listed with every advertised top prize already claimed: 200X THE MONEY, $2 MILLION DOLLAR MULTIPLIER, $3,000 FESTIVE FRENZY, $1,000,000 TRIPLE MATCH, PLATINUM Premium Play, and 23 more. They are listed in full above."}},{"@type":"Question","name":"Do Georgia scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 90 days after the game’s expired date, not from the day you bought the ticket. Check the last day for your game with the Georgia Lottery."}},{"@type":"Question","name":"How often are these Georgia prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Georgia Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Georgia"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Georgia scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 139 active Georgia Lottery scratch-off games.","url":"https://scratchwolf.com/georgia-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-29","dateModified":"2026-12-29"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Georgia scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"139 Georgia Lottery scratch-off games are currently active, at 9 different ticket prices. ScratchWolf recounts every one of them each morning from the Georgia Lottery's own published data."}},{"@type":"Question","name":"Which Georgia scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"SUPER-SIZED BUCKS POWER 25X has the shortest published overall odds in Georgia, at 1 in 2.34. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Georgia scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"28 Georgia games are still listed with every advertised top prize already claimed: 200X THE MONEY, $2 MILLION DOLLAR MULTIPLIER, $3,000 FESTIVE FRENZY, $1,000,000 TRIPLE MATCH, PLATINUM Premium Play, and 23 more. They are listed in full above."}},{"@type":"Question","name":"Do Georgia scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 90 days after the game’s expired date, not from the day you bought the ticket. Check the last day for your game with the Georgia Lottery."}},{"@type":"Question","name":"How often are these Georgia prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Georgia Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Georgia"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -241,11 +247,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Georgia</p>
 <h1>Georgia Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> 139 Georgia Lottery scratch-offs are on sale, from $1 to $50. The Georgia Lottery publishes how many top prizes are left for every one of them, and 28 are still listed with every top prize gone. The biggest top prize still unclaimed is $10,000,000, on 500X THE MONEY.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> 139 Georgia Lottery scratch-offs are on sale, from $1 to $50. The Georgia Lottery publishes how many top prizes are left for every one of them, and 28 are still listed with every top prize gone. The biggest top prize still unclaimed is $10,000,000, on 500X THE MONEY.</p>
 <div class="appbar score-box" data-state="GA" data-name="Georgia" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Georgia game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -270,6 +276,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <details name="ticket-price">
 <summary><b>$1</b> 3 games</summary>
 <ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/5x-the-money-1417/">5X THE MONEY</a> <span class="gnum">#1417</span>
+  <span class="best-fig">1 in 4.49</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/junior-jumbo-bucks-1410/">Junior JUMBO BUCKS</a> <span class="gnum">#1410</span>
   <span class="best-fig">$10,000, 16 of 279 left</span></li>
 </ul>
@@ -279,6 +287,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <details name="ticket-price">
 <summary><b>$2</b> 30 games</summary>
 <ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/cash-payout-1869/">CA$H Payout</a> <span class="gnum">#1869</span>
+  <span class="best-fig">1 in 3.81</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/win-1-000-a-month-for-life-1813/">WIN $1,000 A MONTH FOR LIFE</a> <span class="gnum">#1813</span>
   <span class="best-fig">$139,411, 2 of 4 left</span></li>
 </ul>
@@ -288,6 +298,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <details name="ticket-price">
 <summary><b>$3</b> 12 games</summary>
 <ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/jingle-jumbo-bucks-tripler-1862/">Jingle JUMBO BUCKS TRIPLER</a> <span class="gnum">#1862</span>
+  <span class="best-fig">1 in 3.70</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/mystery-bingo-multiplier-1858/">MYSTERY BINGO Multiplier</a> <span class="gnum">#1858</span>
   <span class="best-fig">$170,000, 1 of 4 left</span></li>
 </ul>
@@ -296,7 +308,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </details>
 <details name="ticket-price">
 <summary><b>$5</b> 35 games</summary>
-<p>Too few $5 games have published figures to name one.</p>
+<ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/lucky-7s-1899/">LUCKY 7s</a> <span class="gnum">#1899</span>
+  <span class="best-fig">1 in 2.94</span></li>
+</ul>
 <p class="note"><a href="https://scratchwolf.com/georgia-scratch-offs/5-dollar/">All 35 $5 Georgia games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=GA&amp;price=5" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="GA">See every $5 Georgia ticket ranked in the free app &rarr;</a>
 </details>
@@ -305,6 +320,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/georgia-scratch-offs/1-500-000-max-1876/">$1,500,000 MAX</a> <span class="gnum">#1876</span>
   <span class="best-fig">83¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/jumbo-jumbo-bucks-1759/">JUMBO JUMBO BUCKS</a> <span class="gnum">#1759</span>
+  <span class="best-fig">1 in 2.47</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/1-500-000-max-1876/">$1,500,000 MAX</a> <span class="gnum">#1876</span>
   <span class="best-fig">$1,500,000, 1 of 3 left</span></li>
 </ul>
@@ -316,6 +333,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/georgia-scratch-offs/double-your-luck-1901/">DOUBLE Your LUCK</a> <span class="gnum">#1901</span>
   <span class="best-fig">87¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/millionaire-jumbo-bucks-1888/">MILLIONAIRE JUMBO BUCKS</a> <span class="gnum">#1888</span>
+  <span class="best-fig">1 in 2.90</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/100x-the-money-1423/">100X THE MONEY</a> <span class="gnum">#1423</span>
   <span class="best-fig">$3,000,000, 1 of 21 left</span></li>
 </ul>
@@ -327,6 +346,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/georgia-scratch-offs/super-sized-bucks-power-25x-1816/">SUPER-SIZED BUCKS POWER 25X</a> <span class="gnum">#1816</span>
   <span class="best-fig">80¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/super-sized-bucks-power-25x-1816/">SUPER-SIZED BUCKS POWER 25X</a> <span class="gnum">#1816</span>
+  <span class="best-fig">1 in 2.34</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/sizzling-hot-500-000-1741/">SIZZLING HOT $500,000</a> <span class="gnum">#1741</span>
   <span class="best-fig">$500,000, 2 of 6 left</span></li>
 </ul>
@@ -338,6 +359,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/georgia-scratch-offs/millionaire-maker-1843/">MILLIONAIRE MAKER</a> <span class="gnum">#1843</span>
   <span class="best-fig">83¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/millionaire-maker-1843/">MILLIONAIRE MAKER</a> <span class="gnum">#1843</span>
+  <span class="best-fig">1 in 2.53</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/2nd-edition-billionaire-club-1737/">2nd Edition Billionaire Club</a> <span class="gnum">#1737</span>
   <span class="best-fig">$3,747,786, 1 of 4 left</span></li>
 </ul>
@@ -349,6 +372,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/georgia-scratch-offs/500x-the-money-1770/">500X THE MONEY</a> <span class="gnum">#1770</span>
   <span class="best-fig">85¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/georgia-scratch-offs/500x-the-money-1770/">500X THE MONEY</a> <span class="gnum">#1770</span> and <a href="https://scratchwolf.com/georgia-scratch-offs/jumbo-bucks-extravaganza-1835/">JUMBO BUCKS EXTRAVAGANZA</a> <span class="gnum">#1835</span>
+  <span class="best-fig">1 in 3.58</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/georgia-scratch-offs/500x-the-money-1770/">500X THE MONEY</a> <span class="gnum">#1770</span>
   <span class="best-fig">$10,000,000, 2 of 6 left</span></li>
 </ul>
@@ -372,10 +397,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="sub">All 139 active Georgia Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 10 Georgia games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="GA">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 14 Georgia games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="GA">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=GA" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="GA">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 21, AI Watch flagged 9 Georgia games; 1 has lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 29 and December 14, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 22, AI Watch flagged 9 Georgia games; 0 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 30 and December 15, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="GA" data-name="Georgia" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>28 Georgia scratch-offs are still listed with every top prize gone. Know which before you buy.</b>
@@ -392,6 +417,10 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 <p class="note">Sort by price, top prize, overall odds, top prizes left or payout at launch with the column headings. Payout at launch is the prize money each game's whole print run pays per $1, from the Georgia Lottery's printed prize table. A dash is a figure the Georgia Lottery does not publish, or one its table cannot prove; it always sorts last.</p>
@@ -753,20 +782,20 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.780024">78¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/georgia-scratch-offs/super-sized-bucks-power-25x-1816/" data-game="1816">SUPER-SIZED BUCKS POWER 25X</a></td>
-  <td class="num" data-v="25">$25</td>
-  <td class="num" data-v="500000">$500,000</td>
-  <td class="num" data-v="2.34">1 in 2.34</td>
-  <td class="num" data-v="1">1 of 5</td>
-  <td class="num" data-v="0.800962">80¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/georgia-scratch-offs/single-double-triple-1690/" data-game="1690">Single, DOUBLE, Triple</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500000">$500,000</td>
   <td class="num" data-v="3.62">1 in 3.62</td>
   <td class="num" data-v="1">1 of 3</td>
   <td class="num" data-v="0.733426">73¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/georgia-scratch-offs/super-sized-bucks-power-25x-1816/" data-game="1816">SUPER-SIZED BUCKS POWER 25X</a></td>
+  <td class="num" data-v="25">$25</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="2.34">1 in 2.34</td>
+  <td class="num" data-v="1">1 of 5</td>
+  <td class="num" data-v="0.800962">80¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/georgia-scratch-offs/500-000-cash-blowout-1890/" data-game="1890">$500,000 CA$H BLOWOUT</a></td>
@@ -1109,7 +1138,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="50000">$50,000</td>
   <td class="num" data-v="4.21">1 in 4.21</td>
-  <td class="num" data-v="34">34 of 276</td>
+  <td class="num" data-v="33">33 of 276</td>
   <td class="num" data-v="0.730069">73¢</td>
 </tr>
 <tr>
@@ -1261,7 +1290,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
   <td class="num" data-v="4.22">1 in 4.22</td>
-  <td class="num" data-v="3">3 of 7</td>
+  <td class="num" data-v="2">2 of 7</td>
   <td class="num" data-v="0.712595">71¢</td>
 </tr>
 <tr>
@@ -1317,7 +1346,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="2026">$2,026</td>
   <td class="num" data-v="4.26">1 in 4.26</td>
-  <td class="num" data-v="4">4 of 30</td>
+  <td class="num" data-v="3">3 of 30</td>
   <td class="num" data-v="0.709346">71¢</td>
 </tr>
 <tr>
@@ -1325,7 +1354,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="20">$20</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="3.09">1 in 3.09</td>
-  <td class="num" data-v="13878">13878 of 20777</td>
+  <td class="num" data-v="13845">13845 of 20777</td>
   <td class="num" data-v="0.790333">79¢</td>
 </tr>
 <tr>
@@ -1341,7 +1370,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="600">$600</td>
   <td class="num" data-v="3.26">1 in 3.26</td>
-  <td class="num" data-v="11474">11474 of 17411</td>
+  <td class="num" data-v="11436">11436 of 17411</td>
   <td class="num" data-v="0.772911">77¢</td>
 </tr>
 <tr>
@@ -1349,7 +1378,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="600">$600</td>
   <td class="num" data-v="3.26">1 in 3.26</td>
-  <td class="num" data-v="686">686 of 17442</td>
+  <td class="num" data-v="685">685 of 17442</td>
   <td class="num" data-v="0.774059">77¢</td>
 </tr>
 <tr>
@@ -1373,7 +1402,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.75">1 in 3.75</td>
-  <td class="num" data-v="3408">3408 of 8692</td>
+  <td class="num" data-v="3334">3334 of 8692</td>
   <td class="num" data-v="0.726871">73¢</td>
 </tr>
 <tr>
@@ -1381,7 +1410,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.51">1 in 3.51</td>
-  <td class="num" data-v="3568">3568 of 17719</td>
+  <td class="num" data-v="3539">3539 of 17719</td>
   <td class="num" data-v="0.772489">77¢</td>
 </tr>
 <tr>
@@ -1421,7 +1450,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="3.67">1 in 3.67</td>
-  <td class="num" data-v="383">383 of 10001</td>
+  <td class="num" data-v="381">381 of 10001</td>
   <td class="num" data-v="0.727069">73¢</td>
 </tr>
 <tr>
@@ -1461,7 +1490,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="4">1 in 4.00</td>
-  <td class="num" data-v="1069">1069 of 2192</td>
+  <td class="num" data-v="1053">1053 of 2192</td>
   <td class="num" data-v="0.780779">78¢</td>
 </tr>
 <tr>
@@ -1477,7 +1506,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="4.24">1 in 4.24</td>
-  <td class="num" data-v="10329">10329 of 30761</td>
+  <td class="num" data-v="10023">10023 of 30761</td>
   <td class="num" data-v="0.709022">71¢</td>
 </tr>
 <tr>
@@ -1485,7 +1514,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="4.19">1 in 4.19</td>
-  <td class="num" data-v="1002">1002 of 12015</td>
+  <td class="num" data-v="999">999 of 12015</td>
   <td class="num" data-v="0.709654">71¢</td>
 </tr>
 <tr>
@@ -1493,7 +1522,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="4.98">1 in 4.98</td>
-  <td class="num" data-v="5688">5688 of 500715</td>
+  <td class="num" data-v="5668">5668 of 500715</td>
   <td class="num" data-v="0.774876">77¢</td>
 </tr>
 <tr>
@@ -1704,14 +1733,14 @@ Georgia Lottery's own prize counts — worth checking before you hand over the m
 </div>
 
 <h2>What changed in Georgia this week</h2>
-<p>In the last seven days, 16 Georgia scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 17 Georgia scratch-offs lost at least one top prize.</p>
 <ul>
-  <li><a href="https://scratchwolf.com/georgia-scratch-offs/loteria-1322/">LOTERIA</a> <span class="gnum">#1322</span>: 1 top prize claimed, 15 of 96 left</li>
+  <li><a href="https://scratchwolf.com/georgia-scratch-offs/jumbo-bucks-classic-1411/">JUMBO BUCKS Classic</a> <span class="gnum">#1411</span>: 1 top prize claimed, 33 of 276 left</li>
   <li><a href="https://scratchwolf.com/georgia-scratch-offs/zany-8s-1928/">ZANY 8s</a> <span class="gnum">#1928</span>: 1 top prize claimed, 5 of 8 left</li>
-  <li><a href="https://scratchwolf.com/georgia-scratch-offs/100-200-300-and-1-000-ca-1822/">$100, $200, $300 and $1,000 CA</a> <span class="gnum">#1822</span>: 1 top prize claimed, 36 of 806 left</li>
-  <li><a href="https://scratchwolf.com/georgia-scratch-offs/hit-1-000-1894/">HIT $1,000</a> <span class="gnum">#1894</span>: 21 top prizes claimed, 13,878 of 20,777 left</li>
-  <li><a href="https://scratchwolf.com/georgia-scratch-offs/600-fever-1845/">$600 FEVER</a> <span class="gnum">#1845</span>: 3 top prizes claimed, 686 of 17,442 left</li>
-</ul><p class="note">The 5 biggest top prizes of 16 Georgia games that lost one.</p>
+  <li><a href="https://scratchwolf.com/georgia-scratch-offs/fast-money-1806/">FA$T MONEY</a> <span class="gnum">#1806</span>: 1 top prize claimed, 2 of 7 left</li>
+  <li><a href="https://scratchwolf.com/georgia-scratch-offs/kick-n-cash-1902/">KICK 'n CASH</a> <span class="gnum">#1902</span>: 1 top prize claimed, 3 of 30 left</li>
+  <li><a href="https://scratchwolf.com/georgia-scratch-offs/hit-1-000-1894/">HIT $1,000</a> <span class="gnum">#1894</span>: 40 top prizes claimed, 13,845 of 20,777 left</li>
+</ul><p class="note">The 5 biggest top prizes of 17 Georgia games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=GA" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="GA">
   <b>See which of these are actually worth buying</b>
@@ -1736,7 +1765,7 @@ Georgia Lottery's own prize counts — worth checking before you hand over the m
 effect, though not the strongest signal. Pick a tier to see every Georgia game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/georgia-scratch-offs/1-dollar/">$1 <span>(3)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/2-dollar/">$2 <span>(30)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/3-dollar/">$3 <span>(12)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/5-dollar/">$5 <span>(35)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/10-dollar/">$10 <span>(27)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/20-dollar/">$20 <span>(19)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/25-dollar/">$25 <span>(3)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/30-dollar/">$30 <span>(7)</span></a><a href="https://scratchwolf.com/georgia-scratch-offs/50-dollar/">$50 <span>(3)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Georgia scratch-offs: top prizes remaining and odds. Data as of December 28, 2026. https://scratchwolf.com/georgia-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Georgia scratch-offs: top prizes remaining and odds. Data as of December 29, 2026. https://scratchwolf.com/georgia-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fgeorgia-scratch-offs%2F">Tell us →</a></p>
 

@@ -169,6 +169,9 @@
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   </style>
@@ -254,7 +257,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <p class="sub">Prizes remaining and ticket value for 43 states and D.C., updated every morning.</p>
         <p class="sub">That is every state that sells scratch-offs. Each game gets a Buy
         Score, and the best in your state each morning is your <b>Wolf Pick</b>.</p>
-        <p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+        <p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
         <form class="picker" action="#states" onsubmit="return swPick(this)">
           <label for="sw-state">Your state</label>
           <div class="picker-row">
@@ -285,7 +288,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="wrap">
       <h2>AI Watch, with its record published</h2>
       <p>Every night a machine-learning model on ScratchWolf’s own server estimates which games are likely to lose
-      a top prize in the next two weeks. We score it against what really happened, every day. Of the games AI Watch flagged between September 29 and December 14, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often.</p>
+      a top prize in the next two weeks. We score it against what really happened, every day. Of the games AI Watch flagged between September 30 and December 15, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often.</p>
       <p><a href="https://scratchwolf.com/ai-watch/">See the AI Watch scorecard →</a></p>
     </div>
   </section>
@@ -349,6 +352,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script></div>
   </section>

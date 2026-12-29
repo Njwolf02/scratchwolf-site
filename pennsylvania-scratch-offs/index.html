@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -225,7 +231,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Pennsylvania scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 68 active Pennsylvania Lottery scratch-off games.","url":"https://scratchwolf.com/pennsylvania-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Pennsylvania scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"68 Pennsylvania Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Pennsylvania Lottery's own published data."}},{"@type":"Question","name":"Which Pennsylvania scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Candy-Coated Ca$h has the shortest published overall odds in Pennsylvania, at 1 in 2.72. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Do Pennsylvania scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 1 year after the game’s end-sale date, not from the day you bought the ticket. Check the last day for your game with the Pennsylvania Lottery."}},{"@type":"Question","name":"How often are these Pennsylvania prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Pennsylvania Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Pennsylvania"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Pennsylvania scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 75 active Pennsylvania Lottery scratch-off games.","url":"https://scratchwolf.com/pennsylvania-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-29","dateModified":"2026-12-29"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Pennsylvania scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"75 Pennsylvania Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Pennsylvania Lottery's own published data."}},{"@type":"Question","name":"Which Pennsylvania scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Candy-Coated Ca$h has the shortest published overall odds in Pennsylvania, at 1 in 2.72. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Do Pennsylvania scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 1 year after the game’s end-sale date, not from the day you bought the ticket. Check the last day for your game with the Pennsylvania Lottery."}},{"@type":"Question","name":"How often are these Pennsylvania prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Pennsylvania Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Pennsylvania"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -241,11 +247,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-25">December 25, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Pennsylvania</p>
 <h1>Pennsylvania Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-25">December 25, 2026</time>:</b> 68 Pennsylvania Lottery scratch-offs are on sale, from $1 to $50. The Pennsylvania Lottery publishes how many top prizes are left for every one of them. The biggest top prize still unclaimed is $14,500,000, on $1,000,000 a Year for Life.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> 75 Pennsylvania Lottery scratch-offs are on sale, from $1 to $50. The Pennsylvania Lottery publishes how many top prizes are left for every one of them. The biggest top prize still unclaimed is $14,500,000, on $1,000,000 a Year for Life.</p>
 <div class="appbar score-box" data-state="PA" data-name="Pennsylvania" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Pennsylvania game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -268,69 +274,69 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p>Tap your ticket price to see which games lead, then open that price in the free app.</p>
 <div class="prices">
 <details name="ticket-price">
-<summary><b>$1</b> 8 games</summary>
+<summary><b>$1</b> 9 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/gold-fish-1783/">GOLD FISH®</a> <span class="gnum">#1783</span>
   <span class="best-fig">1 in 7.6</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/500-a-week-for-life-1767/">$500 a Week for Life</a> <span class="gnum">#1767</span>
   <span class="best-fig">$350,000, 1 of 4 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/1-dollar/">All 8 $1 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/1-dollar/">All 9 $1 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=1" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $1 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$2</b> 6 games</summary>
+<summary><b>$2</b> 7 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/super-7s-1789/">Super 7s</a> <span class="gnum">#1789</span>
   <span class="best-fig">1 in 5.7</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/winner-winner-chicken-dinner-1800/">Winner Winner Chicken Dinner</a> <span class="gnum">#1800</span>
   <span class="best-fig">$25,000, 6 of 10 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/2-dollar/">All 6 $2 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/2-dollar/">All 7 $2 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=2" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $2 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$3</b> 4 games</summary>
+<summary><b>$3</b> 5 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/lights-camera-crossword-1788/">Lights, Camera, Crossword</a> <span class="gnum">#1788</span>
   <span class="best-fig">1 in 6.7</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/bonus-ball-bingo-1740/">Bonus Ball Bingo</a> <span class="gnum">#1740</span>
   <span class="best-fig">$50,000, 6 of 10 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/3-dollar/">All 4 $3 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/3-dollar/">All 5 $3 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=3" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $3 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$5</b> 15 games</summary>
+<summary><b>$5</b> 16 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/wild-side-1792/">Wild Side</a> <span class="gnum">#1792</span>
   <span class="best-fig">1 in 6.7</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/10-000-a-month-for-life-1765/">$10,000 a Month for Life</a> <span class="gnum">#1765</span>
   <span class="best-fig">$1,600,000, 1 of 5 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/5-dollar/">All 15 $5 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/5-dollar/">All 16 $5 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=5" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $5 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$10</b> 14 games</summary>
+<summary><b>$10</b> 15 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/candy-coated-cash-1803/">Candy-Coated Ca$h</a> <span class="gnum">#1803</span>
   <span class="best-fig">1 in 4.4</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-000-a-month-for-life-1764/">$20,000 a Month for Life</a> <span class="gnum">#1764</span>
   <span class="best-fig">$3,200,000, 4 of 6 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/10-dollar/">All 14 $10 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/10-dollar/">All 15 $10 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=10" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $10 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$20</b> 6 games</summary>
+<summary><b>$20</b> 7 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/merry-bright-1809/">Merry &amp; Bright</a> <span class="gnum">#1809</span>
   <span class="best-fig">1 in 5.3</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/500-000-a-year-for-life-1763/">$500,000 a Year for Life</a> <span class="gnum">#1763</span>
   <span class="best-fig">$7,250,000, 2 of 5 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-dollar/">All 6 $20 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-dollar/">All 7 $20 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=20" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $20 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
@@ -345,26 +351,26 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=30" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $30 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$50</b> 5 games</summary>
+<summary><b>$50</b> 6 games</summary>
 <ul class="best-list">
   <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/cash-money-1796/">Ca$h Money</a> <span class="gnum">#1796</span> and <a href="https://scratchwolf.com/pennsylvania-scratch-offs/million-dollar-win-it-all-1784/">Million Dollar Win It All</a> <span class="gnum">#1784</span>
   <span class="best-fig">1 in 3.6</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/pennsylvania-scratch-offs/1-000-000-a-year-for-life-1762/">$1,000,000 a Year for Life</a> <span class="gnum">#1762</span>
   <span class="best-fig">$14,500,000, 2 of 5 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/50-dollar/">All 5 $50 Pennsylvania games</a></p>
+<p class="note"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/50-dollar/">All 6 $50 Pennsylvania games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=PA&amp;price=50" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="PA">See every $50 Pennsylvania ticket ranked in the free app &rarr;</a>
 </details>
 </div>
 <p class="note">We name no ticket on value: a value figure needs the odds, or the number printed, of every prize as well as how many are left, and the Pennsylvania Lottery does not publish that for enough games. We would rather say so than guess.</p>
 </section>
-<p class="sub">All 68 active Pennsylvania Lottery scratch-off games, with top prizes still
+<p class="sub">All 75 active Pennsylvania Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 16 Pennsylvania games likely to lose a top prize in the next two weeks. The app shows the top one free. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="PA">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 17 Pennsylvania games likely to lose a top prize in the next two weeks. The app shows the top one free. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="PA">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=PA" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="PA">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 21, AI Watch flagged 15 Pennsylvania games; 0 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 29 and December 14, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 22, AI Watch flagged 15 Pennsylvania games; 0 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 30 and December 15, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="PA" data-name="Pennsylvania" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>Know which Pennsylvania scratch-offs lost their top prizes before you buy.</b>
@@ -381,10 +387,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 <p class="note">Sort by price, top prize, overall odds, top prizes left or payout at launch with the column headings. Payout at launch is the prize money each game's whole print run pays per $1, from the Pennsylvania Lottery's printed prize table. A dash is a figure the Pennsylvania Lottery does not publish, or one its table cannot prove; it always sorts last.</p>
-<div class="table-wrap later" style="contain-intrinsic-size:auto 4952px">
+<div class="table-wrap later" style="contain-intrinsic-size:auto 5456px">
 <table data-sortable>
 <thead><tr><th data-sort="text">Game</th><th class="num" data-sort="num">Price</th><th class="num" data-sort="num" data-first="desc">Top prize</th>
 <th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th><th class="num" data-sort="num" data-first="desc">Payout at launch</th></tr></thead>
@@ -510,20 +520,20 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.783146">78¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/game-show-experience-1802/" data-game="1802">GAME SHOW EXPERIENCE</a></td>
-  <td class="num" data-v="30">$30</td>
-  <td class="num" data-v="1000000">$1,000,000</td>
-  <td class="num" data-v="2.74">1 in 2.74</td>
-  <td class="num" data-v="4">4 of 5</td>
-  <td class="num" data-v="0.792472">79¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/triple-red-777-1780/" data-game="1780">Triple Red 777</a></td>
   <td class="num" data-v="30">$30</td>
   <td class="num" data-v="1000000">$1,000,000</td>
   <td class="num" data-v="3.11">1 in 3.11</td>
   <td class="num" data-v="4">4 of 7</td>
   <td class="num" data-v="0.793031">79¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/game-show-experience-1802/" data-game="1802">GAME SHOW EXPERIENCE</a></td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="1000000">$1,000,000</td>
+  <td class="num" data-v="2.74">1 in 2.74</td>
+  <td class="num" data-v="4">4 of 5</td>
+  <td class="num" data-v="0.792472">79¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/million-dollar-win-it-all-1784/" data-game="1784">Million Dollar Win It All</a></td>
@@ -612,6 +622,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3.82">1 in 3.82</td>
   <td class="num" data-v="4">4</td>
   <td class="num" data-v="0.735065">74¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/500x-the-money-1815/" data-game="1815">500X the Money</a></td>
+  <td class="num" data-v="50">$50</td>
+  <td class="num" data-v="500000">$500,000</td>
+  <td class="num" data-v="3.79">1 in 3.79</td>
+  <td class="num" data-v="20">20 of 20</td>
+  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/lady-luck-1724/" data-game="1724">Lady Luck</a></td>
@@ -726,12 +744,28 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.713413">71¢</td>
 </tr>
 <tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/200x-the-money-1816/" data-game="1816">200X the Money</a></td>
+  <td class="num" data-v="20">$20</td>
+  <td class="num" data-v="200000">$200,000</td>
+  <td class="num" data-v="3.24">1 in 3.24</td>
+  <td class="num" data-v="20">20 of 20</td>
+  <td class="num" data-v="0.572331">57¢</td>
+</tr>
+<tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/wild-side-1792/" data-game="1792">Wild Side</a></td>
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="150000">$150,000</td>
   <td class="num" data-v="3.45">1 in 3.45</td>
   <td class="num" data-v="7">7 of 10</td>
   <td class="num" data-v="0.745205">75¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/100x-the-money-1817/" data-game="1817">100X the Money</a></td>
+  <td class="num" data-v="10">$10</td>
+  <td class="num" data-v="100000">$100,000</td>
+  <td class="num" data-v="3.24">1 in 3.24</td>
+  <td class="num" data-v="20">20 of 20</td>
+  <td class="num" data-v="0.607287">61¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/gus-1782/" data-game="1782">GUS®</a></td>
@@ -774,6 +808,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.66272">66¢</td>
 </tr>
 <tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/50x-the-money-1818/" data-game="1818">50X the Money</a></td>
+  <td class="num" data-v="5">$5</td>
+  <td class="num" data-v="50000">$50,000</td>
+  <td class="num" data-v="3.59">1 in 3.59</td>
+  <td class="num" data-v="20">20 of 20</td>
+  <td class="num" data-v="0.576219">58¢</td>
+</tr>
+<tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/lights-camera-crossword-1788/" data-game="1788">Lights, Camera, Crossword</a></td>
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="30000">$30,000</td>
@@ -798,12 +840,28 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.704533">70¢</td>
 </tr>
 <tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/white-hot-bingo-1819/" data-game="1819">White Hot Bingo</a></td>
+  <td class="num" data-v="3">$3</td>
+  <td class="num" data-v="25000">$25,000</td>
+  <td class="num" data-v="3.77">1 in 3.77</td>
+  <td class="num" data-v="10">10 of 10</td>
+  <td class="num" data-v="0.513184">51¢</td>
+</tr>
+<tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/super-7s-1789/" data-game="1789">Super 7s</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="17000">$17,000</td>
   <td class="num" data-v="3.38">1 in 3.38</td>
   <td class="num" data-v="3">3 of 7</td>
   <td class="num" data-v="0.704762">70¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/wild-about-you-1820/" data-game="1820">Wild About You</a></td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="14000">$14,000</td>
+  <td class="num" data-v="3.71">1 in 3.71</td>
+  <td class="num" data-v="7">7 of 7</td>
+  <td class="num" data-v="">—</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/minty-multiplier-1813/" data-game="1813">Minty Multiplier</a></td>
@@ -886,6 +944,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.655997">66¢</td>
 </tr>
 <tr>
+  <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/uno-1821/" data-game="1821">UNO™</a></td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="2000">$2,000</td>
+  <td class="num" data-v="4.15">1 in 4.15</td>
+  <td class="num" data-v="20">20 of 20</td>
+  <td class="num" data-v="0.6081">61¢</td>
+</tr>
+<tr>
   <td><a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-frenzy-1794/" data-game="1794">$20 Frenzy</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="2000">$2,000</td>
@@ -947,7 +1013,7 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 
 
 <h2>What changed in Pennsylvania this week</h2>
-<p>In the last seven days, 5 Pennsylvania scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 5 Pennsylvania scratch-offs lost at least one top prize. 7 new games went on sale.</p>
 <ul>
   <li><a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-frenzy-1794/">$20 Frenzy</a> <span class="gnum">#1794</span>: 2 top prizes claimed, 40 of 100 left</li>
   <li><a href="https://scratchwolf.com/pennsylvania-scratch-offs/cash-grab-1806/">Cash Grab</a> <span class="gnum">#1806</span>: 1 top prize claimed, 37 of 50 left</li>
@@ -963,7 +1029,7 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 </a>
 <h2>Pennsylvania scratch-offs — common questions</h2>
 <h3>How many Pennsylvania scratch-off games are on sale right now?</h3>
-<p>68 Pennsylvania Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Pennsylvania Lottery's own published data.</p>
+<p>75 Pennsylvania Lottery scratch-off games are currently active, at 8 different ticket prices. ScratchWolf recounts every one of them each morning from the Pennsylvania Lottery's own published data.</p>
 <h3>Which Pennsylvania scratch-off has the shortest overall odds?</h3>
 <p>Candy-Coated Ca$h has the shortest published overall odds in Pennsylvania, at 1 in 2.72. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
 <h3>Do Pennsylvania scratch-offs expire?</h3>
@@ -976,8 +1042,8 @@ and they are fixed the day a game is printed, while the prizes still unclaimed c
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
 effect, though not the strongest signal. Pick a tier to see every Pennsylvania game at that
 price, ranked.</p>
-<div class="pricetiers"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/1-dollar/">$1 <span>(8)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/2-dollar/">$2 <span>(6)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/3-dollar/">$3 <span>(4)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/5-dollar/">$5 <span>(15)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/10-dollar/">$10 <span>(14)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-dollar/">$20 <span>(6)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/30-dollar/">$30 <span>(10)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/50-dollar/">$50 <span>(5)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Pennsylvania scratch-offs: top prizes remaining and odds. Data as of December 25, 2026. https://scratchwolf.com/pennsylvania-scratch-offs/</p>
+<div class="pricetiers"><a href="https://scratchwolf.com/pennsylvania-scratch-offs/1-dollar/">$1 <span>(9)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/2-dollar/">$2 <span>(7)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/3-dollar/">$3 <span>(5)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/5-dollar/">$5 <span>(16)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/10-dollar/">$10 <span>(15)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/20-dollar/">$20 <span>(7)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/30-dollar/">$30 <span>(10)</span></a><a href="https://scratchwolf.com/pennsylvania-scratch-offs/50-dollar/">$50 <span>(6)</span></a></div>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Pennsylvania scratch-offs: top prizes remaining and odds. Data as of December 29, 2026. https://scratchwolf.com/pennsylvania-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fpennsylvania-scratch-offs%2F">Tell us →</a></p>
 

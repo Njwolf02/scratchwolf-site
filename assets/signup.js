@@ -13,6 +13,8 @@
 //   email_signup_submit  the code was sent — state, page_type
 //   game_watch_submit    a game page's confirm email was sent — the same plus game_number
 //   email_signup_error   a failure the visitor saw, by step and reason
+//   signup_code_resent   a new code was asked for and sent — never counted as a second submit
+//   signup_email_changed the visitor went back to correct the address
 //   login / sign_up      the code was confirmed (sign_up only for a new account)
 //   game_tracked         the game joined the account's tracked list — method one_tap (signup until 2026-12-24)
 //   track_limit_shown    a free account already tracking 3 was offered Premium for this one
@@ -35,6 +37,10 @@
   var codeRow = form.querySelector('.signup-code');
   var msg = form.querySelector('.signup-msg');
   var button = form.querySelector('button[type=submit]');
+  var sendLabel = button.textContent;
+  // "Send a new code" and "Use a different email", shown while a code is awaited. Until 2026-12-28 the address locked with no
+  // way back: a typo, or a code in spam, ended the sign-up. Absent on a page saved before then.
+  var help = form.querySelector('.signup-help');
   var step = 'email';
   var address = '';
   var signedIn = null;   // the /v1/me body when this visitor already has a session (game pages only)
@@ -182,15 +188,50 @@
     call('POST', '/v1/auth/request-link', { email: address, state: state }).then(function (r) {
       if (!r.ok) return refused(r);
       track('email_signup_submit', about());
-      step = 'code';
-      email.readOnly = true;
-      codeRow.hidden = false;
-      button.textContent = 'Confirm';
-      say('We emailed a 6-digit code to ' + address + '. Type it here, or tap the link in that email.');
+      awaitCode(true);
+      say('We emailed a 6-digit code to ' + address + '. Type it here, or tap the link in that email. Not there? Look in spam or Promotions.');
       code.focus();
     }).catch(function () {
       unreachable('email');
     }).then(function () { busy(false); });
+  }
+
+  // The two halves of the box: asking for the address, and waiting for the code sent to it.
+  function awaitCode(on) {
+    step = on ? 'code' : 'email';
+    email.readOnly = on;
+    codeRow.hidden = !on;
+    code.value = '';
+    button.textContent = on ? 'Confirm' : sendLabel;
+    if (help) help.hidden = !on;
+  }
+
+  function resendCode() {
+    if (button.disabled) return;
+    busy(true, 'Sending…');
+    call('POST', '/v1/auth/request-link', { email: address, state: state }).then(function (r) {
+      if (!r.ok) return refused(r);
+      track('signup_code_resent', about());
+      code.value = '';
+      say('We sent a new code to ' + address + '. Use the newest one. Not there? Look in spam or Promotions.');
+      code.focus();
+    }).catch(function () {
+      unreachable('email');
+    }).then(function () { busy(false); });
+  }
+
+  function changeEmail() {
+    if (button.disabled) return;
+    track('signup_email_changed', about());
+    awaitCode(false);
+    say('');
+    email.focus();
+    email.select();
+  }
+
+  if (help) {
+    help.querySelector('[data-signup-resend]').addEventListener('click', resendCode);
+    help.querySelector('[data-signup-change]').addEventListener('click', changeEmail);
   }
 
   function askAboutGame() {

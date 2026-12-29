@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -225,7 +231,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Arkansas scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 57 active Arkansas Lottery scratch-off games.","url":"https://scratchwolf.com/arkansas-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-28","dateModified":"2026-12-28"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Arkansas scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"57 Arkansas Lottery scratch-off games are currently active, at 6 different ticket prices. ScratchWolf recounts every one of them each morning from the Arkansas Lottery's own published data."}},{"@type":"Question","name":"Which Arkansas scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Instant Million has the shortest published overall odds in Arkansas, at 1 in 2.96. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Arkansas scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"2 Arkansas games are still listed with every advertised top prize already claimed: Xtreme Money, Bingo X20. They are listed in full above."}},{"@type":"Question","name":"How often are these Arkansas prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Arkansas Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Arkansas"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Arkansas scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 57 active Arkansas Lottery scratch-off games.","url":"https://scratchwolf.com/arkansas-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-29","dateModified":"2026-12-29"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Arkansas scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"57 Arkansas Lottery scratch-off games are currently active, at 6 different ticket prices. ScratchWolf recounts every one of them each morning from the Arkansas Lottery's own published data."}},{"@type":"Question","name":"Which Arkansas scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Instant Million has the shortest published overall odds in Arkansas, at 1 in 2.96. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Arkansas scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"2 Arkansas games are still listed with every advertised top prize already claimed: Xtreme Money, Bingo X20. They are listed in full above."}},{"@type":"Question","name":"How often are these Arkansas prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Arkansas Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Arkansas"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -241,11 +247,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Arkansas</p>
 <h1>Arkansas Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> Of the 53 Arkansas games with a firm value-left figure, Instant Million ($20) has the most value left per $1, at 88¢. 57 Arkansas Lottery scratch-offs are on sale, from $1 to $20. The Arkansas Lottery publishes how many top prizes are left for every one of them, and 2 are still listed with every top prize gone. The biggest top prize still unclaimed is $1,000,000, on Instant Million.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> Of the 53 Arkansas games with a firm value-left figure, Instant Million ($20) has the most value left per $1, at 88¢. 57 Arkansas Lottery scratch-offs are on sale, from $1 to $20. The Arkansas Lottery publishes how many top prizes are left for every one of them, and 2 are still listed with every top prize gone. The biggest top prize still unclaimed is $1,000,000, on Instant Million.</p>
 <div class="appbar score-box" data-state="AR" data-name="Arkansas" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Arkansas game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -272,6 +278,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/arkansas-scratch-offs/crazy-dough-896/">Crazy Dough</a> <span class="gnum">#896</span>
   <span class="best-fig">62¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/arkansas-scratch-offs/wild-doubler-892/">Wild Doubler</a> <span class="gnum">#892</span>
+  <span class="best-fig">1 in 4.55</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/arkansas-scratch-offs/trip-7s-915/">Trip 7s</a> <span class="gnum">#915</span> and <a href="https://scratchwolf.com/arkansas-scratch-offs/lucky-7s-878/">Lucky 7s</a> <span class="gnum">#878</span>
   <span class="best-fig">$7,000, 2 of 3 left</span></li>
 </ul>
@@ -283,6 +291,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/arkansas-scratch-offs/x20-the-cash-905/">X20 the Cash</a> <span class="gnum">#905</span>
   <span class="best-fig">69¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/arkansas-scratch-offs/secret-santa-920/">Secret Santa</a> <span class="gnum">#920</span>
+  <span class="best-fig">1 in 3.96</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/arkansas-scratch-offs/20x-883/">20X</a> <span class="gnum">#883</span>
   <span class="best-fig">$25,000, 2 of 3 left</span></li>
 </ul>
@@ -294,6 +304,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/arkansas-scratch-offs/money-cashword-901/">Money Cashword</a> <span class="gnum">#901</span>
   <span class="best-fig">69¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/arkansas-scratch-offs/bingo-extra-912/">Bingo Extra</a> <span class="gnum">#912</span>
+  <span class="best-fig">1 in 3.51</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/arkansas-scratch-offs/money-cashword-901/">Money Cashword</a> <span class="gnum">#901</span> and <a href="https://scratchwolf.com/arkansas-scratch-offs/bingo-extra-912/">Bingo Extra</a> <span class="gnum">#912</span>
   <span class="best-fig">$75,000, 2 of 3 left</span></li>
 </ul>
@@ -305,6 +317,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/arkansas-scratch-offs/x50-the-cash-906/">X50 the Cash</a> <span class="gnum">#906</span>
   <span class="best-fig">76¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/arkansas-scratch-offs/diamond-7s-894/">Diamond 7s</a> <span class="gnum">#894</span>
+  <span class="best-fig">1 in 3.63</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/arkansas-scratch-offs/x50-the-cash-906/">X50 the Cash</a> <span class="gnum">#906</span>
   <span class="best-fig">$100,000, 3 of 3 left</span></li>
 </ul>
@@ -316,6 +330,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/arkansas-scratch-offs/cash-mania-899/">Cash Mania</a> <span class="gnum">#899</span>
   <span class="best-fig">83¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/arkansas-scratch-offs/triple-red-777-918/">Triple Red 777</a> <span class="gnum">#918</span>
+  <span class="best-fig">1 in 2.97</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/arkansas-scratch-offs/100x-885/">100X</a> <span class="gnum">#885</span>
   <span class="best-fig">$250,000, 1 of 3 left</span></li>
 </ul>
@@ -327,6 +343,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/arkansas-scratch-offs/instant-million-868/">Instant Million</a> <span class="gnum">#868</span>
   <span class="best-fig">88¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/arkansas-scratch-offs/instant-million-868/">Instant Million</a> <span class="gnum">#868</span>
+  <span class="best-fig">1 in 2.96</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/arkansas-scratch-offs/instant-million-868/">Instant Million</a> <span class="gnum">#868</span> and <a href="https://scratchwolf.com/arkansas-scratch-offs/1-000-000-supreme-923/">$1,000,000 Supreme</a> <span class="gnum">#923</span>
   <span class="best-fig">$1,000,000, 2 of 3 left</span></li>
 </ul>
@@ -347,10 +365,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="sub">All 57 active Arkansas Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
-  <p><b>AI Watch</b> is flagging 6 Arkansas games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="AR">Premium shows the top 5 →</a></p>
+  <p><b>AI Watch</b> is flagging 5 Arkansas games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="AR">Premium shows all 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=AR" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="AR">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 21, AI Watch flagged 6 Arkansas games; 0 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 29 and December 14, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 22, AI Watch flagged 7 Arkansas games; 3 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 30 and December 15, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="AR" data-name="Arkansas" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>2 Arkansas scratch-offs are still listed with every top prize gone. Know which before you buy.</b>
@@ -367,6 +385,10 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 <p class="note">Sort by price, top prize, overall odds, top prizes left or payout at launch with the column headings. Payout at launch is the prize money each game's whole print run pays per $1, from the Arkansas Lottery's printed prize table. A dash is a figure the Arkansas Lottery does not publish, or one its table cannot prove; it always sorts last.</p>
@@ -624,14 +646,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.679205">68¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/arkansas-scratch-offs/money-bags-multiplier-924/" data-game="924">Money Bags Multiplier</a></td>
-  <td class="num" data-v="2">$2</td>
-  <td class="num" data-v="20000">$20,000</td>
-  <td class="num" data-v="4.17">1 in 4.17</td>
-  <td class="num" data-v="2">2 of 2</td>
-  <td class="num" data-v="0.663534">66¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/arkansas-scratch-offs/triple-win-893/" data-game="893">Triple Win</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
@@ -656,6 +670,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.653184">65¢</td>
 </tr>
 <tr>
+  <td><a href="https://scratchwolf.com/arkansas-scratch-offs/money-bags-multiplier-924/" data-game="924">Money Bags Multiplier</a></td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="20000">$20,000</td>
+  <td class="num" data-v="4.17">1 in 4.17</td>
+  <td class="num" data-v="1">1 of 2</td>
+  <td class="num" data-v="0.663534">66¢</td>
+</tr>
+<tr>
   <td><a href="https://scratchwolf.com/arkansas-scratch-offs/win-it-all-911/" data-game="911">Win It All</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="20000">$20,000</td>
@@ -668,7 +690,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.67">1 in 3.67</td>
-  <td class="num" data-v="9">9 of 12</td>
+  <td class="num" data-v="8">8 of 12</td>
   <td class="num" data-v="0.683704">68¢</td>
 </tr>
 <tr>
@@ -676,7 +698,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="10000">$10,000</td>
   <td class="num" data-v="3.01">1 in 3.01</td>
-  <td class="num" data-v="75">75 of 160</td>
+  <td class="num" data-v="72">72 of 160</td>
   <td class="num" data-v="0.760884">76¢</td>
 </tr>
 <tr>
@@ -740,7 +762,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="2000">$2,000</td>
   <td class="num" data-v="3.96">1 in 3.96</td>
-  <td class="num" data-v="4">4 of 15</td>
+  <td class="num" data-v="3">3 of 15</td>
   <td class="num" data-v="0.657239">66¢</td>
 </tr>
 <tr>
@@ -748,7 +770,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="3.7">1 in 3.70</td>
-  <td class="num" data-v="990">990 of 1510</td>
+  <td class="num" data-v="975">975 of 1510</td>
   <td class="num" data-v="0.721966">72¢</td>
 </tr>
 <tr>
@@ -756,7 +778,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.84">1 in 3.84</td>
-  <td class="num" data-v="1614">1614 of 4410</td>
+  <td class="num" data-v="1603">1603 of 4410</td>
   <td class="num" data-v="0.724146">72¢</td>
 </tr>
 <tr>
@@ -796,7 +818,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="3">$3</td>
   <td class="num" data-v="200">$200</td>
   <td class="num" data-v="3.7">1 in 3.70</td>
-  <td class="num" data-v="151">151 of 1050</td>
+  <td class="num" data-v="148">148 of 1050</td>
   <td class="num" data-v="0.676918">68¢</td>
 </tr>
 <tr>
@@ -804,7 +826,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="8.85">1 in 8.85</td>
-  <td class="num" data-v="63567">63567 of 72630</td>
+  <td class="num" data-v="63265">63265 of 72630</td>
   <td class="num" data-v="0.763127">76¢</td>
 </tr>
 <tr>
@@ -812,7 +834,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="8.86">1 in 8.86</td>
-  <td class="num" data-v="12470">12470 of 78608</td>
+  <td class="num" data-v="12455">12455 of 78608</td>
   <td class="num" data-v="0.761881">76¢</td>
 </tr>
 <tr>
@@ -828,7 +850,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="50">$50</td>
   <td class="num" data-v="4.64">1 in 4.64</td>
-  <td class="num" data-v="1966">1966 of 4617</td>
+  <td class="num" data-v="1950">1950 of 4617</td>
   <td class="num" data-v="0.621184">62¢</td>
 </tr>
 </tbody>
@@ -867,14 +889,14 @@ Arkansas Lottery's own prize counts — worth checking before you hand over the 
 </div>
 
 <h2>What changed in Arkansas this week</h2>
-<p>In the last seven days, 11 Arkansas scratch-offs lost at least one top prize.</p>
+<p>In the last seven days, 14 Arkansas scratch-offs lost at least one top prize.</p>
 <ul>
-  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/10-000-burst-907/">$10,000 Burst</a> <span class="gnum">#907</span>: 1 top prize claimed, 75 of 160 left</li>
-  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/1-000-rollout-917/">$1,000 Rollout</a> <span class="gnum">#917</span>: 17 top prizes claimed, 990 of 1,510 left</li>
-  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/win-500-898/">Win $500!</a> <span class="gnum">#898</span>: 67 top prizes claimed, 1,614 of 4,410 left</li>
-  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/white-elephant-919/">White Elephant</a> <span class="gnum">#919</span>: 7 top prizes claimed, 32 of 66 left</li>
-  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/americas-250th-897/">America's 250th</a> <span class="gnum">#897</span>: 5 top prizes claimed, 299 of 1,487 left</li>
-</ul><p class="note">The 5 biggest top prizes of 11 Arkansas games that lost one.</p>
+  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/money-bags-multiplier-924/">Money Bags Multiplier</a> <span class="gnum">#924</span>: 1 top prize claimed, 1 of 2 left</li>
+  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/10-000-burst-907/">$10,000 Burst</a> <span class="gnum">#907</span>: 4 top prizes claimed, 72 of 160 left</li>
+  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/snowman-slingo-921/">Snowman Slingo®</a> <span class="gnum">#921</span>: 1 top prize claimed, 8 of 12 left</li>
+  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/secret-santa-920/">Secret Santa</a> <span class="gnum">#920</span>: 1 top prize claimed, 3 of 15 left</li>
+  <li><a href="https://scratchwolf.com/arkansas-scratch-offs/1-000-rollout-917/">$1,000 Rollout</a> <span class="gnum">#917</span>: 24 top prizes claimed, 975 of 1,510 left</li>
+</ul><p class="note">The 5 biggest top prizes of 14 Arkansas games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=AR" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="AR">
   <b>See which of these are actually worth buying</b>
@@ -897,7 +919,7 @@ Arkansas Lottery's own prize counts — worth checking before you hand over the 
 effect, though not the strongest signal. Pick a tier to see every Arkansas game at that
 price, ranked.</p>
 <div class="pricetiers"><a href="https://scratchwolf.com/arkansas-scratch-offs/1-dollar/">$1 <span>(9)</span></a><a href="https://scratchwolf.com/arkansas-scratch-offs/2-dollar/">$2 <span>(10)</span></a><a href="https://scratchwolf.com/arkansas-scratch-offs/3-dollar/">$3 <span>(5)</span></a><a href="https://scratchwolf.com/arkansas-scratch-offs/5-dollar/">$5 <span>(12)</span></a><a href="https://scratchwolf.com/arkansas-scratch-offs/10-dollar/">$10 <span>(15)</span></a><a href="https://scratchwolf.com/arkansas-scratch-offs/20-dollar/">$20 <span>(6)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Arkansas scratch-offs: top prizes remaining and odds. Data as of December 28, 2026. https://scratchwolf.com/arkansas-scratch-offs/</p>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Arkansas scratch-offs: top prizes remaining and odds. Data as of December 29, 2026. https://scratchwolf.com/arkansas-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Farkansas-scratch-offs%2F">Tell us →</a></p>
 

@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -241,13 +247,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/mississippi-scratch-offs/">Mississippi</a> › $1 tickets</p>
 <h1>Best $1 Scratch-Offs in Mississippi</h1>
 <section class="best" aria-labelledby="best">
 <h2 id="best">Best $1 tickets in Mississippi</h2>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> Of the 6 Mississippi $1 games with a firm value-left figure, 2027 has the most value left per $1, at 60¢.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> Of the 6 Mississippi $1 games with a firm value-left figure, 2027 has the most value left per $1, at 60¢.</p>
 <ol class="best-list">
   <li><a href="https://scratchwolf.com/mississippi-scratch-offs/2027-276/">2027</a> <span class="gnum">#276</span>
   <span class="best-fig"><b>60¢</b> of prizes left per $1 · top prizes left: 9 of 10</span></li>
@@ -257,6 +263,32 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <span class="best-fig"><b>58¢</b> of prizes left per $1 · top prizes left: 2 of 3</span></li>
 </ol>
 <p class="note">Value left is the prize money still unclaimed per $1 of tickets still unsold, from the Mississippi Lottery’s own counts. The other 3 have no figure, or one that is modelled or comes late in the game, where it leans high.</p>
+<h3>If something else matters more to you</h3>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/mississippi-scratch-offs/fast-bucks-253/">Fast Bucks</a> <span class="gnum">#253</span>
+  <span class="best-fig">1 in 8.6</span></li>
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-7s-261/">Lucky 7s</a> <span class="gnum">#261</span>
+  <span class="best-fig">$7,000, 2 of 3 left</span></li>
+</ul>
+<p class="note"><a href="#all-games">Jump to all 9 $1 Mississippi games &darr;</a></p>
+<div class="appbar score-box" data-state="MS" data-name="$1 Mississippi" data-tier="$1" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top $1 Mississippi pick</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
+  <a href="https://scratchwolf.com/app/browse?state=MS&amp;price=1" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="MS">See all 9 $1 Mississippi tickets ranked →</a>
+  <div class="score-offer" hidden>
+    <p><b>Get an email when a top prize goes.</b> Premium does that for every game you track (free: 3), and shows the 5 Mississippi games AI Watch says are likeliest to lose a top prize next.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="price_picks_new" data-ga-state="MS">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="price_picks" data-ga-state="MS">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
+</div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+
 <h3>Skip if you want the top prize</h3>
 <p>2 $1 Mississippi games are still listed with every top prize already claimed:</p>
 <ul class="best-list">
@@ -265,12 +297,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <li><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-numbers-204/">Lucky Numbers</a> <span class="gnum">#204</span>
   <span class="best-fig">$1 · its $5,000 top prize is gone</span></li>
 </ul>
-<div class="appbar">
-  <p>The app gives all 9 a Buy Score, worked out again every morning.</p>
-  <a href="https://scratchwolf.com/app/browse?state=MS&amp;price=1" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="MS">See all 9 $1 Mississippi tickets ranked →</a>
-</div>
 </section>
-<p class="lead">9 $1 Mississippi scratch-offs are listed by the Mississippi Lottery, and 7 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 4.61, on Fast Bucks.</p>
 
 <p class="more">Other Mississippi ticket prices: <a href="https://scratchwolf.com/mississippi-scratch-offs/2-dollar/">$2</a> · <a href="https://scratchwolf.com/mississippi-scratch-offs/3-dollar/">$3</a> · <a href="https://scratchwolf.com/mississippi-scratch-offs/5-dollar/">$5</a> · <a href="https://scratchwolf.com/mississippi-scratch-offs/10-dollar/">$10</a> · <a href="https://scratchwolf.com/mississippi-scratch-offs/20-dollar/">$20</a></p>
 
@@ -289,84 +316,78 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
-<h2>$1 Mississippi scratch-offs, ranked</h2>
-<p class="sub">All 9 $1 Mississippi Lottery scratch-off games, ranked by the overall
-odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
+<h2 id="all-games">All 9 $1 Mississippi scratch-offs</h2>
+<p class="note">Shortest printed odds first; tap a heading to sort.</p>
 <div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Game</th><th>Overall odds</th><th>Top prize</th><th>Top prizes left</th></tr></thead>
+<table class="fit" data-sortable>
+  <thead><tr><th data-sort="text">Game</th><th data-sort="num" data-first="desc">Top prizes left</th><th data-sort="num" data-first="desc">Top prize</th><th data-sort="num">Overall odds</th></tr></thead>
   <tbody>
   <tr>
-  <td>1</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/fast-bucks-253/">Fast Bucks</a> <span class="gnum">#253</span></td>
-  <td>1 in 4.61</td>
-  <td>$200</td>
-  <td>88 of 323</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/fast-bucks-253/" data-game="253">Fast Bucks</a> <span class="gnum">#253</span></td>
+  <td data-v="88">88 of 323</td>
+  <td data-v="200">$200</td>
+  <td data-v="4.61">1 in 4.61</td>
   </tr>
   <tr>
-  <td>2</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/hit-50-250/">Hit $50</a> <span class="gnum">#250</span></td>
-  <td>1 in 4.73</td>
-  <td>$500</td>
-  <td>5 of 32</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/hit-50-250/" data-game="250">Hit $50</a> <span class="gnum">#250</span></td>
+  <td data-v="4">4 of 32</td>
+  <td data-v="500">$500</td>
+  <td data-v="4.73">1 in 4.73</td>
   </tr>
   <tr>
-  <td>3</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/3-times-lucky-162/">3 Times Lucky</a> <span class="gnum">#162</span></td>
-  <td>1 in 4.75</td>
-  <td>$3,000</td>
-  <td>8 of 24</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/3-times-lucky-162/" data-game="162">3 Times Lucky</a> <span class="gnum">#162</span></td>
+  <td data-v="8">8 of 24</td>
+  <td data-v="3000">$3,000</td>
+  <td data-v="4.75">1 in 4.75</td>
   </tr>
   <tr>
-  <td>4</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-7s-261/">Lucky 7s</a> <span class="gnum">#261</span></td>
-  <td>1 in 4.75</td>
-  <td>$7,000</td>
-  <td>2 of 3</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-7s-261/" data-game="261">Lucky 7s</a> <span class="gnum">#261</span></td>
+  <td data-v="2">2 of 3</td>
+  <td data-v="7000">$7,000</td>
+  <td data-v="4.75">1 in 4.75</td>
   </tr>
   <tr>
-  <td>5</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/quick-7s-227/">Quick 7s</a> <span class="gnum">#227</span></td>
-  <td>1 in 4.78</td>
-  <td>$7,000</td>
-  <td>0 of 5</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/quick-7s-227/" data-game="227">Quick 7s</a> <span class="gnum">#227</span></td>
+  <td data-v="0">0 of 5</td>
+  <td data-v="7000">$7,000</td>
+  <td data-v="4.78">1 in 4.78</td>
   </tr>
   <tr>
-  <td>6</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/5-grand-272/">5 Grand</a> <span class="gnum">#272</span></td>
-  <td>1 in 4.81</td>
-  <td>$5,000</td>
-  <td>1 of 2</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/5-grand-272/" data-game="272">5 Grand</a> <span class="gnum">#272</span></td>
+  <td data-v="1">1 of 2</td>
+  <td data-v="5000">$5,000</td>
+  <td data-v="4.81">1 in 4.81</td>
   </tr>
   <tr>
-  <td>7</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/2027-276/">2027</a> <span class="gnum">#276</span></td>
-  <td>1 in 4.82</td>
-  <td>$2,027</td>
-  <td>9 of 10</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/2027-276/" data-game="276">2027</a> <span class="gnum">#276</span></td>
+  <td data-v="9">9 of 10</td>
+  <td data-v="2027">$2,027</td>
+  <td data-v="4.82">1 in 4.82</td>
   </tr>
   <tr>
-  <td>8</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-numbers-204/">Lucky Numbers</a> <span class="gnum">#204</span></td>
-  <td>1 in 4.82</td>
-  <td>$5,000</td>
-  <td>0 of 2</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/lucky-numbers-204/" data-game="204">Lucky Numbers</a> <span class="gnum">#204</span></td>
+  <td data-v="0">0 of 2</td>
+  <td data-v="5000">$5,000</td>
+  <td data-v="4.82">1 in 4.82</td>
   </tr>
   <tr>
-  <td>9</td>
-  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/rapid-refund-233/">Rapid Refund</a> <span class="gnum">#233</span></td>
-  <td>1 in 4.82</td>
-  <td>$5,000</td>
-  <td>2 of 5</td>
+  <td><a href="https://scratchwolf.com/mississippi-scratch-offs/rapid-refund-233/" data-game="233">Rapid Refund</a> <span class="gnum">#233</span></td>
+  <td data-v="2">2 of 5</td>
+  <td data-v="5000">$5,000</td>
+  <td data-v="4.82">1 in 4.82</td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note">Ordered by the overall odds printed on each ticket, shortest first. Odds and prize
-counts come from the Mississippi Lottery.</p>
+<p class="note">Odds and prize counts come from the Mississippi Lottery. We recount them every morning.</p>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
 
 <h2>A shorter-odds ticket is not automatically the better buy</h2>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize &mdash; very often a

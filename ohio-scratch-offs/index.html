@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -225,7 +231,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Ohio scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 86 active Ohio Lottery scratch-off games.","url":"https://scratchwolf.com/ohio-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-28","dateModified":"2026-12-28"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Ohio scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"86 Ohio Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Ohio Lottery's own published data."}},{"@type":"Question","name":"Which Ohio scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Millionaire Blowout has the shortest published overall odds in Ohio, at 1 in 2.73. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Ohio scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"14 Ohio games are still listed with every advertised top prize already claimed: $2,000,000 Cashword, $1,000,000 Cashword, Ohio Millionaire's Club, $500,000 Bankroll, $500,000 Cashword, and 9 more. They are listed in full above."}},{"@type":"Question","name":"Do Ohio scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 180 days after the close of the game, not from the day you bought the ticket. Check the last day for your game with the Ohio Lottery."}},{"@type":"Question","name":"How often are these Ohio prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Ohio Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Ohio"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Ohio scratch-off prizes remaining","description":"Top prizes remaining and overall odds for 87 active Ohio Lottery scratch-off games.","url":"https://scratchwolf.com/ohio-scratch-offs/","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-29","dateModified":"2026-12-29"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many Ohio scratch-off games are on sale right now?","acceptedAnswer":{"@type":"Answer","text":"87 Ohio Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Ohio Lottery's own published data."}},{"@type":"Question","name":"Which Ohio scratch-off has the shortest overall odds?","acceptedAnswer":{"@type":"Answer","text":"Millionaire Blowout has the shortest published overall odds in Ohio, at 1 in 2.73. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer."}},{"@type":"Question","name":"Which Ohio scratch-offs have no top prizes left?","acceptedAnswer":{"@type":"Answer","text":"14 Ohio games are still listed with every advertised top prize already claimed: $2,000,000 Cashword, $1,000,000 Cashword, Ohio Millionaire's Club, $500,000 Bankroll, $500,000 Cashword, and 9 more. They are listed in full above."}},{"@type":"Question","name":"Do Ohio scratch-offs expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. A prize can be claimed for 180 days after the close of the game, not from the day you bought the ticket. Check the last day for your game with the Ohio Lottery."}},{"@type":"Question","name":"How often are these Ohio prize counts updated?","acceptedAnswer":{"@type":"Answer","text":"Every morning. ScratchWolf re-reads the Ohio Lottery's published prize tables daily, so the remaining-prize counts on this page reflect the most recent numbers the state has released."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Ohio"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -241,11 +247,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › Ohio</p>
 <h1>Ohio Scratch-Off Odds &amp; Prizes Remaining</h1>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> Of the 60 Ohio games with a firm value-left figure, Merry Money Match ($30) has the most value left per $1, at 90¢. 86 Ohio Lottery scratch-offs are on sale, from $1 to $50. The Ohio Lottery publishes how many top prizes are left for 85 of them, and 14 are still listed with every top prize gone. The biggest top prize still unclaimed is $1M/YR FOR 20 YRS, on Billion.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> Of the 60 Ohio games with a firm value-left figure, Merry Money Match ($30) has the most value left per $1, at 91¢. 87 Ohio Lottery scratch-offs are on sale, from $1 to $50. The Ohio Lottery publishes how many top prizes are left for 85 of them, and 14 are still listed with every top prize gone. The biggest top prize still unclaimed is $1M/YR FOR 20 YRS, on Billion.</p>
 <div class="appbar score-box" data-state="OH" data-name="Ohio" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
   <p><b>Today’s top Ohio game</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
   <div class="score-result" role="status"></div>
@@ -272,8 +278,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/holiday-cash-1106/">Holiday Cash</a> <span class="gnum">#1106</span>
   <span class="best-fig">72¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/holiday-cash-1106/">Holiday Cash</a> <span class="gnum">#1106</span>
+  <span class="best-fig">1 in 3.99</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/triple-tripler-1127/">Triple Tripler</a> <span class="gnum">#1127</span>
-  <span class="best-fig">$1,800, 19 of 20 left</span></li>
+  <span class="best-fig">$1,800, 18 of 20 left</span></li>
 </ul>
 <p class="note"><a href="https://scratchwolf.com/ohio-scratch-offs/1-dollar/">All 12 $1 Ohio games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=OH&amp;price=1" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="OH">See every $1 Ohio ticket ranked in the free app &rarr;</a>
@@ -283,6 +291,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/sweet-riches-1107/">Sweet Riches</a> <span class="gnum">#1107</span>
   <span class="best-fig">70¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/sweet-riches-1107/">Sweet Riches</a> <span class="gnum">#1107</span>
+  <span class="best-fig">1 in 3.88</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/set-for-life-1070/">Set For Life</a> <span class="gnum">#1070</span>
   <span class="best-fig">$100/DAY FOR 20 YRS, 1 of 2 left</span></li>
 </ul>
@@ -294,6 +304,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/25-50-or-250-1140/">$25, $50 or $250</a> <span class="gnum">#1140</span>
   <span class="best-fig">73¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/bingo-times-25-1038/">Bingo Times 25</a> <span class="gnum">#1038</span>
+  <span class="best-fig">1 in 3.52</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/special-edition-cashword-1086/">Special Edition Cashword</a> <span class="gnum">#1086</span>
   <span class="best-fig">$300,000, 5 of 6 left</span></li>
 </ul>
@@ -305,6 +317,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/money-money-money-1083/">Money, Money, Money</a> <span class="gnum">#1083</span>
   <span class="best-fig">76¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/mystery-multiplier-1042/">Mystery Multiplier</a> <span class="gnum">#1042</span>
+  <span class="best-fig">1 in 3.06</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/set-for-life-1072/">Set For Life</a> <span class="gnum">#1072</span>
   <span class="best-fig">$10,000/MONTH FOR 20 YRS, 1 of 2 left</span></li>
 </ul>
@@ -316,6 +330,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/1-000-000-stacked-1084/">$1,000,000 Stacked</a> <span class="gnum">#1084</span>
   <span class="best-fig">78¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/1-000-000-cash-payout-1032/">$1,000,000 Cash Payout</a> <span class="gnum">#1032</span>
+  <span class="best-fig">1 in 3.05</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/set-for-life-1073/">Set For Life</a> <span class="gnum">#1073</span>
   <span class="best-fig">$250K/YR FOR 20 YRS, 2 of 2 left</span></li>
 </ul>
@@ -323,14 +339,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=OH&amp;price=20" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="OH">See every $20 Ohio ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
-<summary><b>$30</b> Merry Money Match <span>90¢ left per $1</span></summary>
+<summary><b>$30</b> Merry Money Match <span>91¢ left per $1</span></summary>
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/merry-money-match-1111/">Merry Money Match</a> <span class="gnum">#1111</span>
-  <span class="best-fig">90¢ of prizes left per $1</span></li>
+  <span class="best-fig">91¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/wild-cash-tripler-1079/">Wild Cash Tripler</a> <span class="gnum">#1079</span>
+  <span class="best-fig">1 in 3.13</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/monopoly-200x-696/">Monopoly 200X</a> <span class="gnum">#696</span>
   <span class="best-fig">$200K/YR FOR 25 YRS, 2 of 10 left</span></li>
 </ul>
-<p class="note"><a href="https://scratchwolf.com/ohio-scratch-offs/30-dollar/">All 5 $30 Ohio games</a></p>
+<p class="note"><a href="https://scratchwolf.com/ohio-scratch-offs/30-dollar/">All 6 $30 Ohio games</a></p>
 <a class="appbtn" href="https://scratchwolf.com/app/browse?state=OH&amp;price=30" data-ga-event="app_cta" data-ga-placement="state_price" data-ga-state="OH">See every $30 Ohio ticket ranked in the free app &rarr;</a>
 </details>
 <details name="ticket-price">
@@ -338,6 +356,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <ul class="best-list">
   <li>Most prize money left: <a href="https://scratchwolf.com/ohio-scratch-offs/billion-762/">Billion</a> <span class="gnum">#762</span>
   <span class="best-fig">86¢ of prizes left per $1</span></li>
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/ohio-scratch-offs/millionaire-blowout-1091/">Millionaire Blowout</a> <span class="gnum">#1091</span>
+  <span class="best-fig">1 in 2.73</span></li>
   <li>Biggest top prize left: <a href="https://scratchwolf.com/ohio-scratch-offs/billion-762/">Billion</a> <span class="gnum">#762</span>
   <span class="best-fig">$1M/YR FOR 20 YRS, 2 of 4 left</span></li>
 </ul>
@@ -358,13 +378,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </ul>
 <p class="note"><a href="#no-top-prizes">See all 14 &rarr;</a></p>
 </section>
-<p class="sub">All 86 active Ohio Lottery scratch-off games, with top prizes still
+<p class="sub">All 87 active Ohio Lottery scratch-off games, with top prizes still
 unclaimed and the overall odds printed on each ticket. Recounted every morning.</p>
 <div class="appbar">
   <p><b>AI Watch</b> is flagging 14 Ohio games likely to lose a top prize in the next two weeks. The app shows the top one free, next to today’s best-value ticket. <a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="state_top_aiwatch" data-ga-state="OH">Premium shows the top 5 →</a></p>
   <a href="https://scratchwolf.com/app/?state=OH" data-ga-event="app_cta" data-ga-placement="state_top_aiwatch" data-ga-state="OH">See the AI Watch list →</a>
 </div>
-<p class="sub"><b>AI Watch’s record.</b> On December 21, AI Watch flagged 17 Ohio games; 9 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 29 and December 14, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
+<p class="sub"><b>AI Watch’s record.</b> On December 22, AI Watch flagged 15 Ohio games; 10 have lost a top prize since. It looks two weeks ahead, so the rest have another week to run. Of the games AI Watch flagged between September 30 and December 15, 28.2% lost a top prize within 14 days, against 6.1% of comparable games it did not flag — 4.6× as often. <a href="https://scratchwolf.com/ai-watch/">See the scorecard →</a></p>
 
 <form class="cta cta-email signup" action="https://scratchwolf.com/app/login" method="get" data-state="OH" data-name="Ohio" data-api="/api" data-app="https://scratchwolf.com/app">
   <b>14 Ohio scratch-offs are still listed with every top prize gone. Know which before you buy.</b>
@@ -381,10 +401,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 <p class="note">Sort by price, top prize, overall odds, top prizes left or payout at launch with the column headings. Payout at launch is the prize money each game's whole print run pays per $1, from the Ohio Lottery's printed prize table. A dash is a figure the Ohio Lottery does not publish, or one its table cannot prove; it always sorts last.</p>
-<div class="table-wrap later" style="contain-intrinsic-size:auto 6248px">
+<div class="table-wrap later" style="contain-intrinsic-size:auto 6320px">
 <table data-sortable>
 <thead><tr><th data-sort="text">Game</th><th class="num" data-sort="num">Price</th><th class="num" data-sort="num" data-first="desc">Top prize</th>
 <th class="num" data-sort="num">Overall odds</th><th class="num" data-sort="num" data-first="desc">Top prizes left</th><th class="num" data-sort="num" data-first="desc">Payout at launch</th></tr></thead>
@@ -846,14 +870,6 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="0.65937">66¢</td>
 </tr>
 <tr>
-  <td><a href="https://scratchwolf.com/ohio-scratch-offs/sweet-riches-1107/" data-game="1107">Sweet Riches</a></td>
-  <td class="num" data-v="2">$2</td>
-  <td class="num" data-v="10000">$10,000</td>
-  <td class="num" data-v="3.88">1 in 3.88</td>
-  <td class="num" data-v="4">4 of 6</td>
-  <td class="num" data-v="0.720561">72¢</td>
-</tr>
-<tr>
   <td><a href="https://scratchwolf.com/ohio-scratch-offs/2027-multiplier-1113/" data-game="1113">2027 Multiplier</a></td>
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="10000">$10,000</td>
@@ -868,6 +884,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="4.29">1 in 4.29</td>
   <td class="num" data-v="20">20 of 20</td>
   <td class="num" data-v="0.669345">67¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/ohio-scratch-offs/sweet-riches-1107/" data-game="1107">Sweet Riches</a></td>
+  <td class="num" data-v="2">$2</td>
+  <td class="num" data-v="10000">$10,000</td>
+  <td class="num" data-v="3.88">1 in 3.88</td>
+  <td class="num" data-v="3">3 of 6</td>
+  <td class="num" data-v="0.720561">72¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/ohio-scratch-offs/win-it-all-1021/" data-game="1021">Win It All</a></td>
@@ -946,7 +970,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="1800">$1,800</td>
   <td class="num" data-v="4.81">1 in 4.81</td>
-  <td class="num" data-v="19">19 of 20</td>
+  <td class="num" data-v="18">18 of 20</td>
   <td class="num" data-v="0.615089">62¢</td>
 </tr>
 <tr>
@@ -962,7 +986,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="1000">$1,000</td>
   <td class="num" data-v="4.74">1 in 4.74</td>
-  <td class="num" data-v="33">33 of 40</td>
+  <td class="num" data-v="32">32 of 40</td>
   <td class="num" data-v="0.622268">62¢</td>
 </tr>
 <tr>
@@ -994,24 +1018,24 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="1">$1</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="3.99">1 in 3.99</td>
-  <td class="num" data-v="347">347 of 742</td>
+  <td class="num" data-v="332">332 of 742</td>
   <td class="num" data-v="0.750359">75¢</td>
-</tr>
-<tr>
-  <td><a href="https://scratchwolf.com/ohio-scratch-offs/winter-50s-1112/" data-game="1112">Winter $50s</a></td>
-  <td class="num" data-v="1">$1</td>
-  <td class="num" data-v="500">$500</td>
-  <td class="num" data-v="4.73">1 in 4.73</td>
-  <td class="num" data-v="22">22 of 50</td>
-  <td class="num" data-v="0.623174">62¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/ohio-scratch-offs/50-100-or-500-1055/" data-game="1055">$50, $100 or $500</a></td>
   <td class="num" data-v="10">$10</td>
   <td class="num" data-v="500">$500</td>
   <td class="num" data-v="8.29">1 in 8.29</td>
-  <td class="num" data-v="1107">1107 of 4870</td>
+  <td class="num" data-v="1099">1099 of 4870</td>
   <td class="num" data-v="0.730078">73¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/ohio-scratch-offs/winter-50s-1112/" data-game="1112">Winter $50s</a></td>
+  <td class="num" data-v="1">$1</td>
+  <td class="num" data-v="500">$500</td>
+  <td class="num" data-v="4.73">1 in 4.73</td>
+  <td class="num" data-v="20">20 of 50</td>
+  <td class="num" data-v="0.623174">62¢</td>
 </tr>
 <tr>
   <td><a href="https://scratchwolf.com/ohio-scratch-offs/electric-8s-1076/" data-game="1076">Electric 8s</a></td>
@@ -1042,7 +1066,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5">$5</td>
   <td class="num" data-v="250">$250</td>
   <td class="num" data-v="8.29">1 in 8.29</td>
-  <td class="num" data-v="3253">3253 of 3675</td>
+  <td class="num" data-v="3235">3235 of 3675</td>
   <td class="num" data-v="0.73">73¢</td>
 </tr>
 <tr>
@@ -1066,7 +1090,7 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="2">$2</td>
   <td class="num" data-v="100">$100</td>
   <td class="num" data-v="5.24">1 in 5.24</td>
-  <td class="num" data-v="3938">3938 of 5504</td>
+  <td class="num" data-v="3926">3926 of 5504</td>
   <td class="num" data-v="0.67017">67¢</td>
 </tr>
 <tr>
@@ -1076,6 +1100,14 @@ unclaimed and the overall odds printed on each ticket. Recounted every morning.<
   <td class="num" data-v="5.24">1 in 5.24</td>
   <td class="num" data-v="308">308 of 5485</td>
   <td class="num" data-v="0.670034">67¢</td>
+</tr>
+<tr>
+  <td><a href="https://scratchwolf.com/ohio-scratch-offs/2-000-000-cashword-1141/" data-game="1141">$2,000,000 Cashword</a></td>
+  <td class="num" data-v="30">$30</td>
+  <td class="num" data-v="">—</td>
+  <td class="num" data-v="3.37">1 in 3.37</td>
+  <td class="num" data-v="">—</td>
+  <td class="num" data-v="">—</td>
 </tr>
 </tbody>
 </table>
@@ -1185,14 +1217,14 @@ Ohio Lottery's own prize counts — worth checking before you hand over the mone
 </div>
 
 <h2>What changed in Ohio this week</h2>
-<p>In the last seven days, 20 Ohio scratch-offs lost at least one top prize, and 2 lost their last one but are still listed.</p>
+<p>In the last seven days, 22 Ohio scratch-offs lost at least one top prize, and 1 lost its last one but is still listed.</p>
 <ul>
-  <li><a href="https://scratchwolf.com/ohio-scratch-offs/2-000-000-cashword-1051/">$2,000,000 Cashword</a> <span class="gnum">#1051</span>: 1 top prize claimed, 0 of 4 left</li>
   <li><a href="https://scratchwolf.com/ohio-scratch-offs/1-000-000-cashword-1056/">$1,000,000 Cashword</a> <span class="gnum">#1056</span>: 1 top prize claimed, 0 of 4 left</li>
   <li><a href="https://scratchwolf.com/ohio-scratch-offs/1-000-000-stacked-1084/">$1,000,000 Stacked</a> <span class="gnum">#1084</span>: 1 top prize claimed, 2 of 8 left</li>
   <li><a href="https://scratchwolf.com/ohio-scratch-offs/millionaire-blowout-1091/">Millionaire Blowout</a> <span class="gnum">#1091</span>: 1 top prize claimed, 49 of 60 left</li>
   <li><a href="https://scratchwolf.com/ohio-scratch-offs/500-000-winter-jackpot-gigantix-1115/">$500,000 Winter Jackpot (Gigantix)</a> <span class="gnum">#1115</span>: 1 top prize claimed, 2 of 3 left</li>
-</ul><p class="note">The 5 biggest top prizes of 20 Ohio games that lost one.</p>
+  <li><a href="https://scratchwolf.com/ohio-scratch-offs/the-wizard-of-oz-1114/">The Wizard of Oz</a> <span class="gnum">#1114</span>: 1 top prize claimed, 5 of 6 left</li>
+</ul><p class="note">The 5 biggest top prizes of 22 Ohio games that lost one.</p>
 
 <a class="cta" href="https://scratchwolf.com/app/?state=OH" data-ga-event="app_cta" data-ga-placement="state_bottom" data-ga-state="OH">
   <b>See which of these are actually worth buying</b>
@@ -1201,7 +1233,7 @@ Ohio Lottery's own prize counts — worth checking before you hand over the mone
 </a>
 <h2>Ohio scratch-offs — common questions</h2>
 <h3>How many Ohio scratch-off games are on sale right now?</h3>
-<p>86 Ohio Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Ohio Lottery's own published data.</p>
+<p>87 Ohio Lottery scratch-off games are currently active, at 7 different ticket prices. ScratchWolf recounts every one of them each morning from the Ohio Lottery's own published data.</p>
 <h3>Which Ohio scratch-off has the shortest overall odds?</h3>
 <p>Millionaire Blowout has the shortest published overall odds in Ohio, at 1 in 2.73. Worth knowing: overall odds tell you how OFTEN a ticket wins something — usually a small prize, often just the ticket price back — not how much the game is worth. In our latest test of 16 ways to pick a game, over 1,046 picks in 42 states from November 10 to December 4, 2026, the game with the shortest overall odds was worth 77¢ per $1 two weeks later on average, against 85¢ for the game with the highest expected value. Treat it as one number among several rather than the answer.</p>
 <h3>Which Ohio scratch-offs have no top prizes left?</h3>
@@ -1216,8 +1248,8 @@ Ohio Lottery's own prize counts — worth checking before you hand over the mone
 <p>Higher price tiers carry shorter overall odds and higher payout percentages &mdash; a real
 effect, though not the strongest signal. Pick a tier to see every Ohio game at that
 price, ranked.</p>
-<div class="pricetiers"><a href="https://scratchwolf.com/ohio-scratch-offs/1-dollar/">$1 <span>(12)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/2-dollar/">$2 <span>(16)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/5-dollar/">$5 <span>(16)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/10-dollar/">$10 <span>(22)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/20-dollar/">$20 <span>(10)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/30-dollar/">$30 <span>(5)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/50-dollar/">$50 <span>(5)</span></a></div>
-<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Ohio scratch-offs: top prizes remaining and odds. Data as of December 28, 2026. https://scratchwolf.com/ohio-scratch-offs/</p>
+<div class="pricetiers"><a href="https://scratchwolf.com/ohio-scratch-offs/1-dollar/">$1 <span>(12)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/2-dollar/">$2 <span>(16)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/5-dollar/">$5 <span>(16)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/10-dollar/">$10 <span>(22)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/20-dollar/">$20 <span>(10)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/30-dollar/">$30 <span>(6)</span></a><a href="https://scratchwolf.com/ohio-scratch-offs/50-dollar/">$50 <span>(5)</span></a></div>
+<p class="note"><b>Cite this page:</b> ScratchWolf (2026). Ohio scratch-offs: top prizes remaining and odds. Data as of December 29, 2026. https://scratchwolf.com/ohio-scratch-offs/</p>
 <p class="sub feedback-line">Something wrong or missing on this page?
 <a href="https://scratchwolf.com/feedback/?from=%2Fohio-scratch-offs%2F">Tell us →</a></p>
 

@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -241,34 +247,55 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/texas-scratch-offs/">Texas</a> › $20 tickets</p>
 <h1>Best $20 Scratch-Offs in Texas</h1>
 <section class="best" aria-labelledby="best">
 <h2 id="best">Best $20 tickets in Texas</h2>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> Of the 13 Texas $20 games with a firm value-left figure, Mega Millionaire has the most value left per $1, at 76¢.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> Of the 13 Texas $20 games with a firm value-left figure, Mega Millionaire has the most value left per $1, at 76¢.</p>
 <ol class="best-list">
   <li><a href="https://scratchwolf.com/texas-scratch-offs/mega-millionaire-2722/">Mega Millionaire</a> <span class="gnum">#2722</span>
   <span class="best-fig"><b>76¢</b> of prizes left per $1 · top prizes left: 2 of 4</span></li>
   <li><a href="https://scratchwolf.com/texas-scratch-offs/1-000-000-diamond-deluxe-2782/">$1,000,000 Diamond Deluxe</a> <span class="gnum">#2782</span>
   <span class="best-fig"><b>76¢</b> of prizes left per $1 · top prizes left: 4 of 4</span></li>
-  <li><a href="https://scratchwolf.com/texas-scratch-offs/ultimate-cash-2749/">Ultimate Cash</a> <span class="gnum">#2749</span>
-  <span class="best-fig"><b>76¢</b> of prizes left per $1 · top prizes left: 4 of 4</span></li>
+  <li><a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2764/">Million Dollar Loteria</a> <span class="gnum">#2764</span>
+  <span class="best-fig"><b>75¢</b> of prizes left per $1 · top prizes left: 8 of 10</span></li>
 </ol>
 <p class="note">Value left is the prize money still unclaimed per $1 of tickets still unsold, from the Texas Lottery’s own counts. The other 1 has no figure, or one that is modelled or comes late in the game, where it leans high.</p>
+<h3>If something else matters more to you</h3>
+<ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2764/">Million Dollar Loteria</a> <span class="gnum">#2764</span> and <a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2653/">Million Dollar Loteria</a> <span class="gnum">#2653</span>
+  <span class="best-fig">1 in 3.29</span></li>
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2764/">Million Dollar Loteria</a> <span class="gnum">#2764</span>
+  <span class="best-fig">$1,000,000, 8 of 10 left</span></li>
+</ul>
+<p class="note"><a href="#all-games">Jump to all 14 $20 Texas games &darr;</a></p>
+<div class="appbar score-box" data-state="TX" data-name="$20 Texas" data-tier="$20" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top $20 Texas pick</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
+  <a href="https://scratchwolf.com/app/browse?state=TX&amp;price=20" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="TX">See all 14 $20 Texas tickets ranked →</a>
+  <div class="score-offer" hidden>
+    <p><b>Get an email when a top prize goes.</b> Premium does that for every game you track (free: 3), and shows the 5 Texas games AI Watch says are likeliest to lose a top prize next.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="price_picks_new" data-ga-state="TX">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="price_picks" data-ga-state="TX">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
+</div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+
 <h3>Skip if you want the top prize</h3>
 <p>This $20 Texas game is still listed with every top prize already claimed:</p>
 <ul class="best-list">
   <li><a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2653/">Million Dollar Loteria</a> <span class="gnum">#2653</span>
   <span class="best-fig">$20 · its $1,000,000 top prize is gone</span></li>
 </ul>
-<div class="appbar">
-  <p>The app gives all 14 a Buy Score, worked out again every morning.</p>
-  <a href="https://scratchwolf.com/app/browse?state=TX&amp;price=20" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="TX">See all 14 $20 Texas tickets ranked →</a>
-</div>
 </section>
-<p class="lead">14 $20 Texas scratch-offs are listed by the Texas Lottery, and 13 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 3.29, on Million Dollar Loteria.</p>
 
 <p class="more">Other Texas ticket prices: <a href="https://scratchwolf.com/texas-scratch-offs/2-dollar/">$2</a> · <a href="https://scratchwolf.com/texas-scratch-offs/3-dollar/">$3</a> · <a href="https://scratchwolf.com/texas-scratch-offs/5-dollar/">$5</a> · <a href="https://scratchwolf.com/texas-scratch-offs/10-dollar/">$10</a> · <a href="https://scratchwolf.com/texas-scratch-offs/50-dollar/">$50</a> · <a href="https://scratchwolf.com/texas-scratch-offs/100-dollar/">$100</a></p>
 
@@ -287,119 +314,108 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
-<h2>$20 Texas scratch-offs, ranked</h2>
-<p class="sub">All 14 $20 Texas Lottery scratch-off games, ranked by the overall
-odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
+<h2 id="all-games">All 14 $20 Texas scratch-offs</h2>
+<p class="note">Shortest printed odds first; tap a heading to sort.</p>
 <div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Game</th><th>Overall odds</th><th>Top prize</th><th>Top prizes left</th></tr></thead>
+<table class="fit" data-sortable>
+  <thead><tr><th data-sort="text">Game</th><th data-sort="num" data-first="desc">Top prizes left</th><th data-sort="num" data-first="desc">Top prize</th><th data-sort="num">Overall odds</th></tr></thead>
   <tbody>
   <tr>
-  <td>1</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2764/">Million Dollar Loteria</a> <span class="gnum">#2764</span></td>
-  <td>1 in 3.29</td>
-  <td>$1,000,000</td>
-  <td>8 of 10</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2764/" data-game="2764">Million Dollar Loteria</a> <span class="gnum">#2764</span></td>
+  <td data-v="8">8 of 10</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.29">1 in 3.29</td>
   </tr>
   <tr>
-  <td>2</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2653/">Million Dollar Loteria</a> <span class="gnum">#2653</span></td>
-  <td>1 in 3.29</td>
-  <td>$1,000,000</td>
-  <td>0 of 10</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/million-dollar-loteria-2653/" data-game="2653">Million Dollar Loteria</a> <span class="gnum">#2653</span></td>
+  <td data-v="0">0 of 10</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.29">1 in 3.29</td>
   </tr>
   <tr>
-  <td>3</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/1-000-000-crossword-2753/">$1,000,000 Crossword</a> <span class="gnum">#2753</span></td>
-  <td>1 in 3.41</td>
-  <td>$1,000,000</td>
-  <td>4 of 6</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/1-000-000-crossword-2753/" data-game="2753">$1,000,000 Crossword</a> <span class="gnum">#2753</span></td>
+  <td data-v="4">4 of 6</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.41">1 in 3.41</td>
   </tr>
   <tr>
-  <td>4</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/200x-the-cash-2613/">200X The Cash</a> <span class="gnum">#2613</span></td>
-  <td>1 in 3.41</td>
-  <td>$1,000,000</td>
-  <td>2 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/200x-the-cash-2613/" data-game="2613">200X The Cash</a> <span class="gnum">#2613</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.41">1 in 3.41</td>
   </tr>
   <tr>
-  <td>5</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/lucky-7-tripler-2770/">Lucky 7 Tripler</a> <span class="gnum">#2770</span></td>
-  <td>1 in 3.44</td>
-  <td>$1,000,000</td>
-  <td>2 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/lucky-7-tripler-2770/" data-game="2770">Lucky 7 Tripler</a> <span class="gnum">#2770</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.44">1 in 3.44</td>
   </tr>
   <tr>
-  <td>6</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/power-20s-2725/">Power 20s</a> <span class="gnum">#2725</span></td>
-  <td>1 in 3.61</td>
-  <td>$1,000,000</td>
-  <td>2 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/power-20s-2725/" data-game="2725">Power 20s</a> <span class="gnum">#2725</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.61">1 in 3.61</td>
   </tr>
   <tr>
-  <td>7</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/monaco-millionaire-2738/">Monaco Millionaire</a> <span class="gnum">#2738</span></td>
-  <td>1 in 3.74</td>
-  <td>$1,000,000</td>
-  <td>1 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/monaco-millionaire-2738/" data-game="2738">Monaco Millionaire</a> <span class="gnum">#2738</span></td>
+  <td data-v="1">1 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.74">1 in 3.74</td>
   </tr>
   <tr>
-  <td>8</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/1-000-000-diamond-deluxe-2782/">$1,000,000 Diamond Deluxe</a> <span class="gnum">#2782</span></td>
-  <td>1 in 3.80</td>
-  <td>$1,000,000</td>
-  <td>4 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/1-000-000-diamond-deluxe-2782/" data-game="2782">$1,000,000 Diamond Deluxe</a> <span class="gnum">#2782</span></td>
+  <td data-v="4">4 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.8">1 in 3.80</td>
   </tr>
   <tr>
-  <td>9</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/millionaire-2695/">Millionaire</a> <span class="gnum">#2695</span></td>
-  <td>1 in 3.82</td>
-  <td>$1,000,000</td>
-  <td>3 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/millionaire-2695/" data-game="2695">Millionaire</a> <span class="gnum">#2695</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.82">1 in 3.82</td>
   </tr>
   <tr>
-  <td>10</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/mega-millionaire-2722/">Mega Millionaire</a> <span class="gnum">#2722</span></td>
-  <td>1 in 3.84</td>
-  <td>$1,000,000</td>
-  <td>2 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/mega-millionaire-2722/" data-game="2722">Mega Millionaire</a> <span class="gnum">#2722</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.84">1 in 3.84</td>
   </tr>
   <tr>
-  <td>11</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/200x-the-cash-2714/">200X The Cash</a> <span class="gnum">#2714</span></td>
-  <td>1 in 3.88</td>
-  <td>$1,000,000</td>
-  <td>2 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/200x-the-cash-2714/" data-game="2714">200X The Cash</a> <span class="gnum">#2714</span></td>
+  <td data-v="2">2 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.88">1 in 3.88</td>
   </tr>
   <tr>
-  <td>12</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/queen-of-spades-2706/">Queen of Spades</a> <span class="gnum">#2706</span></td>
-  <td>1 in 3.88</td>
-  <td>$1,000,000</td>
-  <td>1 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/queen-of-spades-2706/" data-game="2706">Queen of Spades</a> <span class="gnum">#2706</span></td>
+  <td data-v="1">1 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.88">1 in 3.88</td>
   </tr>
   <tr>
-  <td>13</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/ultimate-cash-2749/">Ultimate Cash</a> <span class="gnum">#2749</span></td>
-  <td>1 in 3.93</td>
-  <td>$1,000,000</td>
-  <td>4 of 4</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/ultimate-cash-2749/" data-game="2749">Ultimate Cash</a> <span class="gnum">#2749</span></td>
+  <td data-v="3">3 of 4</td>
+  <td data-v="1000000">$1,000,000</td>
+  <td data-v="3.93">1 in 3.93</td>
   </tr>
   <tr>
-  <td>14</td>
-  <td><a href="https://scratchwolf.com/texas-scratch-offs/100-200-500-or-1-000-2678/">$100, $200, $500 OR $1,000!</a> <span class="gnum">#2678</span></td>
-  <td>1 in 9.49</td>
-  <td>$1,000</td>
-  <td>1757 of 2974</td>
+  <td><a href="https://scratchwolf.com/texas-scratch-offs/100-200-500-or-1-000-2678/" data-game="2678">$100, $200, $500 OR $1,000!</a> <span class="gnum">#2678</span></td>
+  <td data-v="1729">1729 of 2974</td>
+  <td data-v="1000">$1,000</td>
+  <td data-v="9.49">1 in 9.49</td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note">Ordered by the overall odds printed on each ticket, shortest first. Odds and prize
-counts come from the Texas Lottery.</p>
+<p class="note">Odds and prize counts come from the Texas Lottery. We recount them every morning.</p>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
 
 <h2>A shorter-odds ticket is not automatically the better buy</h2>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize &mdash; very often a

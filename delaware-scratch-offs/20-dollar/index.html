@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -246,14 +252,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/delaware-scratch-offs/">Delaware</a> › $20 tickets</p>
 <h1>Best $20 Scratch-Offs in Delaware</h1>
 <section class="best" aria-labelledby="best">
-<h2 id="best">Best $20 tickets in Delaware</h2>
-<p>This page names no best $20 ticket: none of the 8 $20 Delaware games has a firm value-left figure, which needs the odds, or the number printed, of every prize as well as how many are left. The table below lists all 8 by the odds printed on the ticket.</p>
-<div class="appbar">
-  <p>The app gives all 8 a Buy Score, worked out again every morning.</p>
+<h2 id="best">Which $20 Delaware tickets lead</h2>
+<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> 8 $20 Delaware scratch-offs are listed by the Delaware Lottery, and 8 still have at least one top prize unclaimed.</p>
+<ul class="best-list">
+  <li>Shortest odds of winning more than the price: <a href="https://scratchwolf.com/delaware-scratch-offs/mystery-multiplier-521/">Mystery Multiplier</a> <span class="gnum">#521</span>
+  <span class="best-fig">1 in 3.4</span></li>
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/delaware-scratch-offs/loaded-cash-explosion-505/">Loaded CA$H Explosion</a> <span class="gnum">#505</span>
+  <span class="best-fig">$150,000, 2 of 3 left</span></li>
+</ul>
+<p class="note">We call no $20 ticket the best value: none of the 8 $20 Delaware games has a firm value-left figure, which needs the odds, or the number printed, of every prize as well as how many are left.</p>
+<p class="note"><a href="#all-games">Jump to all 8 $20 Delaware games &darr;</a></p>
+<div class="appbar score-box" data-state="DE" data-name="$20 Delaware" data-tier="$20" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top $20 Delaware pick</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
   <a href="https://scratchwolf.com/app/browse?state=DE&amp;price=20" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="DE">See all 8 $20 Delaware tickets ranked →</a>
+  <div class="score-offer" hidden>
+    <p><b>Get an email when a top prize goes.</b> Premium does that for every game you track (free: 3), and shows the 5 Delaware games AI Watch says are likeliest to lose a top prize next.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="price_picks_new" data-ga-state="DE">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="price_picks" data-ga-state="DE">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
 </div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+
 </section>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> 8 $20 Delaware scratch-offs are listed by the Delaware Lottery, and 8 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 2.94, on 100X Wild.</p>
 
 <p class="more">Other Delaware ticket prices: <a href="https://scratchwolf.com/delaware-scratch-offs/1-dollar/">$1</a> · <a href="https://scratchwolf.com/delaware-scratch-offs/2-dollar/">$2</a> · <a href="https://scratchwolf.com/delaware-scratch-offs/5-dollar/">$5</a> · <a href="https://scratchwolf.com/delaware-scratch-offs/10-dollar/">$10</a> · <a href="https://scratchwolf.com/delaware-scratch-offs/30-dollar/">$30</a></p>
 
@@ -272,77 +299,72 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
-<h2>$20 Delaware scratch-offs, ranked</h2>
-<p class="sub">All 8 $20 Delaware Lottery scratch-off games, ranked by the overall
-odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
+<h2 id="all-games">All 8 $20 Delaware scratch-offs</h2>
+<p class="note">Shortest printed odds first; tap a heading to sort.</p>
 <div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Game</th><th>Overall odds</th><th>Top prize</th><th>Top prizes left</th></tr></thead>
+<table class="fit" data-sortable>
+  <thead><tr><th data-sort="text">Game</th><th data-sort="num" data-first="desc">Top prizes left</th><th data-sort="num" data-first="desc">Top prize</th><th data-sort="num">Overall odds</th></tr></thead>
   <tbody>
   <tr>
-  <td>1</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/100x-wild-496/">100X Wild</a> <span class="gnum">#496</span></td>
-  <td>1 in 2.94</td>
-  <td>$100,000</td>
-  <td>2 of 3</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/100x-wild-496/" data-game="496">100X Wild</a> <span class="gnum">#496</span></td>
+  <td data-v="2">2 of 3</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="2.94">1 in 2.94</td>
   </tr>
   <tr>
-  <td>2</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/lucky-stars-470/">Lucky Stars</a> <span class="gnum">#470</span></td>
-  <td>1 in 2.95</td>
-  <td>$100,000</td>
-  <td>1 of 3</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/lucky-stars-470/" data-game="470">Lucky Stars</a> <span class="gnum">#470</span></td>
+  <td data-v="1">1 of 3</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="2.95">1 in 2.95</td>
   </tr>
   <tr>
-  <td>3</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/winter-spectacular-540/">Winter Spectacular</a> <span class="gnum">#540</span></td>
-  <td>1 in 3.33</td>
-  <td>$50,000</td>
-  <td>2 of 2</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/winter-spectacular-540/" data-game="540">Winter Spectacular</a> <span class="gnum">#540</span></td>
+  <td data-v="2">2 of 2</td>
+  <td data-v="50000">$50,000</td>
+  <td data-v="3.33">1 in 3.33</td>
   </tr>
   <tr>
-  <td>4</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/monopoly-100x-516/">MONOPOLY 100X</a> <span class="gnum">#516</span></td>
-  <td>1 in 3.34</td>
-  <td>$100,000</td>
-  <td>2 of 3</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/monopoly-100x-516/" data-game="516">MONOPOLY 100X</a> <span class="gnum">#516</span></td>
+  <td data-v="2">2 of 3</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="3.34">1 in 3.34</td>
   </tr>
   <tr>
-  <td>5</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/mystery-multiplier-521/">Mystery Multiplier</a> <span class="gnum">#521</span></td>
-  <td>1 in 3.38</td>
-  <td>$100,000</td>
-  <td>2 of 3</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/mystery-multiplier-521/" data-game="521">Mystery Multiplier</a> <span class="gnum">#521</span></td>
+  <td data-v="2">2 of 3</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="3.38">1 in 3.38</td>
   </tr>
   <tr>
-  <td>6</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/loaded-cash-explosion-505/">Loaded CA$H Explosion</a> <span class="gnum">#505</span></td>
-  <td>1 in 3.43</td>
-  <td>$150,000</td>
-  <td>2 of 3</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/loaded-cash-explosion-505/" data-game="505">Loaded CA$H Explosion</a> <span class="gnum">#505</span></td>
+  <td data-v="2">2 of 3</td>
+  <td data-v="150000">$150,000</td>
+  <td data-v="3.43">1 in 3.43</td>
   </tr>
   <tr>
-  <td>7</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/100x-the-celebration-476/">100X THE CELEBRATION</a> <span class="gnum">#476</span></td>
-  <td>1 in 3.46</td>
-  <td>$100,000</td>
-  <td>1 of 2</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/100x-the-celebration-476/" data-game="476">100X THE CELEBRATION</a> <span class="gnum">#476</span></td>
+  <td data-v="1">1 of 2</td>
+  <td data-v="100000">$100,000</td>
+  <td data-v="3.46">1 in 3.46</td>
   </tr>
   <tr>
-  <td>8</td>
-  <td><a href="https://scratchwolf.com/delaware-scratch-offs/fast-bucks-464/">FAST BUCKS</a> <span class="gnum">#464</span></td>
-  <td>1 in 3.51</td>
-  <td>$150,000</td>
-  <td>1 of 2</td>
+  <td><a href="https://scratchwolf.com/delaware-scratch-offs/fast-bucks-464/" data-game="464">FAST BUCKS</a> <span class="gnum">#464</span></td>
+  <td data-v="1">1 of 2</td>
+  <td data-v="150000">$150,000</td>
+  <td data-v="3.51">1 in 3.51</td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note">Ordered by the overall odds printed on each ticket, shortest first. Odds and prize
-counts come from the Delaware Lottery.</p>
+<p class="note">Odds and prize counts come from the Delaware Lottery. We recount them every morning.</p>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
 
 <h2>A shorter-odds ticket is not automatically the better buy</h2>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize &mdash; very often a

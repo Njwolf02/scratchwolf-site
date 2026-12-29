@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -225,7 +231,7 @@ footer .help{font-weight:700;color:var(--ink)}
 .crumb{font-size:13px;color:var(--muted);margin:26px 0 0}.crumb a{color:var(--muted)}
 .source-notice{margin:16px 0 22px;padding:12px 16px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--bar);border-radius:var(--radius);font-size:14.5px;color:var(--ink);line-height:1.5}
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Gemstone 7s — Kansas scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Gemstone 7s, a $10 Kansas Lottery scratch-off (game #462).","url":"https://scratchwolf.com/kansas-scratch-offs/gemstone-7s-462/","identifier":"462","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-28","dateModified":"2026-12-28"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"3 top prizes are still unclaimed, according to the Kansas Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Gemstone 7s are 1 in 3.17. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Gemstone 7s cost?","acceptedAnswer":{"@type":"Answer","text":"A Gemstone 7s ticket costs $10 at Kansas Lottery retailers."}},{"@type":"Question","name":"How much value is left on Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"70¢ per $1: that is the prize money still unclaimed for each $1 of tickets still unsold, from the Kansas Lottery's latest published counts."}},{"@type":"Question","name":"What is the biggest prize still available on Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"$75,000 — the Kansas Lottery still shows 3 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Kansas","item":"https://scratchwolf.com/kansas-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Gemstone 7s"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"Gemstone 7s — Kansas scratch-off prizes remaining and odds","description":"Top prizes remaining, overall odds and the published prize breakdown for Gemstone 7s, a $10 Kansas Lottery scratch-off (game #462).","url":"https://scratchwolf.com/kansas-scratch-offs/gemstone-7s-462/","identifier":"462","isAccessibleForFree":true,"license":"https://scratchwolf.com/terms","creator":{"@type":"Organization","name":"ScratchWolf","url":"https://scratchwolf.com"},"temporalCoverage":"2026-12-29","dateModified":"2026-12-29"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many top prizes are left on Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"3 top prizes are still unclaimed, according to the Kansas Lottery's own published count. ScratchWolf recounts it every morning."}},{"@type":"Question","name":"What are the odds of winning Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"Overall odds for Gemstone 7s are 1 in 3.17. That is the chance a ticket wins any prize at all, including a free ticket or a prize equal to the ticket price — not the chance of winning the top prize."}},{"@type":"Question","name":"How much does Gemstone 7s cost?","acceptedAnswer":{"@type":"Answer","text":"A Gemstone 7s ticket costs $10 at Kansas Lottery retailers."}},{"@type":"Question","name":"How much value is left on Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"70¢ per $1: that is the prize money still unclaimed for each $1 of tickets still unsold, from the Kansas Lottery's latest published counts."}},{"@type":"Question","name":"What is the biggest prize still available on Gemstone 7s?","acceptedAnswer":{"@type":"Answer","text":"$75,000 — the Kansas Lottery still shows 3 unclaimed at that level."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScratchWolf","item":"https://scratchwolf.com/"},{"@type":"ListItem","position":2,"name":"Kansas","item":"https://scratchwolf.com/kansas-scratch-offs/"},{"@type":"ListItem","position":3,"name":"Gemstone 7s"}]}]</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-755E8P2420"></script>
 <script>
 if(navigator.webdriver)window['ga-disable-G-755E8P2420']=true;
@@ -241,12 +247,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/kansas-scratch-offs/">Kansas</a> › Gemstone 7s</p>
 <h1>Gemstone 7s</h1>
 <p class="sub">Kansas Lottery scratch-off · Game #462</p>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> 3 top prizes are still unclaimed on Gemstone 7s, by the Kansas Lottery's latest published count; the state does not publish how many were printed. Gemstone 7s is a $10 instant game from the Kansas Lottery, listed as game #462. Its overall odds of winning any prize are 1 in 3.17.</p>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> 3 top prizes are still unclaimed on Gemstone 7s, by the Kansas Lottery's latest published count; the state does not publish how many were printed. Gemstone 7s is a $10 instant game from the Kansas Lottery, listed as game #462. Its overall odds of winning any prize are 1 in 3.17.</p>
 <div class="appbar score-box" data-state="KS" data-game="462" data-api="/api">
   <p>The Buy Score rates this ticket from 1 to 100 against other Kansas games, from the state's own numbers. Free.</p>
   <div class="score-result" role="status"></div>
@@ -288,6 +294,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Email me</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 <p class="note"><a href="https://scratchwolf.com/scratch-off-terms/">What do these numbers mean?</a> &middot; <a href="https://scratchwolf.com/methodology/">How the Buy Score is worked out</a></p>
@@ -320,7 +330,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tr>
 <tr>
   <td>$50</td>
-  <td class="num">5,984</td>
+  <td class="num">5,982</td>
   <td class="num">6,228</td>
 </tr>
 <tr>
@@ -330,22 +340,22 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tr>
 <tr>
   <td>$20</td>
-  <td class="num">13,621</td>
+  <td class="num">13,619</td>
   <td class="num">14,258</td>
 </tr>
 <tr>
   <td>$15</td>
-  <td class="num">18,526</td>
+  <td class="num">18,521</td>
   <td class="num">—</td>
 </tr>
 <tr>
   <td>$10</td>
-  <td class="num">31,037</td>
+  <td class="num">31,026</td>
   <td class="num">32,411</td>
 </tr>
 <tr>
   <td>$10 (Free Ticket)</td>
-  <td class="num">32,447</td>
+  <td class="num">32,442</td>
   <td class="num">—</td>
 </tr></tbody></table></div>
 <h2>Gemstone 7s — common questions</h2>

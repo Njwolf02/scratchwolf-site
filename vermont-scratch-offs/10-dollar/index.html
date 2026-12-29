@@ -116,11 +116,14 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 td a{color:var(--navy);font-weight:600}
 /* Sortable headers (assets/sort-table.js turns each th[data-sort] into a button). The button fills the cell so the
    whole header is the 44px target; the arrow is text so it reads in both themes. */
-th[data-sort] button{all:inherit;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+th[data-sort] button{all:inherit;padding:0;border:0;display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
 th[data-sort] button::after{content:'↕';opacity:.45}
 th[aria-sort=ascending] button::after{content:'↑';opacity:1}
 th[aria-sort=descending] button::after{content:'↓';opacity:1}
 th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* A four-column table that fits a phone without scrolling sideways (price pages). */
+@media (max-width:640px){.fit th,.fit td{padding:11px 4px}.fit th{letter-spacing:0;text-transform:none;font-size:12.5px}.fit td{font-size:14px}
+  .fit th[data-sort] button{gap:1px}.fit td:first-child{min-width:108px;overflow-wrap:anywhere}}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* /strategies/ results: the word carries the verdict, the colour only repeats it. */
 .verdict{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;
@@ -139,6 +142,9 @@ th[data-sort] button:focus-visible{outline:2px solid var(--navy);outline-offset:
 .signup-row button:disabled{opacity:.6;cursor:wait}
 .signup-msg{margin:10px 0 0;font-size:14px;color:var(--ink)}
 .signup-msg:empty{display:none}
+.signup-help{display:flex;flex-wrap:wrap;gap:0 20px}
+.signup-help[hidden]{display:none}
+.signup-help button{min-height:44px;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
 .signup a{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .track-dock{display:none}
@@ -241,19 +247,40 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="site-head"><div class="wrap"><a class="logo" href="https://scratchwolf.com/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 5 L18 14 H30 L42 5 L44 22 L24 45 L4 22 Z" fill="currentColor"/><path d="M16 21 l7 3.2 -7 3.2 z" fill="#0e9f6e"/><path d="M32 21 l-7 3.2 7 3.2 z" fill="#0e9f6e"/></svg>ScratchWolf</a>
 <nav aria-label="Main"><a href="https://scratchwolf.com/best-odds/">Odds</a><a href="https://scratchwolf.com/#states">States</a><a href="https://scratchwolf.com/about/">How it works</a><a href="https://scratchwolf.com/premium/" data-ga-event="premium_cta" data-ga-placement="nav">Premium</a></nav>
 <a class="open" href="https://scratchwolf.com/app" data-ga-event="app_cta" data-ga-placement="nav">Open app</a></div></header>
-<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-28">December 28, 2026</time></p>
+<main class="wrap"><p class="fresh">Numbers last changed <time datetime="2026-12-29">December 29, 2026</time></p>
 
 <p class="crumb"><a href="https://scratchwolf.com/">ScratchWolf</a> › <a href="https://scratchwolf.com/vermont-scratch-offs/">Vermont</a> › $10 tickets</p>
 <h1>Best $10 Scratch-Offs in Vermont</h1>
 <section class="best" aria-labelledby="best">
-<h2 id="best">Best $10 tickets in Vermont</h2>
-<p>This page names no best $10 ticket: none of the 13 $10 Vermont games has a firm value-left figure, which needs the odds, or the number printed, of every prize as well as how many are left. The table below lists all 13 by the odds printed on the ticket.</p>
-<div class="appbar">
-  <p>The app gives all 13 a Buy Score, worked out again every morning.</p>
+<h2 id="best">Which $10 Vermont tickets lead</h2>
+<p class="lead"><b>As of <time datetime="2026-12-29">December 29, 2026</time>:</b> 13 $10 Vermont scratch-offs are listed by the Vermont Lottery. The Vermont Lottery counts the top prizes left on 10 of them, and 10 still have at least one top prize unclaimed.</p>
+<ul class="best-list">
+  <li>Shortest odds of winning any prize, even just your money back: <a href="https://scratchwolf.com/vermont-scratch-offs/fire-ice-cashword-1878/">Fire &amp; Ice Cashword!</a> <span class="gnum">#1878</span>
+  <span class="best-fig">1 in 2.99</span></li>
+  <li>Biggest top prize left: <a href="https://scratchwolf.com/vermont-scratch-offs/patriots-1889/">Patriots</a> <span class="gnum">#1889</span>
+  <span class="best-fig">$50,000, 2 left</span></li>
+</ul>
+<p class="note">We call no $10 ticket the best value: none of the 7 $10 Vermont games has a firm value-left figure, which needs the odds, or the number printed, of every prize as well as how many are left.</p>
+<p class="note"><a href="#all-games">Jump to all 13 $10 Vermont games &darr;</a></p>
+<div class="appbar score-box" data-state="VT" data-name="$10 Vermont" data-tier="$10" data-api="/api" data-app="https://scratchwolf.com/app" data-free="1" data-premium="10">
+  <p><b>Today’s top $10 Vermont pick</b> by <a class="plain" href="https://scratchwolf.com/methodology/">Buy Score</a>, free.</p>
+  <div class="score-result" role="status"></div>
   <a href="https://scratchwolf.com/app/browse?state=VT&amp;price=10" data-ga-event="app_cta" data-ga-placement="price_best" data-ga-state="VT">See all 13 $10 Vermont tickets ranked →</a>
+  <div class="score-offer" hidden>
+    <p><b>Get an email when a top prize goes.</b> Premium does that for every game you track (free: 3), and shows the 5 Vermont games AI Watch says are likeliest to lose a top prize next.</p>
+    <div data-for="signed-out">
+      <a href="https://scratchwolf.com/app/login?intent=premium" data-ga-event="premium_cta" data-ga-placement="price_picks_new" data-ga-state="VT">Try Premium free for 14 days &rarr;</a>
+      <p class="note">For new accounts, no card. After that you keep the free version, or pay $4.99 a month or $34.99 a year.</p>
+    </div>
+    <div data-for="signed-in" hidden>
+      <a href="https://scratchwolf.com/app/upgrade?plan=annual" data-ga-event="premium_cta" data-ga-placement="price_picks" data-ga-state="VT">Get Premium &rarr;</a>
+      <p class="note">$4.99 a month or $34.99 a year. Cancel any time.</p>
+    </div>
+  </div>
 </div>
+<script src="https://scratchwolf.com/assets/buy-score.js" defer></script>
+
 </section>
-<p class="lead"><b>As of <time datetime="2026-12-28">December 28, 2026</time>:</b> 13 $10 Vermont scratch-offs are listed by the Vermont Lottery. The Vermont Lottery counts the top prizes left on 10 of them, and 10 still have at least one top prize unclaimed. The shortest overall odds among them are 1 in 2.99, on Fire &amp; Ice Cashword!.</p>
 
 <p class="more">Other Vermont ticket prices: <a href="https://scratchwolf.com/vermont-scratch-offs/1-dollar/">$1</a> · <a href="https://scratchwolf.com/vermont-scratch-offs/2-dollar/">$2</a> · <a href="https://scratchwolf.com/vermont-scratch-offs/3-dollar/">$3</a> · <a href="https://scratchwolf.com/vermont-scratch-offs/5-dollar/">$5</a> · <a href="https://scratchwolf.com/vermont-scratch-offs/20-dollar/">$20</a> · <a href="https://scratchwolf.com/vermont-scratch-offs/30-dollar/">$30</a></p>
 
@@ -272,112 +299,102 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button type="submit">Send me the daily list</button>
   </div>
   <p class="signup-msg" role="status" aria-live="polite"></p>
+  <div class="signup-help" hidden>
+    <button type="button" data-signup-resend>Send a new code</button>
+    <button type="button" data-signup-change>Use a different email</button>
+  </div>
 </form>
 <script src="https://scratchwolf.com/assets/signup.js" defer></script>
 
-<h2>$10 Vermont scratch-offs, ranked</h2>
-<p class="sub">All 13 $10 Vermont Lottery scratch-off games, ranked by the overall
-odds printed on the ticket, with how many top prizes are still unclaimed. Recounted every morning.</p>
+<h2 id="all-games">All 13 $10 Vermont scratch-offs</h2>
+<p class="note">Shortest printed odds first; tap a heading to sort.</p>
 <div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Game</th><th>Overall odds</th><th>Top prize</th><th>Top prizes left</th></tr></thead>
+<table class="fit" data-sortable>
+  <thead><tr><th data-sort="text">Game</th><th data-sort="num" data-first="desc">Top prizes left</th><th data-sort="num" data-first="desc">Top prize</th><th data-sort="num">Overall odds</th></tr></thead>
   <tbody>
   <tr>
-  <td>1</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/fire-ice-cashword-1878/">Fire &amp; Ice Cashword!</a> <span class="gnum">#1878</span></td>
-  <td>1 in 2.99</td>
-  <td>$30,000</td>
-  <td>2</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/fire-ice-cashword-1878/" data-game="1878">Fire &amp; Ice Cashword!</a> <span class="gnum">#1878</span></td>
+  <td data-v="2">2</td>
+  <td data-v="30000">$30,000</td>
+  <td data-v="2.99">1 in 2.99</td>
   </tr>
   <tr>
-  <td>2</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/2027-multiplier-1896/">2027 Multiplier</a> <span class="gnum">#1896</span></td>
-  <td>1 in 3.20</td>
-  <td>$2,027</td>
-  <td>58</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/2027-multiplier-1896/" data-game="1896">2027 Multiplier</a> <span class="gnum">#1896</span></td>
+  <td data-v="54">54</td>
+  <td data-v="2027">$2,027</td>
+  <td data-v="3.2">1 in 3.20</td>
   </tr>
   <tr>
-  <td>3</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/triple-777-1874/">Triple 777</a> <span class="gnum">#1874</span></td>
-  <td>1 in 3.33</td>
-  <td>$7,000</td>
-  <td>1</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/triple-777-1874/" data-game="1874">Triple 777</a> <span class="gnum">#1874</span></td>
+  <td data-v="1">1</td>
+  <td data-v="7000">$7,000</td>
+  <td data-v="3.33">1 in 3.33</td>
   </tr>
   <tr>
-  <td>4</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/full-of-100s-1887/">Full of $100s</a> <span class="gnum">#1887</span></td>
-  <td>1 in 3.50</td>
-  <td>$100</td>
-  <td>3,302</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/full-of-100s-1887/" data-game="1887">Full of $100s</a> <span class="gnum">#1887</span></td>
+  <td data-v="3275">3,275</td>
+  <td data-v="100">$100</td>
+  <td data-v="3.5">1 in 3.50</td>
   </tr>
   <tr>
-  <td>5</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/holiday-wishes-1893/">Holiday Wishes</a> <span class="gnum">#1893</span></td>
-  <td>1 in 3.50</td>
-  <td>$40,000</td>
-  <td>2</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/holiday-wishes-1893/" data-game="1893">Holiday Wishes</a> <span class="gnum">#1893</span></td>
+  <td data-v="2">2</td>
+  <td data-v="40000">$40,000</td>
+  <td data-v="3.5">1 in 3.50</td>
   </tr>
   <tr>
-  <td>6</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/patriots-1889/">Patriots</a> <span class="gnum">#1889</span></td>
-  <td>1 in 3.50</td>
-  <td>$50,000</td>
-  <td>2</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/patriots-1889/" data-game="1889">Patriots</a> <span class="gnum">#1889</span></td>
+  <td data-v="2">2</td>
+  <td data-v="50000">$50,000</td>
+  <td data-v="3.5">1 in 3.50</td>
   </tr>
   <tr>
-  <td>7</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/roses-riches-1876/">Roses &amp; Riches</a> <span class="gnum">#1876</span></td>
-  <td>1 in 3.56</td>
-  <td>$40,000</td>
-  <td>—</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/roses-riches-1876/" data-game="1876">Roses &amp; Riches</a> <span class="gnum">#1876</span></td>
+  <td data-v="">—</td>
+  <td data-v="40000">$40,000</td>
+  <td data-v="3.56">1 in 3.56</td>
   </tr>
   <tr>
-  <td>8</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/wild-side-1883/">Wild Side</a> <span class="gnum">#1883</span></td>
-  <td>1 in 3.60</td>
-  <td>$40,000</td>
-  <td>2</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/wild-side-1883/" data-game="1883">Wild Side</a> <span class="gnum">#1883</span></td>
+  <td data-v="2">2</td>
+  <td data-v="40000">$40,000</td>
+  <td data-v="3.6">1 in 3.60</td>
   </tr>
   <tr>
-  <td>9</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/x-1843/">X</a> <span class="gnum">#1843</span></td>
-  <td>1 in 3.62</td>
-  <td>$30,000</td>
-  <td>—</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/x-1843/" data-game="1843">X</a> <span class="gnum">#1843</span></td>
+  <td data-v="">—</td>
+  <td data-v="30000">$30,000</td>
+  <td data-v="3.62">1 in 3.62</td>
   </tr>
   <tr>
-  <td>10</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/money-multiplier-1881/">Money Multiplier</a> <span class="gnum">#1881</span></td>
-  <td>1 in 3.83</td>
-  <td>$50,000</td>
-  <td>1</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/money-multiplier-1881/" data-game="1881">Money Multiplier</a> <span class="gnum">#1881</span></td>
+  <td data-v="1">1</td>
+  <td data-v="50000">$50,000</td>
+  <td data-v="3.83">1 in 3.83</td>
   </tr>
   <tr>
-  <td>11</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/cash-craze-1851/">Cash Craze</a> <span class="gnum">#1851</span></td>
-  <td>1 in 3.98</td>
-  <td>$20,000</td>
-  <td>—</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/cash-craze-1851/" data-game="1851">Cash Craze</a> <span class="gnum">#1851</span></td>
+  <td data-v="">—</td>
+  <td data-v="20000">$20,000</td>
+  <td data-v="3.98">1 in 3.98</td>
   </tr>
   <tr>
-  <td>12</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/50-or-100-1900/">$50 or $100</a> <span class="gnum">#1900</span></td>
-  <td>1 in 9.46</td>
-  <td>$100</td>
-  <td>8,674</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/50-or-100-1900/" data-game="1900">$50 or $100</a> <span class="gnum">#1900</span></td>
+  <td data-v="8598">8,598</td>
+  <td data-v="100">$100</td>
+  <td data-v="9.46">1 in 9.46</td>
   </tr>
   <tr>
-  <td>13</td>
-  <td><a href="https://scratchwolf.com/vermont-scratch-offs/50-or-100-1871/">$50 or $100</a> <span class="gnum">#1871</span></td>
-  <td>1 in 9.46</td>
-  <td>$100</td>
-  <td>138</td>
+  <td><a href="https://scratchwolf.com/vermont-scratch-offs/50-or-100-1871/" data-game="1871">$50 or $100</a> <span class="gnum">#1871</span></td>
+  <td data-v="138">138</td>
+  <td data-v="100">$100</td>
+  <td data-v="9.46">1 in 9.46</td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note">Ordered by the overall odds printed on each ticket, shortest first. Odds and prize
-counts come from the Vermont Lottery.</p>
+<p class="note">Odds and prize counts come from the Vermont Lottery. We recount them every morning.</p>
+<script src="https://scratchwolf.com/assets/sort-table.js" defer></script>
 
 <h2>A shorter-odds ticket is not automatically the better buy</h2>
 <p>Overall odds measure how <em>often</em> a ticket wins <em>any</em> prize &mdash; very often a
